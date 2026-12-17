@@ -1,0 +1,112 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getAllServices, getArticles } from '@lib/data';
+
+const articles = getArticles();
+const servicesMap = new Map(getAllServices().map((s) => [s.id, s]));
+
+const techArticles = articles.filter((a: any) => a.type === 'tech');
+const tutorialArticles = articles.filter((a: any) => a.type === 'tutorial');
+const reviewArticles = articles.filter((a: any) => a.type === 'review');
+const aiToolArticles = articles.filter((a: any) => a.type === 'ai-article');
+const budgetTopicArticles = articles.filter((a: any) => a.type === 'budget-topic');
+---
+
+<BaseLayout
+  title="最新文章"
+  description="机场 Scope 全站原创文库汇总：包含 16 篇核心技术长文、12 篇全平台客户端教程、23 篇独立品牌测评、63 篇 AI 工具原创教程与 8 篇免费/低价专题。"
+  currentPath="/articles"
+>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <span>最新文章</span>
+    </nav>
+    <h1>最新原创技术文章与全站文库（共 {articles.length} 篇）</h1>
+    <p class="page-lead">
+      同步自本地内容索引：包含 <strong>{techArticles.length} 篇</strong> 核心技术长文、<strong>{tutorialArticles.length} 篇</strong> 独立客户端教程、<strong>{reviewArticles.length} 篇</strong> 机场独立测评、<strong>{aiToolArticles.length} 篇</strong> AI 工具深度教程及 <strong>{budgetTopicArticles.length} 篇</strong> 免费/低价专线专题。
+    </p>
+  </header>
+
+  <div class="filter-bar">
+    <div class="filter-chips" id="article-type-chips">
+      <button type="button" class="filter-chip is-active" data-type="all">全部 ({articles.length})</button>
+      <button type="button" class="filter-chip" data-type="tech">技术专题 ({techArticles.length})</button>
+      <button type="button" class="filter-chip" data-type="tutorial">软件教程 ({tutorialArticles.length})</button>
+      <button type="button" class="filter-chip" data-type="review">机场测评 ({reviewArticles.length})</button>
+      <button type="button" class="filter-chip" data-type="ai-article">AI 工具教程 ({aiToolArticles.length})</button>
+      <button type="button" class="filter-chip" data-type="budget-topic">免费/低价专题 ({budgetTopicArticles.length})</button>
+    </div>
+    <input
+      type="search"
+      id="articles-search"
+      class="search-input"
+      placeholder="筛选文章标题或关键词..."
+      aria-label="筛选全站文章"
+    />
+  </div>
+
+  <section style="display:flex;flex-direction:column;gap:12px;" id="articles-list">
+    {articles.map((art: any) => (
+      <article class="scope-card scope-card-compact" data-article-type={art.type}>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class={`badge ${art.type === 'tech' ? 'badge-iepl' : art.type === 'tutorial' ? 'badge-iplc' : 'badge-vless'}`}>
+              {art.category}
+            </span>
+            {art.clientName && <span class="badge badge-muted">{art.clientName}</span>}
+            {art.verdictTag && <span class="badge badge-muted">{art.verdictTag}</span>}
+          </div>
+          <span class="mono" style="font-size:0.76rem;color:var(--text-muted);">{art.publishedAt}</span>
+        </div>
+        <h2 style="font-size:1.05rem;margin-bottom:6px;">
+          <a href={art.href} style="color:var(--text-primary);">{art.title}</a>
+        </h2>
+        <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:10px;">{art.summary}</p>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <div class="badge-row">
+            {(art.relatedServiceIds || []).slice(0, 4).map((id: string) => {
+              const svc = servicesMap.get(id);
+              return svc ? (
+                <a href={svc.detailPath} class="badge badge-rank" style="text-decoration:none;">
+                  #{String(svc.rank).padStart(2, '0')} {svc.name}
+                </a>
+              ) : null;
+            })}
+          </div>
+          <a href={art.href} class="btn btn-secondary btn-sm">阅读全文 →</a>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <script is:inline>
+    (function () {
+      const chips = document.querySelectorAll('#article-type-chips .filter-chip');
+      const searchInput = document.getElementById('articles-search');
+      const items = document.querySelectorAll('[data-article-type]');
+      let curType = 'all';
+
+      function apply() {
+        const q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+        items.forEach(function (el) {
+          const okType = curType === 'all' || el.getAttribute('data-article-type') === curType;
+          const okText = !q || (el.textContent || '').toLowerCase().includes(q);
+          el.style.display = okType && okText ? '' : 'none';
+        });
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) { c.classList.remove('is-active'); });
+          chip.classList.add('is-active');
+          curType = chip.getAttribute('data-type') || 'all';
+          apply();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener('input', apply);
+    })();
+  </script>
+</BaseLayout>

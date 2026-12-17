@@ -1,0 +1,23 @@
+---
+import OsTutorialHub from '@components/OsTutorialHub.astro';
+---
+
+<OsTutorialHub
+  os="macos"
+  title="macOS 教程"
+  description="macOS Apple Silicon 与 Intel 机型客户端配置教程：Clash Verge Rev macOS 与 Stash for macOS 完整实操指南。"
+  lead="适用于 macOS（M 系列 Apple Silicon 与 Intel 架构），提供开源跨平台方案 Clash Verge Rev 与原生 Swift 工具 Stash for macOS 两篇独立教程。"
+  sections={[
+    {
+      id: 'mac-architecture',
+      heading: 'macOS 授权助手、utun 接管与终端环境协同',
+      paragraphs: [
+        '在 macOS 中开启 TUN 增强模式时，系统会要求通过管理员密码安装特权辅助工具（Helper）或启用 NetworkExtension 系统扩展，从而创建 utun 虚拟接口接管 Homebrew、Docker 与终端流量。',
+      ],
+      bullets: [
+        '跨设备统一配置且注重桌面轻量开源：参考 Clash Verge Rev macOS 教程。',
+        '已购苹果生态或重度依赖覆写脚本与原生流畅度：参考 Stash for macOS 教程。',
+      ],
+    },
+  ]}
+/>

@@ -1,0 +1,104 @@
+---
+interface Props {
+  compact?: boolean;
+  variant?: 'dark' | 'light';
+  showTagline?: boolean;
+  size?: number;
+  slot?: string;
+  idPrefix?: string;
+}
+
+const {
+  compact = false,
+  variant = 'dark',
+  showTagline = false,
+  size = 34,
+  slot,
+  idPrefix = 'brand',
+} = Astro.props;
+
+const slotName = slot || idPrefix || 'brand';
+---
+
+<a
+  href="/"
+  class={`brand-lockup brand-lockup--${variant}`}
+  data-logo-slot={slotName}
+  aria-label="机场 Scope 首页"
+>
+  <img
+    class="brand-mark"
+    src="/brand/logo-icon.svg"
+    alt="机场 Scope (JICHANG SCOPE) 品牌 Logo"
+    width={size}
+    height={size}
+    style={`width:${size}px;height:${size}px;`}
+    decoding="async"
+    loading="eager"
+  />
+  {!compact && (
+    <span class="brand-text-wrap">
+      <span class="brand-cn">机场 Scope</span>
+      <span class="brand-en">
+        {showTagline ? 'JICHANG SCOPE · OBSERVATORY' : 'JICHANG SCOPE'}
+      </span>
+    </span>
+  )}
+</a>
+
+<style>
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    min-width: 0;
+  }
+
+  .brand-lockup:hover {
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    display: block;
+    flex-shrink: 0;
+    border-radius: 9px;
+    object-fit: contain;
+  }
+
+  .brand-text-wrap {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.16;
+    min-width: 0;
+  }
+
+  .brand-cn {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.015em;
+  }
+
+  .brand-en {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+
+  .brand-lockup--dark .brand-cn {
+    color: #f7f4ec;
+  }
+
+  .brand-lockup--dark .brand-en {
+    color: #d4a96a;
+  }
+
+  .brand-lockup--light .brand-cn {
+    color: #1a2b24;
+  }
+
+  .brand-lockup--light .brand-en {
+    color: #8f6236;
+  }
+</style>

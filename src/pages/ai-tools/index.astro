@@ -1,0 +1,660 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ServiceTable from '@components/ServiceTable.astro';
+import NavIcon from '@components/NavIcon.astro';
+import {
+  getAllAiCategories,
+  getAllAiTools,
+  getAiPricingDisclaimer,
+  getAiToolMetrics,
+} from '@lib/ai-tools';
+import { getTopServices } from '@lib/data';
+
+const categories = getAllAiCategories();
+const tools = getAllAiTools();
+const toolMap = new Map(tools.map((t) => [t.slug, t]));
+const categoryMap = new Map(categories.map((c) => [c.id, c]));
+const metrics = getAiToolMetrics();
+const pricingDisclaimer = getAiPricingDisclaimer();
+const topServices = getTopServices(5);
+const flagship = topServices[0];
+
+const stageOrder: Record<string, number> = { beginner: 1, 'deep-dive': 2, advanced: 3 };
+const toolOrder = new Map(tools.map((t, i) => [t.slug, i]));
+const allAiArticles = (await getCollection('aiArticles')).sort((a, b) => {
+  const ta = toolOrder.get(a.data.toolSlug) ?? 99;
+  const tb = toolOrder.get(b.data.toolSlug) ?? 99;
+  if (ta !== tb) return ta - tb;
+  return (stageOrder[a.data.stage] || 9) - (stageOrder[b.data.stage] || 9);
+});
+
+const articlesByTool = new Map<string, typeof allAiArticles>();
+for (const art of allAiArticles) {
+  if (!articlesByTool.has(art.data.toolSlug)) articlesByTool.set(art.data.toolSlug, []);
+  articlesByTool.get(art.data.toolSlug)!.push(art);
+}
+const articleBySlug = new Map(allAiArticles.map((a) => [a.data.slug, a]));
+
+const featuredSlugs = ['chatgpt', 'claude', 'gemini', 'cursor', 'perplexity', 'midjourney', 'notebooklm', 'dify'];
+const featuredTools = featuredSlugs.map((s) => toolMap.get(s)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const latestMixedArticles = [
+  articleBySlug.get('chatgpt-prompt-design-efficiency'),
+  articleBySlug.get('claude-long-doc-projects-tutorial'),
+  articleBySlug.get('cursor-agent-codebase-analysis'),
+  articleBySlug.get('perplexity-deep-research-verification'),
+  articleBySlug.get('notebooklm-citations-audio-overview'),
+  articleBySlug.get('dify-rag-knowledge-workflow-build'),
+  articleBySlug.get('midjourney-parameters-style-consistency'),
+  articleBySlug.get('runway-gen-video-camera-control'),
+  articleBySlug.get('openrouter-model-routing-fallback'),
+].filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const beginnerGuides = allAiArticles.filter((a) => a.data.stage === 'beginner');
+const codingTools = ['cursor', 'github-copilot', 'dify', 'n8n', 'openrouter', 'openai-api']
+  .map((s) => toolMap.get(s))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+const searchTools = ['perplexity', 'genspark', 'consensus', 'notebooklm']
+  .map((s) => toolMap.get(s))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+const mediaTools = ['midjourney', 'ideogram', 'runway', 'sora', 'elevenlabs', 'suno']
+  .map((s) => toolMap.get(s))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+const officeTools = ['notion-ai', 'gamma', 'chatgpt', 'claude', 'gemini']
+  .map((s) => toolMap.get(s))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const comparisonCards = [
+  {
+    pair: 'ChatGPT vs Claude',
+    focus: '通用多模态办公生态与长文本编程精确度选型差异',
+    leftSlug: 'chatgpt',
+    rightSlug: 'claude',
+    article: articleBySlug.get('claude-coding-complex-tasks'),
+  },
+  {
+    pair: 'Perplexity vs 传统搜索引擎',
+    focus: '直接答案生成、学术引用核验与传统网页索引工作流对比',
+    leftSlug: 'perplexity',
+    rightSlug: 'genspark',
+    article: articleBySlug.get('perplexity-vs-traditional-search'),
+  },
+  {
+    pair: 'Genspark vs Perplexity / 搜索助手',
+    focus: 'Sparkpages 专题页编排与实时交互式研究效率对比',
+    leftSlug: 'genspark',
+    rightSlug: 'consensus',
+    article: articleBySlug.get('genspark-super-agent-comparison'),
+  },
+  {
+    pair: 'Midjourney vs Ideogram',
+    focus: '艺术光影质感表现与海报英文/字体准确排版能力取舍',
+    leftSlug: 'midjourney',
+    rightSlug: 'ideogram',
+    article: articleBySlug.get('ideogram-typography-magic-prompt'),
+  },
+  {
+    pair: 'Runway vs Sora（迁移备选）',
+    focus: '结合 Sora 停服时间表解析可继续用于商用的视频生成替代路径',
+    leftSlug: 'runway',
+    rightSlug: 'sora',
+    article: articleBySlug.get('sora-asset-backup-migration-guide'),
+  },
+  {
+    pair: 'Dify vs n8n / OpenRouter',
+    focus: '可视化 AI 应用编排、事件驱动自动化工作流与多模型 API 网关分工',
+    leftSlug: 'dify',
+    rightSlug: 'n8n',
+    article: articleBySlug.get('dify-agent-api-production-tuning'),
+  },
+];
+
+const advancedTroubleshootingArticles = [
+  articleBySlug.get('cursor-common-errors-workflow'),
+  articleBySlug.get('genspark-research-workflow-troubleshooting'),
+  articleBySlug.get('openai-api-batch-caching-troubleshooting'),
+  articleBySlug.get('openrouter-rate-limits-cost-control'),
+  articleBySlug.get('gamma-pitch-deck-export-pitfalls'),
+  articleBySlug.get('n8n-error-handling-scaling-ops'),
+].filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const kernelArticles = [
+  {
+    href: '/tech/articles/mihomo-core-architecture',
+    title: 'Mihomo 内核架构与规则引擎解析',
+    summary: '掌握 RULE-SET 精确分流与策略组固定节点绑定，降低 AI 长会话中断与 IP 跳变风险。',
+    badge: '代理内核',
+  },
+  {
+    href: '/tech/articles/sing-box-universal-platform',
+    title: 'sing-box 通用代理平台路由指南',
+    summary: '解析 .srs 二进制规则集与 DNS 分流隔离，构建低开销多端 AI 路由环境。',
+    badge: '代理内核',
+  },
+  {
+    href: '/tech/articles/dns-resolution-split-routing',
+    title: 'DNS 解析与分流防泄漏工程详解',
+    summary: '防止本地 DNS 污染与 IPv6 泄漏导致 AI 账号地区风控验证异常。',
+    badge: '域名解析',
+  },
+  {
+    href: '/tech/articles/network-troubleshooting-playbook',
+    title: '网络故障排查与 API 超时定位手册',
+    summary: '系统定位 SSE 流中断、TLS 握手超时与 HTTP/2 断流等常见连接异常。',
+    badge: '故障排查',
+  },
+];
+
+const toc = [
+  { id: 'ai-categories', label: '一、AI 工具分类导航' },
+  { id: 'ai-featured-tools', label: '二、热门 AI 工具推荐' },
+  { id: 'ai-latest-articles', label: '三、最新 AI 工具文章' },
+  { id: 'ai-directory', label: '四、AI 工具独立详情入口' },
+  { id: 'ai-beginner-guides', label: `五、AI 工具新手教程（${beginnerGuides.length} 篇）` },
+  { id: 'ai-coding-topic', label: '六、AI 编程工具专题' },
+  { id: 'ai-search-topic', label: '七、AI 搜索工具专题' },
+  { id: 'ai-media-topic', label: '八、AI 图片及视频生成专题' },
+  { id: 'ai-office-topic', label: '九、AI 办公效率专题' },
+  { id: 'ai-compare-topic', label: '十、AI 工具对比专题' },
+  { id: 'ai-troubleshooting-topic', label: '十一、AI 使用问题解决专题' },
+];
+---
+
+<BaseLayout
+  title="AI 工具大全"
+  description={`机场 Scope AI 工具大全：涵盖 ${metrics.categoryCount} 大分类专栏、${metrics.toolCount} 款主流 AI 工具独立档案与 ${allAiArticles.length} 篇原创深度教程，覆盖 AI 编程、搜索、多模态生成、办公效率、工具对比及网络分流排障。`}
+  currentPath="/ai-tools"
+  breadcrumbs={[
+    { name: '网站首页', href: '/' },
+    { name: 'AI 工具大全', href: '/ai-tools' },
+  ]}
+  toc={toc}
+>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <span>AI 工具大全</span>
+    </nav>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <h1>AI 工具大全：10 大独立分类、21 款产品档案与 63 篇深度教程</h1>
+      <div class="badge-row">
+        <span class="badge badge-rank-top">{metrics.categoryCount} 大分类专栏</span>
+        <span class="badge badge-iepl">{metrics.toolCount} 款独立工具页</span>
+        <span class="badge badge-vless">{allAiArticles.length} 篇独立长文教程</span>
+      </div>
+    </div>
+    <p class="page-lead">
+      体系化收录 21 款主流 AI 生产力工具与开发者平台：每个分类拥有独立专题页，每款工具拥有独立产品档案及「新手入门、深度应用、进阶排障」3 篇完整长文教程，全部直达独立 URL。
+    </p>
+  </header>
+
+  <div class="callout">
+    <strong>官方信息与价格口径提示</strong>
+    <span>{pricingDisclaimer}</span>
+  </div>
+
+  <!-- 一、AI 工具分类导航 -->
+  <section class="scope-card tech-topic-card" id="ai-categories">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">一、AI 工具分类导航（10 大独立分类专栏）</h2>
+        <p class="section-sub">每个分类均配备独立专题页，内含选型维度、工作流建议、本类工具横向列表与全部教程索引。</p>
+      </div>
+      <span class="badge badge-muted mono">10 CATEGORIES</span>
+    </div>
+    <div class="home-grid-2">
+      {categories.map((cat) => (
+        <article class="scope-card scope-card-compact" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:var(--surface-card);">
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="badge badge-rank mono">分类 {String(cat.order).padStart(2, '0')}</span>
+              <span class="badge badge-iepl">{cat.toolSlugs.length} 款工具</span>
+            </div>
+            <h3 style="font-size:1.03rem;margin:0;">
+              <a href={cat.href} style="color:var(--text-primary);font-weight:750;">{cat.name}</a>
+            </h3>
+            <p style="font-size:0.85rem;color:var(--text-secondary);margin:0;">{cat.summary}</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="badge-row">
+              {cat.toolSlugs.map((slug) => {
+                const tool = toolMap.get(slug);
+                return tool ? (
+                  <a href={tool.href} class="badge badge-vless" style="text-decoration:none;">
+                    {tool.name}
+                  </a>
+                ) : null;
+              })}
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px;border-top:1px solid var(--border-hairline);">
+              <span style="font-size:0.78rem;color:var(--text-muted);">{cat.article.title}</span>
+              <a href={cat.href} class="btn btn-secondary btn-sm" style="flex-shrink:0;">分类专题 →</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 二、热门 AI 工具推荐 -->
+  <section class="scope-card" id="ai-featured-tools">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">二、常用主流 AI 工具精选入口</h2>
+        <p class="section-sub">覆盖对话推理、AI IDE、检索核验、图像生成、知识库与智能体编排 8 大高频场景核心工具。</p>
+      </div>
+      <a href="#ai-directory" class="btn btn-secondary btn-sm">全部 21 款 ↓</a>
+    </div>
+    <div class="home-grid-4">
+      {featuredTools.map((tool) => {
+        const starter = (articlesByTool.get(tool.slug) || []).find((a) => a.data.stage === 'beginner');
+        return (
+          <article class="scope-card scope-card-compact" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;background:var(--surface-subtle);">
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <a href={tool.href} style="font-weight:750;font-size:1rem;color:var(--text-primary);">{tool.name}</a>
+                <span class="badge badge-iepl">{tool.categoryName}</span>
+              </div>
+              <p class="line-clamp-2" style="font-size:0.81rem;color:var(--text-secondary);margin:0;">{tool.positioning}</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;padding-top:6px;border-top:1px solid var(--border-hairline);">
+              <a href={tool.href} class="btn btn-primary btn-sm">工具档案 →</a>
+              {starter && (
+                <a href={`/ai-tools/articles/${starter.data.slug}`} style="font-size:0.78rem;color:var(--brand-cobalt);">
+                  入门教程：{starter.data.title}
+                </a>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- 三、最新 AI 工具文章 -->
+  <section class="scope-card" id="ai-latest-articles">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">三、最新 AI 工具文章（全站共 {allAiArticles.length} 篇独立长文）</h2>
+        <p class="section-sub">涵盖注册指南、多模态分析、Agent 编程、深度研究与 API 网关路由，每篇正文均超过 2,000 中文字符。</p>
+      </div>
+      <a href="/articles" class="btn btn-secondary btn-sm">全站 114 篇文章索引 →</a>
+    </div>
+    <div class="articles-grid-3">
+      {latestMixedArticles.map((art) => (
+        <a href={`/ai-tools/articles/${art.data.slug}`} class="article-compact-card" style="background:var(--surface-subtle);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="badge badge-iepl">{art.data.toolName}</span>
+            <span class="badge badge-vless">{art.data.stageLabel}</span>
+          </div>
+          <strong style="font-size:0.93rem;color:var(--text-primary);line-height:1.4;">{art.data.title}</strong>
+          <span class="line-clamp-2" style="font-size:0.81rem;color:var(--text-secondary);">{art.data.metaDescription}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 四、AI 工具独立详情入口（带分类与关键词筛选） -->
+  <section class="scope-card" id="ai-directory">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">四、AI 工具独立详情入口（21 款产品完整目录）</h2>
+        <p class="section-sub">按分类标签或名称快速检索，点击卡片直达对应工具的完整安装、配置与定价对比页面。</p>
+      </div>
+      <span class="badge badge-muted mono" id="ai-visible-count">显示 {metrics.toolCount} / {metrics.toolCount}</span>
+    </div>
+    <div class="filter-bar" style="margin-bottom:14px;">
+      <div class="filter-chips" id="ai-category-chips">
+        <button type="button" class="filter-chip is-active" data-cat="all">全部分类 ({metrics.toolCount})</button>
+        {categories.map((cat) => (
+          <button type="button" class="filter-chip" data-cat={cat.id}>
+            {cat.name} ({cat.toolSlugs.length})
+          </button>
+        ))}
+      </div>
+      <input
+        type="search"
+        id="ai-tool-search"
+        class="search-input"
+        placeholder="筛选工具名 / 品牌 / 平台（如 ChatGPT、Claude、Cursor、NotebookLM）..."
+        aria-label="筛选 AI 工具"
+      />
+    </div>
+    <div class="home-grid-3" id="ai-tools-grid">
+      {tools.map((tool) => (
+        <article
+          class="scope-card scope-card-compact"
+          data-ai-card
+          data-cat={tool.categoryId}
+          data-search={`${tool.name} ${tool.brand} ${tool.categoryName} ${tool.positioning} ${tool.platforms.join(' ')}`.toLowerCase()}
+          style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:var(--surface-subtle);"
+        >
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <a href={tool.href} style="font-size:1.05rem;font-weight:750;color:var(--text-primary);">{tool.name}</a>
+              <span class="badge badge-muted">{tool.brand}</span>
+            </div>
+            <div class="badge-row">
+              <a href={`/ai-tools/category/${tool.categoryId}`} class="badge badge-iepl" style="text-decoration:none;">
+                {tool.categoryName}
+              </a>
+              <span class="badge badge-vless">{tool.platforms.slice(0, 3).join(' / ')}</span>
+            </div>
+            <p style="font-size:0.83rem;color:var(--text-secondary);margin:0;">{tool.positioning}</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;padding-top:8px;border-top:1px solid var(--border-hairline);">
+            <div style="font-size:0.78rem;color:var(--text-muted);">
+              <strong>起步参考：</strong>{tool.pricing.paidPlans[0]?.plan}（{tool.pricing.paidPlans[0]?.price}） · {(articlesByTool.get(tool.slug) || []).length} 篇教程
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;align-items:center;">
+              <a href={tool.href} class="btn btn-primary btn-sm">阅读完整档案 →</a>
+              <a
+                href={tool.officialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm"
+              >
+                官方网站
+                <NavIcon name="external" size={12} />
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 五、AI 工具新手教程 -->
+  <section class="scope-card tech-topic-card" id="ai-beginner-guides">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">五、AI 工具新手教程大全（全 21 款产品入门直达）</h2>
+        <p class="section-sub">涵盖账号创建、首次界面认识、核心参数解释与首个落地输出实操，每篇均为独立专题页面。</p>
+      </div>
+      <span class="badge badge-iepl">{beginnerGuides.length} 篇新手指南</span>
+    </div>
+    <div class="articles-grid-3">
+      {beginnerGuides.map((art) => (
+        <a href={`/ai-tools/articles/${art.data.slug}`} class="article-compact-card" style="background:var(--surface-card);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="badge badge-rank-top">{art.data.toolName}</span>
+            <span class="badge badge-muted">{art.data.categoryName}</span>
+          </div>
+          <strong style="font-size:0.9rem;color:var(--text-primary);line-height:1.4;">{art.data.title} →</strong>
+          <span class="line-clamp-2" style="font-size:0.79rem;color:var(--text-secondary);">{art.data.metaDescription}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 六、AI 编程工具专题 -->
+  <section class="scope-card" id="ai-coding-topic">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">六、AI 编程、自动化工作流与 API 平台专题</h2>
+        <p class="section-sub">串联 AI IDE 工程重构、代码补全、RAG 智能体编排、n8n 自动化及多模型网关调度。</p>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <a href="/ai-tools/category/ai-coding" class="btn btn-secondary btn-sm">AI 编程分类</a>
+        <a href="/ai-tools/category/ai-agent" class="btn btn-secondary btn-sm">智能体分类</a>
+        <a href="/ai-tools/category/ai-api" class="btn btn-secondary btn-sm">API 平台分类</a>
+      </div>
+    </div>
+    <div class="home-grid-3">
+      {codingTools.map((tool) => {
+        const deepArt = (articlesByTool.get(tool.slug) || []).find((a) => a.data.stage === 'deep-dive');
+        return (
+          <article class="scope-card scope-card-compact" style="background:var(--surface-subtle);display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+                <a href={tool.href} style="font-weight:750;color:var(--text-primary);">{tool.name}</a>
+                <span class="badge badge-vless">{tool.categoryName}</span>
+              </div>
+              <p style="font-size:0.82rem;color:var(--text-secondary);margin:0;">{tool.positioning}</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              <a href={tool.href} style="font-size:0.82rem;font-weight:600;">进入 {tool.name} 详情页 →</a>
+              {deepArt && (
+                <a href={`/ai-tools/articles/${deepArt.data.slug}`} style="font-size:0.8rem;color:var(--brand-cobalt);">
+                  实战：{deepArt.data.title}
+                </a>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- 七、AI 搜索工具专题 -->
+  <section class="scope-card" id="ai-search-topic">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">七、AI 搜索、文献核验与知识库研究专题</h2>
+        <p class="section-sub">覆盖实时联网溯源检索、同行评审学术文献分析与私有 PDF 音频概览笔记本。</p>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <a href="/ai-tools/category/ai-search" class="btn btn-secondary btn-sm">AI 搜索分类</a>
+        <a href="/ai-tools/category/ai-knowledge" class="btn btn-secondary btn-sm">知识库分类</a>
+      </div>
+    </div>
+    <div class="home-grid-2">
+      {searchTools.map((tool) => {
+        const arts = articlesByTool.get(tool.slug) || [];
+        return (
+          <article class="scope-card scope-card-compact" style="background:var(--surface-subtle);display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <a href={tool.href} style="font-weight:750;font-size:1.02rem;color:var(--text-primary);">{tool.name}</a>
+              <span class="badge badge-iepl">{tool.categoryName}</span>
+            </div>
+            <p style="font-size:0.83rem;color:var(--text-secondary);margin:0;">{tool.positioning}</p>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              {arts.map((a) => (
+                <a href={`/ai-tools/articles/${a.data.slug}`} style="font-size:0.81rem;color:var(--brand-cobalt);">
+                  [{a.data.stageLabel}] {a.data.title} →
+                </a>
+              ))}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- 八、AI 图片及视频生成专题 -->
+  <section class="scope-card" id="ai-media-topic">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">八、AI 图片、视频与音频多模态创作专题</h2>
+        <p class="section-sub">覆盖视觉生成、文字排版海报、镜头控制视频、多语种配音克隆及完整人声编曲工作流。</p>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <a href={categoryMap.get('ai-image')?.href} class="btn btn-secondary btn-sm">图片生成</a>
+        <a href={categoryMap.get('ai-video')?.href} class="btn btn-secondary btn-sm">视频生成</a>
+        <a href={categoryMap.get('ai-audio')?.href} class="btn btn-secondary btn-sm">音频语音</a>
+      </div>
+    </div>
+    <div class="home-grid-3">
+      {mediaTools.map((tool) => {
+        const deepArt = (articlesByTool.get(tool.slug) || []).find((a) => a.data.stage === 'deep-dive');
+        return (
+          <article class="scope-card scope-card-compact" style="background:var(--surface-subtle);display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+                <a href={tool.href} style="font-weight:750;color:var(--text-primary);">{tool.name}</a>
+                <span class="badge badge-muted">{tool.categoryName}</span>
+              </div>
+              <p style="font-size:0.82rem;color:var(--text-secondary);margin:0;">{tool.positioning}</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <a href={tool.href} style="font-size:0.82rem;font-weight:600;">查看 {tool.name} 完整方案 →</a>
+              {deepArt && (
+                <a href={`/ai-tools/articles/${deepArt.data.slug}`} style="font-size:0.8rem;color:var(--brand-cobalt);">
+                  深度教程：{deepArt.data.title}
+                </a>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- 九、AI 办公效率专题 -->
+  <section class="scope-card" id="ai-office-topic">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">九、AI 写作、文档协同与办公效率专题</h2>
+        <p class="section-sub">涵盖知识库协作问答、文档一键排版演示文稿、数据分析及长文档审校。</p>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <a href="/ai-tools/category/ai-writing" class="btn btn-secondary btn-sm">办公写作分类</a>
+        <a href="/ai-tools/category/ai-chat" class="btn btn-secondary btn-sm">智能对话分类</a>
+      </div>
+    </div>
+    <div class="home-grid-3">
+      {officeTools.map((tool) => {
+        const deepArt = (articlesByTool.get(tool.slug) || []).find((a) => a.data.stage === 'deep-dive');
+        return (
+          <article class="scope-card scope-card-compact" style="background:var(--surface-subtle);display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+                <a href={tool.href} style="font-weight:750;color:var(--text-primary);">{tool.name}</a>
+                <span class="badge badge-vless">{tool.categoryName}</span>
+              </div>
+              <p style="font-size:0.82rem;color:var(--text-secondary);margin:0;">{tool.positioning}</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <a href={tool.href} style="font-size:0.82rem;font-weight:600;">进入 {tool.name} 详情页 →</a>
+              {deepArt && (
+                <a href={`/ai-tools/articles/${deepArt.data.slug}`} style="font-size:0.8rem;color:var(--brand-cobalt);">
+                  办公实战：{deepArt.data.title}
+                </a>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- 十、AI 工具对比专题 -->
+  <section class="scope-card tech-topic-card" id="ai-compare-topic">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">十、AI 工具横向对比与选型决策专题</h2>
+        <p class="section-sub">基于真实功能边界、适用场景与迁移政策建立双向对比入口，辅助合理分配订阅预算。</p>
+      </div>
+      <span class="badge badge-copper">6 组核心对照</span>
+    </div>
+    <div class="home-grid-2">
+      {comparisonCards.map((item) => {
+        const left = toolMap.get(item.leftSlug);
+        const right = toolMap.get(item.rightSlug);
+        return (
+          <article class="scope-card scope-card-compact" style="background:var(--surface-card);display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+            <div>
+              <strong style="font-size:0.98rem;color:var(--text-primary);display:block;margin-bottom:4px;">{item.pair}</strong>
+              <p style="font-size:0.83rem;color:var(--text-secondary);margin:0;">{item.focus}</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              {left && <a href={left.href} class="btn btn-secondary btn-sm">{left.name} 档案</a>}
+              {right && <a href={right.href} class="btn btn-secondary btn-sm">{right.name} 档案</a>}
+              {item.article && (
+                <a href={`/ai-tools/articles/${item.article.data.slug}`} class="btn btn-primary btn-sm">
+                  深度对比文章 →
+                </a>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- 十一、AI 使用问题解决专题 -->
+  <section class="scope-card" id="ai-troubleshooting-topic">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">十一、AI 使用排障、客户端分流与第三方网络服务参考</h2>
+        <p class="section-sub">汇总高频限速排错、导出陷阱修复、DNS 防泄漏教程及经透明商业披露的独立网络观察清单。</p>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <a href="/troubleshooting" class="btn btn-secondary btn-sm">故障排查总览</a>
+        <a href="/tutorials" class="btn btn-secondary btn-sm">全平台客户端教程</a>
+      </div>
+    </div>
+
+    <div class="articles-grid-3" style="margin-bottom:16px;">
+      {advancedTroubleshootingArticles.map((art) => (
+        <a href={`/ai-tools/articles/${art.data.slug}`} class="article-compact-card" style="background:var(--surface-subtle);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="badge badge-iepl">{art.data.toolName}</span>
+            <span class="badge badge-copper">排障与优化</span>
+          </div>
+          <strong style="font-size:0.9rem;color:var(--text-primary);">{art.data.title} →</strong>
+        </a>
+      ))}
+    </div>
+
+    <div class="home-grid-2" style="margin-bottom:16px;">
+      {kernelArticles.map((art) => (
+        <a href={art.href} class="article-compact-card" style="background:var(--surface-subtle);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <strong style="color:var(--brand-cobalt);font-size:0.95rem;">{art.title} →</strong>
+            <span class="badge badge-iepl">{art.badge}</span>
+          </div>
+          <span style="font-size:0.84rem;color:var(--text-secondary);">{art.summary}</span>
+        </a>
+      ))}
+    </div>
+
+    {flagship && (
+      <div class="disclosure-box" style="margin-bottom:14px;border-left:4px solid #b77a4d;">
+        <strong>第三方网络服务商业推广说明</strong>
+        <p style="margin:6px 0 0;font-size:0.85rem;color:var(--text-secondary);">
+          下方机场观测名单（含 #{String(flagship.rank).padStart(2, '0')} <a href={flagship.detailPath}>{flagship.name}</a>）均为独立第三方网络传输服务，与 OpenAI、Anthropic、Google 等任何 AI 厂商不存在官方合作或从属关系；页面中所有直达官网按钮均采用本站私有配置 302 跳转并带商业推广标识，详见 <a href="/affiliate-disclosure">商业推广声明</a> 与 <a href="/review-policy">评测标准</a>。
+        </p>
+      </div>
+    )}
+
+    <ServiceTable services={topServices} tableId="ai-index-services-table" />
+  </section>
+
+  <script is:inline>
+    (function () {
+      const chips = document.querySelectorAll('#ai-category-chips .filter-chip');
+      const searchInput = document.getElementById('ai-tool-search');
+      const cards = document.querySelectorAll('[data-ai-card]');
+      const countEl = document.getElementById('ai-visible-count');
+      let activeCat = 'all';
+
+      function applyFilter() {
+        const q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+        let shown = 0;
+        cards.forEach(function (card) {
+          const cat = card.getAttribute('data-cat') || '';
+          const text = card.getAttribute('data-search') || '';
+          const ok = (activeCat === 'all' || cat === activeCat) && (!q || text.includes(q));
+          card.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        if (countEl) {
+          countEl.textContent = '显示 ' + shown + ' / ' + cards.length;
+        }
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) { c.classList.remove('is-active'); });
+          chip.classList.add('is-active');
+          activeCat = chip.getAttribute('data-cat') || 'all';
+          applyFilter();
+        });
+      });
+      if (searchInput) searchInput.addEventListener('input', applyFilter);
+    })();
+  </script>
+</BaseLayout>

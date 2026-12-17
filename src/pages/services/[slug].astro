@@ -1,0 +1,221 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import NavIcon from '@components/NavIcon.astro';
+import { getAllServices, getLineBadgeClass, type ServiceItem } from '@lib/data';
+
+export async function getStaticPaths() {
+  const services = getAllServices();
+  const profiles = await getCollection('serviceProfiles');
+  const profileMap = new Map(profiles.map((p) => [p.data.slug, p]));
+
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service, profileEntry: profileMap.get(service.slug) },
+  }));
+}
+
+interface Props {
+  service: ServiceItem;
+  profileEntry: Awaited<ReturnType<typeof getCollection<'serviceProfiles'>>>[number] | undefined;
+}
+
+const { service, profileEntry } = Astro.props;
+const rendered = profileEntry ? await render(profileEntry) : null;
+const Content = rendered?.Content;
+const headings = rendered?.headings || [];
+
+const allServices = getAllServices();
+const prevService = allServices.find((s) => s.rank === service.rank - 1);
+const nextService = allServices.find((s) => s.rank === service.rank + 1);
+
+const pageTitle = profileEntry?.data.title || `${service.name} 机场档案 (#${String(service.rank).padStart(2, '0')})`;
+const pageDesc =
+  profileEntry?.data.summary ||
+  `${service.name} 品牌档案：固定排名第 ${service.rank} 名，起步价 ${service.startingPriceText}，线路 ${service.lineType}，协议 ${service.protocol}，优惠码 ${service.couponLabel}。`;
+
+const toc = [
+  { id: 'core-params', label: '核心基础档案字段' },
+  ...headings
+    .filter((h) => h.depth === 2)
+    .map((h) => ({ id: h.slug, label: h.text })),
+  { id: 'redirect-entry', label: '302 跳转与待核实字段' },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  currentPath={service.detailPath}
+  railContext="service"
+  activeSlug={service.slug}
+  toc={toc}
+  breadcrumbs={[
+    { name: '网站首页', href: '/' },
+    { name: '23家机场档案', href: '/services' },
+    { name: service.name, href: service.detailPath },
+  ]}
+  articleSchema={{
+    type: 'Article',
+    headline: pageTitle,
+    description: pageDesc,
+    datePublished: profileEntry?.data.updatedAt || '2026-12-17',
+    dateModified: profileEntry?.data.updatedAt || '2026-12-17',
+    section: '23家机场档案',
+    keywords: [service.name, service.lineType, service.protocol, '机场档案'],
+  }}
+>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <a href="/services">23家机场档案</a>
+      <span>/</span>
+      <span>{service.name}</span>
+    </nav>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class={`badge ${service.rank <= 2 ? 'badge-rank-top' : 'badge-rank'}`} style="font-size:0.88rem;padding:4px 11px;">
+          固定排名 #{String(service.rank).padStart(2, '0')} / 23
+        </span>
+        <h1>{pageTitle}</h1>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href={`/reviews/${service.slug}`} class="btn btn-secondary">
+          查看独立测评 →
+        </a>
+        <a
+          href={service.goPath}
+          target="_blank"
+          rel="sponsored nofollow noopener noreferrer"
+          class="btn btn-primary"
+          aria-label={`立即体验 ${service.name} 官网`}
+        >
+          立即体验
+          <NavIcon name="external" size={15} />
+        </a>
+      </div>
+    </div>
+    <p class="page-lead">
+      {pageDesc}
+    </p>
+  </header>
+
+  <section class="scope-card" id="core-params">
+    <div class="section-head">
+      <h2 class="section-title">已收录原始档案参数（同步自统一数据源）</h2>
+      <span class="badge badge-iplc mono">VERIFIED SOURCE</span>
+    </div>
+    <div class="scope-table-wrap">
+      <table class="scope-table">
+        <tbody>
+          <tr>
+            <th style="width:180px;background:var(--surface-subtle);">品牌 ID / 固定排名</th>
+            <td>
+              <span class="mono">{service.id}</span> · <strong>第 {service.rank} 名</strong>（共 23 名，永久固定）
+            </td>
+          </tr>
+          <tr>
+            <th style="background:var(--surface-subtle);">品牌名称与起步价</th>
+            <td>
+              <strong>{service.name}</strong> · <span class="price-cell">{service.startingPriceText}</span>
+            </td>
+          </tr>
+          <tr>
+            <th style="background:var(--surface-subtle);">线路类型与协议</th>
+            <td>
+              <div class="badge-row">
+                {service.lineTags.map((tag) => (
+                  <span class={`badge ${getLineBadgeClass(tag)}`}>{tag}</span>
+                ))}
+                <span class="badge badge-vless">{service.protocol}</span>
+                {!service.lineProvided && (
+                  <span style="font-size:0.82rem;color:var(--text-muted);">（原始资料未提供线路，当前待核实）</span>
+                )}
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th style="background:var(--surface-subtle);">优惠码</th>
+            <td>
+              {service.couponStatus === 'available' && service.couponCode ? (
+                <button type="button" class="btn-copy" data-copy-code={service.couponCode}>
+                  <span>{service.couponCode}</span>
+                  <NavIcon name="copy" size={12} />
+                </button>
+              ) : (
+                <span class="badge badge-muted">{service.couponLabel}</span>
+              )}
+            </td>
+          </tr>
+          {profileEntry && (
+            <tr>
+              <th style="background:var(--surface-subtle);">待核实边界字段</th>
+              <td>
+                <div class="badge-row">
+                  {profileEntry.data.pendingVerification.map((item) => (
+                    <span class="badge badge-muted">待核实：{item}</span>
+                  ))}
+                </div>
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {Content && (
+    <article class="scope-card scope-prose">
+      <Content />
+    </article>
+  )}
+
+  <section class="scope-card" id="redirect-entry">
+    <div class="section-head">
+      <h2 class="section-title">302 官网直达入口与独立测评链接</h2>
+      <a href={`/reviews/${service.slug}`} class="btn btn-cyan btn-sm">阅读 {service.name} 独立测评</a>
+    </div>
+    <div class="scope-table-wrap">
+      <table class="scope-table">
+        <tbody>
+          <tr>
+            <th style="width:180px;background:var(--surface-subtle);">站内 302 路径</th>
+            <td class="mono">
+              <a href={service.goPath} target="_blank" rel="sponsored nofollow noopener noreferrer">{service.goPath}</a>
+            </td>
+          </tr>
+          <tr>
+            <th style="background:var(--surface-subtle);">跳转与隐私机制</th>
+            <td>由服务端私有白名单执行 HTTP 302 临时重定向直达官网，前台页面、源码及静态数据均已隐藏真实推广地址与参数。</td>
+          </tr>
+          <tr>
+            <th style="background:var(--surface-subtle);">商业关系声明</th>
+            <td>经由站内通道注册消费可能产生推广返佣，详见 <a href="/affiliate-disclosure">商业推广声明</a>。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <nav class="scope-card" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;" aria-label="上下品牌切换">
+    <div>
+      {prevService ? (
+        <a href={prevService.detailPath} class="btn btn-secondary btn-sm">
+          ← 上一名：#{String(prevService.rank).padStart(2, '0')} {prevService.name}
+        </a>
+      ) : (
+        <span class="badge badge-muted">已为固定第 1 名</span>
+      )}
+    </div>
+    <div>
+      {nextService ? (
+        <a href={nextService.detailPath} class="btn btn-secondary btn-sm">
+          下一名：#{String(nextService.rank).padStart(2, '0')} {nextService.name} →
+        </a>
+      ) : (
+        <span class="badge badge-muted">已为固定第 23 名</span>
+      )}
+    </div>
+  </nav>
+</BaseLayout>

@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import ChannelTemplate from '@components/ChannelTemplate.astro';
+import { getServicesByLineKeyword } from '@lib/data';
+
+const ieplServices = getServicesByLineKeyword('IEPL');
+const techArticles = (await getCollection('tech'))
+  .filter((t) => t.data.topicChannel === '/tech/iepl')
+  .sort((a, b) => a.data.readingOrder - b.data.readingOrder)
+  .map((t) => ({
+    href: `/tech/articles/${t.data.slug}`,
+    title: t.data.title,
+    summary: t.data.summary,
+    badge: t.data.category,
+  }));
+---
+
+<ChannelTemplate
+  title="IEPL 专线技术"
+  description="IEPL 国际以太网专线技术原理、与 IPLC 专线的结构区别及机场 Scope 收录的 11 家 IEPL 机场档案。"
+  currentPath="/tech/iepl"
+  breadcrumbGroup="专线与网络技术"
+  breadcrumbGroupHref="/tech/iepl"
+  railContext="iepl"
+  lead={`IEPL（International Ethernet Private Line，国际以太网专线）是基于二层以太网透传的跨境专线技术。目前档案库中共有 ${ieplServices.length} 家机场明确标注采用 IEPL 或内网专线 + IEPL 架构。`}
+  featuredArticles={techArticles}
+  featuredArticlesTitle="IEPL 专线深度技术文章"
+  sections={[
+    {
+      id: 'what-is-iepl',
+      heading: '什么是 IEPL 国际以太网专线',
+      paragraphs: [
+        'IEPL 在物理与数据链路层建立点对点或多点以太网虚拟通道，入口流量经国内 BGP 节点接入后直接走运营商私有骨干跨区至海外落地机房，不经过公网国际出口拥塞节点。',
+      ],
+      bullets: [
+        '二层以太网帧透传，路由跳数可控，丢包率显著低于普通公网中转。',
+        '在晚高峰国际出口拥塞时段仍能保持相对稳定的 RTT 延迟与可用带宽。',
+      ],
+    },
+    {
+      id: 'iepl-intranet',
+      heading: 'IEPL 与“内网专线 + IEPL”混合架构',
+      paragraphs: [
+        '部分头部服务商（如固定榜第 1 名闪电鼠与第 5 名环球梯）在接入侧采用多线内网聚合后再接入 IEPL 跨境出口，用于优化移动、联通、电信三网用户的首跳接入质量。可参阅闪电鼠独立档案或独立测评了解详情。',
+      ],
+    },
+  ]}
+  relatedServices={ieplServices}
+  relatedTitle={`已标注 IEPL 专线的机场档案（共 ${ieplServices.length} 家）`}
+/>

@@ -1,0 +1,105 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ServiceTable from '@components/ServiceTable.astro';
+import { getTopServices } from '@lib/data';
+
+interface SectionBlock {
+  id: string;
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
+interface Props {
+  os: 'windows' | 'macos' | 'linux' | 'ios' | 'android' | 'ipados';
+  title: string;
+  description: string;
+  lead: string;
+  sections: SectionBlock[];
+}
+
+const { os, title, description, lead, sections } = Astro.props;
+const osTutorials = (await getCollection('tutorials')).filter((t) => t.data.os === os);
+const topServices = getTopServices(5);
+
+const toc = [
+  { id: 'client-guides', label: '独立客户端完整教程' },
+  ...sections.map((s) => ({ id: s.id, label: s.heading })),
+  { id: 'related-services', label: '兼容 VLESS 机场入口' },
+];
+---
+
+<BaseLayout title={title} description={description} currentPath={`/tutorials/${os}`} toc={toc}>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <a href="/tutorials">软件教程</a>
+      <span>/</span>
+      <span>{title}</span>
+    </nav>
+    <h1>{title}</h1>
+    <p class="page-lead">{lead}</p>
+  </header>
+
+  <section class="scope-card" id="client-guides">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">本平台独立客户端实操教程（2,000+ 字深度手册）</h2>
+        <p class="section-sub">每篇教程均独立覆盖官方下载、安装、VLESS 兼容、DNS、系统级流量接管及故障排查。</p>
+      </div>
+      <a href="/tutorials" class="btn btn-secondary btn-sm">全部 6 大系统</a>
+    </div>
+    <div class="home-grid-2">
+      {osTutorials.map((tut) => (
+        <a
+          href={`/tutorials/clients/${tut.data.slug}`}
+          class="scope-card scope-card-compact"
+          style="display:flex;flex-direction:column;gap:8px;color:inherit;"
+        >
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <strong style="color:var(--brand-cobalt);font-size:1rem;">{tut.data.clientName} 教程 →</strong>
+            <span class="badge badge-vless">{tut.data.coreEngine}</span>
+          </div>
+          <span style="font-size:0.86rem;font-weight:600;color:var(--text-primary);">{tut.data.title}</span>
+          <span style="font-size:0.83rem;color:var(--text-secondary);">{tut.data.summary}</span>
+          <div class="badge-row">
+            <span class={`badge ${tut.data.supportsTun ? 'badge-iplc' : 'badge-muted'}`}>
+              {tut.data.supportsTun ? '支持桌面 TUN 模式' : '使用系统 VPN / NetworkExtension'}
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  {sections.map((sec) => (
+    <section class="scope-card" id={sec.id}>
+      <h2 class="section-title" style="margin-bottom:10px;">{sec.heading}</h2>
+      <div style="display:flex;flex-direction:column;gap:10px;color:var(--text-secondary);font-size:0.93rem;">
+        {sec.paragraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+        {sec.bullets && sec.bullets.length > 0 && (
+          <ul style="margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;">
+            {sec.bullets.map((b) => (
+              <li>{b}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  ))}
+
+  <section class="scope-card" id="related-services">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">支持 VLESS 协议的推荐测试机场</h2>
+        <p class="section-sub">购买前建议对照 <a href="/services/shandianshu">闪电鼠档案</a> 与 <a href="/reviews/shandianshu">独立测评</a> 确认入门规格。</p>
+      </div>
+      <a href="/services" class="btn btn-secondary btn-sm">全部 23 家</a>
+    </div>
+    <ServiceTable services={topServices} tableId={`os-${os}-services`} />
+  </section>
+</BaseLayout>

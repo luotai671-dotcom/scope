@@ -1,0 +1,54 @@
+{
+  "groups": [
+    {
+      "id": "observatory",
+      "label": "核心观测",
+      "defaultOpen": true,
+      "items": [
+        { "label": "网站首页", "href": "/", "icon": "home" },
+        { "label": "机场推荐", "href": "/recommend", "icon": "award" },
+        { "label": "23家机场档案", "href": "/services", "icon": "database" },
+        { "label": "机场测评", "href": "/reviews", "icon": "activity" },
+        { "label": "机场价格对比", "href": "/pricing", "icon": "bar-chart" },
+        { "label": "机场购买指南", "href": "/buying-guide", "icon": "compass" }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "专线与网络技术",
+      "defaultOpen": true,
+      "items": [
+        { "label": "IEPL 专线技术", "href": "/tech/iepl", "icon": "zap" },
+        { "label": "IPLC 专线技术", "href": "/tech/iplc", "icon": "globe" },
+        { "label": "VLESS 与 Reality", "href": "/tech/vless-reality", "icon": "shield" },
+        { "label": "线路速度与稳定性", "href": "/tech/speed-stability", "icon": "pulse" },
+        { "label": "网络知识", "href": "/knowledge", "icon": "book" },
+        { "label": "网络故障排查", "href": "/troubleshooting", "icon": "wrench" }
+      ]
+    },
+    {
+      "id": "discovery",
+      "label": "索引与工具",
+      "defaultOpen": true,
+      "items": [
+        { "label": "热门搜索", "href": "/hot-search", "icon": "search" },
+        { "label": "最新文章", "href": "/articles", "icon": "file-text" },
+        { "label": "AI 工具大全", "href": "/ai-tools", "icon": "cpu" }
+      ]
+    },
+    {
+      "id": "tutorials",
+      "label": "全平台软件教程",
+      "defaultOpen": true,
+      "items": [
+        { "label": "软件教程", "href": "/tutorials", "icon": "layers" },
+        { "label": "Windows 教程", "href": "/tutorials/windows", "icon": "monitor" },
+        { "label": "macOS 教程", "href": "/tutorials/macos", "icon": "laptop" },
+        { "label": "Linux 教程", "href": "/tutorials/linux", "icon": "terminal" },
+        { "label": "iOS 教程", "href": "/tutorials/ios", "icon": "smartphone" },
+        { "label": "Android 教程", "href": "/tutorials/android", "icon": "android" },
+        { "label": "iPadOS 教程", "href": "/tutorials/ipados", "icon": "tablet" }
+      ]
+    }
+  ]
+}

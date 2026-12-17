@@ -1,0 +1,140 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ServiceTable from '@components/ServiceTable.astro';
+import type { TocItem } from '@components/RightRail.astro';
+import type { ServiceItem } from '@lib/data';
+
+export interface SectionBlock {
+  id: string;
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
+export interface ArticleLinkCard {
+  href: string;
+  title: string;
+  summary: string;
+  badge?: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  currentPath: string;
+  breadcrumbGroup: string;
+  breadcrumbGroupHref?: string;
+  lead: string;
+  railContext?: 'default' | 'service' | 'iepl' | 'iplc' | 'pricing';
+  sections: SectionBlock[];
+  featuredArticles?: ArticleLinkCard[];
+  featuredArticlesTitle?: string;
+  relatedServices?: ServiceItem[];
+  relatedTitle?: string;
+  callout?: { title: string; text: string };
+}
+
+const {
+  title,
+  description,
+  currentPath,
+  breadcrumbGroup,
+  breadcrumbGroupHref,
+  lead,
+  railContext = 'default',
+  sections,
+  featuredArticles = [],
+  featuredArticlesTitle = '深度原创专题文章目录',
+  relatedServices = [],
+  relatedTitle = '关联机场档案（源自统一数据源）',
+  callout,
+} = Astro.props;
+
+const toc: TocItem[] = [];
+if (featuredArticles.length > 0) {
+  toc.push({ id: 'featured-articles', label: featuredArticlesTitle });
+}
+sections.forEach((s) => toc.push({ id: s.id, label: s.heading }));
+if (relatedServices.length > 0) {
+  toc.push({ id: 'related-services', label: relatedTitle });
+}
+---
+
+<BaseLayout title={title} description={description} currentPath={currentPath} railContext={railContext} toc={toc}>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      {breadcrumbGroupHref ? <a href={breadcrumbGroupHref}>{breadcrumbGroup}</a> : <span>{breadcrumbGroup}</span>}
+      <span>/</span>
+      <span>{title}</span>
+    </nav>
+    <h1>{title}</h1>
+    <p class="page-lead">{lead}</p>
+  </header>
+
+  {callout && (
+    <div class="callout">
+      <strong>{callout.title}</strong>
+      <span>{callout.text}</span>
+    </div>
+  )}
+
+  {featuredArticles.length > 0 && (
+    <section class={`scope-card${currentPath.startsWith('/tech') || currentPath === '/knowledge' || currentPath === '/troubleshooting' ? ' tech-topic-card' : ''}`} id="featured-articles">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">{featuredArticlesTitle}</h2>
+          <p class="section-sub">点击阅读超过 2,000 字的完整深度技术分析或实操指南。</p>
+        </div>
+        <a href="/articles" class="btn btn-secondary btn-sm">全站文库</a>
+      </div>
+      <div class="home-grid-2">
+        {featuredArticles.map((art) => (
+          <a
+            href={art.href}
+            class="scope-card scope-card-compact"
+            style="display:flex;flex-direction:column;gap:6px;color:inherit;"
+          >
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <strong style="color:var(--brand-cobalt);font-size:0.96rem;">{art.title} →</strong>
+              {art.badge && <span class="badge badge-iepl">{art.badge}</span>}
+            </div>
+            <span style="font-size:0.84rem;color:var(--text-secondary);">{art.summary}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {sections.map((sec) => (
+    <section class="scope-card" id={sec.id}>
+      <h2 class="section-title" style="margin-bottom:10px;">{sec.heading}</h2>
+      <div style="display:flex;flex-direction:column;gap:10px;color:var(--text-secondary);font-size:0.93rem;">
+        {sec.paragraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+        {sec.bullets && sec.bullets.length > 0 && (
+          <ul style="margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;">
+            {sec.bullets.map((b) => (
+              <li>{b}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  ))}
+
+  {relatedServices.length > 0 && (
+    <section class="scope-card" id="related-services">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">{relatedTitle}</h2>
+          <p class="section-sub">以下列表实时读取自 src/data/services.json，保持固定排序与原始直达入口。</p>
+        </div>
+        <a href="/services" class="btn btn-secondary btn-sm">查看全部 23 家</a>
+      </div>
+      <ServiceTable services={relatedServices} />
+    </section>
+  )}
+</BaseLayout>

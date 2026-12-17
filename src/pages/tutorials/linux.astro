@@ -1,0 +1,23 @@
+---
+import OsTutorialHub from '@components/OsTutorialHub.astro';
+---
+
+<OsTutorialHub
+  os="linux"
+  title="Linux 教程"
+  description="Linux 桌面与服务器环境代理客户端配置指南：Mihomo 与 sing-box systemd 守护、CAP_NET_ADMIN 授权及 TUN/TProxy。"
+  lead="适用于 Ubuntu、Debian、Arch 等 Linux 发行版，聚焦无桌面服务器与开发工作站最稳定的 Mihomo（Clash.Meta）与 sing-box 独立配置指南。"
+  sections={[
+    {
+      id: 'linux-architecture',
+      heading: 'Linux 内核权限边界与 systemd 托管要点',
+      paragraphs: [
+        'Linux 环境下无需以完整 root 权限运行整个代理程序，可通过 setcap cap_net_admin,cap_net_bind_service=+eip 精准授予 /dev/net/tun 或 TProxy 所需内核能力，再交由 systemd 进行开机自启与日志轮转托管。',
+      ],
+      bullets: [
+        '沿用 Clash 生态 YAML 订阅并配 Metacubexd Web 面板：参考 Mihomo Linux 教程。',
+        '追求纯 JSON 现代路由与原生 .srs 规则集：参考 sing-box Linux 教程。',
+      ],
+    },
+  ]}
+/>

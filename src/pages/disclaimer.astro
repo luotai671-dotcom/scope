@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="免责声明"
+  description="机场 Scope 免责声明：说明本站仅作网络技术知识与公开资料整理，不运营任何代理节点且不对第三方服务稳定性背书。"
+  currentPath="/disclaimer"
+>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <span>免责声明</span>
+    </nav>
+    <h1>免责声明</h1>
+    <p class="page-lead">
+      在参考本站技术文章、客户端配置教程及品牌档案信息前，请仔细阅读以下责任边界声明。
+    </p>
+  </header>
+
+  <section class="scope-card scope-prose">
+    <h2>一、非服务运营方声明</h2>
+    <p>
+      机场 Scope（<code>https://jichangscope.homes</code>）仅作为网络传输技术科普与公开信息归档站点，自身不搭建、不运营亦不直接销售任何代理服务器节点或流量订阅服务。所有服务套餐、价格变动、可用性及售后服务均由对应第三方服务商独立承担。
+    </p>
+    <h2>二、信息时效性与风险提示</h2>
+    <ul>
+      <li>第三方服务商的套餐定价、优惠码有效性、线路调整或官网域名可能随时间发生变化，请以跳转目标官网实时页面为准。</li>
+      <li>本站明确标记为“待核实”的参数代表尚未完成实测验证，读者不应将未核实项视为性能承诺。</li>
+      <li>请务必在您所在司法辖区法律法规允许的合规边界内（如跨国学术检索、技术文档查阅、企业海外业务联调）使用相关网络技术与客户端软件。</li>
+    </ul>
+  </section>
+</BaseLayout>

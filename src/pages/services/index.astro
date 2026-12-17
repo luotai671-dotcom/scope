@@ -1,0 +1,112 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ServiceCard from '@components/ServiceCard.astro';
+import ServiceTable from '@components/ServiceTable.astro';
+import { getAllServices, getRankingPolicy, getSiteMetrics } from '@lib/data';
+
+const allServices = getAllServices();
+const metrics = getSiteMetrics();
+const rankingPolicy = getRankingPolicy();
+---
+
+<BaseLayout
+  title="23家机场档案"
+  description="机场 Scope 收录的 23 家机场完整档案名录，按永久固定排名展示起步价格、线路架构、VLESS 协议、优惠码及 302 官网直达入口。"
+  currentPath="/services"
+>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <span>23家机场档案</span>
+    </nav>
+    <h1>23 家机场完整档案</h1>
+    <p class="page-lead">
+      共收录 {metrics.totalServices} 家机场品牌（{rankingPolicy.description}）。点击任意品牌名称可进入独立档案页查看线路参数、优惠状态与待核实字段。
+    </p>
+  </header>
+
+  <div class="filter-bar">
+    <div class="filter-chips" id="archive-filter-chips">
+      <button type="button" class="filter-chip is-active" data-filter="all">全部 ({metrics.totalServices})</button>
+      <button type="button" class="filter-chip" data-filter="iepl">IEPL ({metrics.ieplCount})</button>
+      <button type="button" class="filter-chip" data-filter="iplc">IPLC ({metrics.iplcCount})</button>
+      <button type="button" class="filter-chip" data-filter="unprovided">线路未提供 ({metrics.unprovidedLineCount})</button>
+      <button type="button" class="filter-chip" data-filter="coupon">有优惠码 ({metrics.couponAvailableCount})</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <input
+        type="search"
+        id="archive-search"
+        class="search-input"
+        placeholder="输入品牌名或优惠码过滤..."
+        aria-label="过滤 23 家机场档案"
+      />
+      <button type="button" id="toggle-view-btn" class="btn btn-secondary btn-sm">切换表格视图</button>
+    </div>
+  </div>
+
+  <section id="archive-cards-wrap">
+    <div class="cards-grid" id="archive-cards-grid">
+      {allServices.map((svc) => (
+        <ServiceCard service={svc} />
+      ))}
+    </div>
+  </section>
+
+  <section id="archive-table-wrap" style="display:none;">
+    <ServiceTable services={allServices} tableId="archive-full-table" showTier={true} />
+  </section>
+
+  <script is:inline>
+    (function () {
+      const chips = document.querySelectorAll('#archive-filter-chips .filter-chip');
+      const searchInput = document.getElementById('archive-search');
+      const toggleBtn = document.getElementById('toggle-view-btn');
+      const cardsWrap = document.getElementById('archive-cards-wrap');
+      const tableWrap = document.getElementById('archive-table-wrap');
+      const cards = document.querySelectorAll('[data-service-card]');
+      const rows = document.querySelectorAll('#archive-full-table tbody tr');
+      let currentFilter = 'all';
+      let viewMode = 'cards';
+
+      function matches(el, q) {
+        const line = el.getAttribute('data-line') || '';
+        const coupon = el.getAttribute('data-coupon') || '';
+        const text = (el.textContent || '').toLowerCase();
+        let okFilter = true;
+        if (currentFilter === 'iepl') okFilter = line.includes('iepl');
+        else if (currentFilter === 'iplc') okFilter = line.includes('iplc');
+        else if (currentFilter === 'unprovided') okFilter = line.includes('未提供');
+        else if (currentFilter === 'coupon') okFilter = coupon === 'available';
+        return okFilter && (!q || text.includes(q));
+      }
+
+      function apply() {
+        const q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+        cards.forEach(function (c) { c.style.display = matches(c, q) ? '' : 'none'; });
+        rows.forEach(function (r) { r.style.display = matches(r, q) ? '' : 'none'; });
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) { c.classList.remove('is-active'); });
+          chip.classList.add('is-active');
+          currentFilter = chip.getAttribute('data-filter') || 'all';
+          apply();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener('input', apply);
+
+      if (toggleBtn && cardsWrap && tableWrap) {
+        toggleBtn.addEventListener('click', function () {
+          viewMode = viewMode === 'cards' ? 'table' : 'cards';
+          cardsWrap.style.display = viewMode === 'cards' ? '' : 'none';
+          tableWrap.style.display = viewMode === 'table' ? '' : 'none';
+          toggleBtn.textContent = viewMode === 'cards' ? '切换表格视图' : '切换卡片视图';
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

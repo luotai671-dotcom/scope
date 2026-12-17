@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandLogo from '@components/BrandLogo.astro';
+import { getTopServices } from '@lib/data';
+
+const topServices = getTopServices(4);
+---
+
+<BaseLayout
+  title="页面未找到 (404)"
+  description="抱歉，您访问的机场 Scope 页面路径不存在或已调整，请返回首页、23 家机场档案或使用站内检索。"
+  currentPath="/404"
+  noindex={true}
+  breadcrumbs={[
+    { name: '网站首页', href: '/' },
+    { name: '页面未找到', href: '/404' },
+  ]}
+>
+  <header class="page-header">
+    <div style="margin-bottom:6px;">
+      <BrandLogo idPrefix="err404" variant="light" showTagline={true} size={38} />
+    </div>
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <span>404 页面未找到</span>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span class="badge badge-rank-top mono">HTTP 404</span>
+      <h1>请求的页面不存在或路径已变更</h1>
+    </div>
+    <p class="page-lead">
+      该路径未匹配到机场 Scope 的有效归档页面或白名单跳转入口。您可以直接返回首页、查看 23 家机场固定档案，或通过站内搜索查找所需技术专题与教程。
+    </p>
+  </header>
+
+  <section class="scope-card">
+    <h2 class="section-title" style="margin-bottom:12px;">快速返回常用频道</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <a href="/" class="btn btn-primary">返回网站首页</a>
+      <a href="/services" class="btn btn-copper">浏览 23 家机场档案</a>
+      <a href="/hot-search" class="btn btn-secondary">打开站内检索</a>
+      <a href="/tutorials" class="btn btn-secondary">查看六大系统教程</a>
+    </div>
+  </section>
+
+  <section class="scope-card tech-topic-card">
+    <h2 class="section-title" style="margin-bottom:10px;">固定推荐观测入口（前 4 名）</h2>
+    <div class="cards-grid-4">
+      {topServices.map((svc) => (
+        <div class="scope-card scope-card-compact" style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <span class="badge badge-rank">#{String(svc.rank).padStart(2, '0')}</span>
+            <strong class="price-cell">{svc.startingPriceText}</strong>
+          </div>
+          <a href={svc.detailPath} style="font-weight:700;color:var(--text-primary);">{svc.name}</a>
+          <span style="font-size:0.8rem;color:var(--text-secondary);">{svc.lineType} · {svc.protocol}</span>
+          <a href={svc.detailPath} class="btn btn-secondary btn-sm">查看档案 →</a>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

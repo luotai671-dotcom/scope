@@ -1,0 +1,332 @@
+---
+import '@styles/tokens.css';
+import '@styles/global.css';
+import '@styles/layout.css';
+import '@styles/components.css';
+import BrandLogo from '@components/BrandLogo.astro';
+import LeftSidebar from '@components/LeftSidebar.astro';
+import NavIcon from '@components/NavIcon.astro';
+import RightRail, { type TocItem } from '@components/RightRail.astro';
+import SiteFooter from '@components/SiteFooter.astro';
+import { getSiteInfo } from '@lib/data';
+
+export interface BreadcrumbItem {
+  name: string;
+  href: string;
+}
+
+export interface ArticleSchemaInput {
+  type?: 'Article' | 'TechArticle';
+  headline: string;
+  description: string;
+  datePublished: string;
+  dateModified?: string;
+  authorName?: string;
+  section?: string;
+  keywords?: string[];
+}
+
+export interface FaqSchemaItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPath: string;
+  railContext?: 'home' | 'default' | 'service' | 'iepl' | 'iplc' | 'pricing' | 'budget';
+  activeSlug?: string;
+  toc?: TocItem[];
+  breadcrumbs?: BreadcrumbItem[];
+  articleSchema?: ArticleSchemaInput;
+  faqSchema?: FaqSchemaItem[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = getSiteInfo().description ||
+    '机场 Scope（Jichang Scope）专注跨境专线网络架构观察、23 家机场服务公开资料档案、VLESS 与 IEPL/IPLC 线路解析及多平台客户端配置文档。',
+  currentPath,
+  railContext = 'default',
+  activeSlug,
+  toc = [],
+  breadcrumbs,
+  articleSchema,
+  faqSchema,
+  noindex = false,
+} = Astro.props;
+
+const site = getSiteInfo();
+const fullTitle = title === site.brandCn ? site.title : `${title} | ${site.brandCn}`;
+const normalizedPath = currentPath === '/' ? '/' : currentPath.replace(/\/+$/, '');
+const canonicalUrl = `${site.domain}${normalizedPath}`;
+const orgId = `${site.domain}/#organization`;
+const websiteId = `${site.domain}/#website`;
+const basePath = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+const iconVersion = '20261217';
+const withBase = (relPath: string) => `${basePath}${relPath.replace(/^\/+/, '')}`;
+
+const effectiveBreadcrumbs: BreadcrumbItem[] =
+  breadcrumbs && breadcrumbs.length > 0
+    ? breadcrumbs
+    : normalizedPath === '/'
+      ? []
+      : [
+          { name: '网站首页', href: '/' },
+          { name: title, href: normalizedPath },
+        ];
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': orgId,
+    name: site.brandCn,
+    alternateName: site.brandEn,
+    url: `${site.domain}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${site.domain}/brand/logo-icon-512.png`,
+    },
+  },
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: `${site.domain}/`,
+    name: site.brandCn,
+    alternateName: site.brandEn,
+    inLanguage: 'zh-CN',
+    publisher: { '@id': orgId },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${site.domain}/hot-search?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+];
+
+if (effectiveBreadcrumbs.length > 0) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: effectiveBreadcrumbs.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: `${site.domain}${item.href === '/' ? '/' : item.href.replace(/\/+$/, '')}`,
+    })),
+  });
+}
+
+if (articleSchema) {
+  graph.push({
+    '@type': articleSchema.type || 'Article',
+    headline: articleSchema.headline,
+    description: articleSchema.description,
+    datePublished: articleSchema.datePublished,
+    dateModified: articleSchema.dateModified || articleSchema.datePublished,
+    inLanguage: 'zh-CN',
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonicalUrl,
+    },
+    author: articleSchema.authorName
+      ? { '@type': 'Organization', name: articleSchema.authorName, url: `${site.domain}/` }
+      : { '@id': orgId },
+    publisher: { '@id': orgId },
+    ...(articleSchema.section ? { articleSection: articleSchema.section } : {}),
+    ...(articleSchema.keywords && articleSchema.keywords.length > 0
+      ? { keywords: articleSchema.keywords.join(', ') }
+      : {}),
+  });
+}
+
+if (faqSchema && faqSchema.length > 0) {
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: faqSchema.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.answer,
+      },
+    })),
+  });
+}
+
+const jsonLdString = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': graph,
+});
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    <link rel="shortcut icon" href={withBase(`favicon.ico?v=${iconVersion}`)} />
+    <link rel="icon" href={withBase(`favicon.ico?v=${iconVersion}`)} sizes="any" />
+    <link rel="icon" type="image/svg+xml" href={withBase(`favicon.svg?v=${iconVersion}`)} />
+    <link rel="icon" type="image/png" sizes="32x32" href={withBase(`favicon-32x32.png?v=${iconVersion}`)} />
+    <link rel="icon" type="image/png" sizes="16x16" href={withBase(`favicon-16x16.png?v=${iconVersion}`)} />
+    <link rel="apple-touch-icon" sizes="180x180" href={withBase(`apple-touch-icon.png?v=${iconVersion}`)} />
+    <link rel="manifest" href={withBase(`site.webmanifest?v=${iconVersion}`)} />
+    <meta name="theme-color" content="#1E3A30" />
+    <meta property="og:type" content={articleSchema ? 'article' : 'website'} />
+    <meta property="og:site_name" content={site.brandCn} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content={`${site.domain}/brand/logo-icon-512.png`} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${site.domain}/brand/logo-icon-512.png`} />
+    <script type="application/ld+json" set:html={jsonLdString} />
+  </head>
+  <body data-sidebar-collapsed="false" data-mobile-nav="closed">
+    <script is:inline>
+      (function () {
+        if (window.location.protocol !== 'file:') return;
+        var cleanHref = window.location.href.split(/[?#]/)[0];
+        var distMarker = '/dist/';
+        var idx = cleanHref.lastIndexOf(distMarker);
+        var distBase = idx !== -1
+          ? cleanHref.slice(0, idx + distMarker.length)
+          : cleanHref.replace(/[^/]*$/, '') + 'dist/';
+
+        function rewriteAssets() {
+          document.querySelectorAll('link[href^="/_astro/"], link[href^="/favicon"], link[href^="/apple-touch-icon"], link[href^="/site.webmanifest"]').forEach(function (el) {
+            var h = el.getAttribute('href');
+            if (!h) return;
+            var cleanRel = h.split('?')[0].slice(1);
+            var resolved = distBase + cleanRel;
+            var rel = el.getAttribute('rel') || '';
+            if ((rel === 'stylesheet' || rel.indexOf('icon') !== -1 || rel === 'manifest') && el.parentNode) {
+              var fresh = document.createElement('link');
+              for (var i = 0; i < el.attributes.length; i++) {
+                var attr = el.attributes[i];
+                if (attr.name !== 'href') fresh.setAttribute(attr.name, attr.value);
+              }
+              fresh.href = resolved;
+              el.parentNode.replaceChild(fresh, el);
+            } else {
+              el.setAttribute('href', resolved);
+            }
+          });
+          document.querySelectorAll('img[src^="/brand/"]').forEach(function (el) {
+            var s = el.getAttribute('src');
+            if (s) el.setAttribute('src', distBase + s.slice(1));
+          });
+          document.querySelectorAll('a[href^="/go/"]').forEach(function (el) {
+            var h = el.getAttribute('href');
+            if (h) el.setAttribute('href', 'http://127.0.0.1:4321' + h);
+          });
+        }
+
+        rewriteAssets();
+        document.addEventListener('DOMContentLoaded', rewriteAssets);
+
+        document.addEventListener('click', function (e) {
+          var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+          if (!a) return;
+          var raw = a.getAttribute('href');
+          if (!raw || !raw.startsWith('/')) return;
+
+          if (raw.startsWith('/go/')) {
+            a.setAttribute('href', 'http://127.0.0.1:4321' + raw);
+            return;
+          }
+
+          e.preventDefault();
+          var hashIdx = raw.indexOf('#');
+          var qIdx = raw.indexOf('?');
+          var splitAt = -1;
+          if (qIdx !== -1 && hashIdx !== -1) splitAt = Math.min(qIdx, hashIdx);
+          else splitAt = qIdx !== -1 ? qIdx : hashIdx;
+
+          var pathPart = splitAt === -1 ? raw : raw.slice(0, splitAt);
+          var suffix = splitAt === -1 ? '' : raw.slice(splitAt);
+          var clean = pathPart.replace(/^\/+/, '').replace(/\/+$/, '');
+          var dest = clean ? distBase + clean + '/index.html' + suffix : distBase + 'index.html' + suffix;
+          window.location.href = dest;
+        });
+      })();
+    </script>
+    <header class="mobile-topbar">
+      <BrandLogo idPrefix="mobile" variant="dark" size={32} />
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobile-nav-open"
+        aria-label="打开导航菜单"
+      >
+        <NavIcon name="menu" size={16} />
+        <span>导航</span>
+      </button>
+    </header>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+
+    <div class="scope-shell">
+      <LeftSidebar currentPath={currentPath} />
+
+      <main class="main-stage" id="main-content">
+        <div class="main-inner">
+          {articleSchema && (
+            <div class="article-brand-bar" aria-label="文章归属品牌标识">
+              <BrandLogo idPrefix="article" variant="light" size={26} />
+              <span class="article-brand-tagline mono">{site.subtitleEn}</span>
+            </div>
+          )}
+          <slot />
+          <SiteFooter />
+        </div>
+      </main>
+
+      <RightRail context={railContext} activeSlug={activeSlug} toc={toc} />
+    </div>
+
+    <script is:inline>
+      (function () {
+        document.addEventListener('click', function (e) {
+          const btn = e.target && e.target.closest ? e.target.closest('[data-copy-code]') : null;
+          if (!btn) return;
+          const code = btn.getAttribute('data-copy-code');
+          if (!code) return;
+
+          function markCopied() {
+            const orig = btn.innerHTML;
+            btn.classList.add('is-copied');
+            btn.textContent = '已复制: ' + code;
+            setTimeout(function () {
+              btn.classList.remove('is-copied');
+              btn.innerHTML = orig;
+            }, 1400);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(markCopied).catch(markCopied);
+          } else {
+            const input = document.createElement('input');
+            input.value = code;
+            document.body.appendChild(input);
+            input.select();
+            try {
+              document.execCommand('copy');
+            } catch (_) {}
+            document.body.removeChild(input);
+            markCopied();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

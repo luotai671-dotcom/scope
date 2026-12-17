@@ -1,0 +1,23 @@
+---
+import OsTutorialHub from '@components/OsTutorialHub.astro';
+---
+
+<OsTutorialHub
+  os="windows"
+  title="Windows 教程"
+  description="Windows 10/11 平台 VLESS 客户端教程：Clash Verge Rev 与 v2rayN 安装、订阅导入、WinTUN 与故障排查。"
+  lead="适用于 Windows 10 与 Windows 11（x64 / ARM64），本频道提供 Clash Verge Rev（Mihomo 内核）与 v2rayN（Xray-core / sing-box 多核）两套独立完整教程。"
+  sections={[
+    {
+      id: 'win-architecture',
+      heading: 'Windows 代理接管双模式：系统代理 vs 服务模式 WinTUN',
+      paragraphs: [
+        'Windows 桌面环境下，浏览器和部分 Electron 应用会自动读取系统代理端口；但命令行工具（Git、npm、PowerShell）、WSL 以及部分桌面客户端会绕过系统代理。因此需要结合服务模式激活 WinTUN 虚拟网卡才能实现全系统规则分流。',
+      ],
+      bullets: [
+        '习惯 YAML 规则集与直观界面：优先查看上方 Clash Verge Rev 完整教程。',
+        '偏好原生 Xray-core 与多协议灵活性：优先查看上方 v2rayN 完整教程。',
+      ],
+    },
+  ]}
+/>

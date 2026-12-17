@@ -1,0 +1,80 @@
+---
+import NavIcon from '@components/NavIcon.astro';
+import { getLineBadgeClass, type ServiceItem } from '@lib/data';
+
+interface Props {
+  service: ServiceItem;
+}
+
+const { service } = Astro.props;
+---
+
+<article
+  class="service-card"
+  data-service-card
+  data-rank={service.rank}
+  data-price={service.startingPrice}
+  data-name={service.name.toLowerCase()}
+  data-line={service.lineType.toLowerCase()}
+  data-coupon={service.couponStatus}
+>
+  <div class="service-card-top">
+    <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+      <span class={`badge ${service.rank <= 2 ? 'badge-rank-top' : 'badge-rank'}`}>
+        #{String(service.rank).padStart(2, '0')}
+      </span>
+      <a href={service.detailPath} class="service-card-name">{service.name}</a>
+    </div>
+    <span class="price-cell">{service.startingPriceText}</span>
+  </div>
+
+  <div class="badge-row">
+    {service.lineTags.map((tag) => (
+      <span class={`badge ${getLineBadgeClass(tag)}`}>{tag}</span>
+    ))}
+    <span class="badge badge-vless">{service.protocol}</span>
+  </div>
+
+  <div class="service-card-meta">
+    <div class="meta-kv">
+      <span class="meta-k">优惠码</span>
+      <span class="meta-v">
+        {service.couponStatus === 'available' && service.couponCode ? (
+          <button
+            type="button"
+            class="btn-copy"
+            data-copy-code={service.couponCode}
+            title="点击复制优惠码"
+          >
+            {service.couponCode}
+          </button>
+        ) : (
+          <span class="badge badge-muted">{service.couponLabel}</span>
+        )}
+      </span>
+    </div>
+    <div class="meta-kv">
+      <span class="meta-k">推广属性</span>
+      <span class="meta-v" style="font-size:0.78rem;color:var(--brand-cyan);">
+        <a href="/affiliate-disclosure" style="color:var(--brand-cyan);">商业推广 · 内部直达</a>
+      </span>
+    </div>
+  </div>
+
+  <div class="service-card-actions">
+    <div style="display:flex;gap:6px;">
+      <a href={service.detailPath} class="btn btn-secondary btn-sm">档案</a>
+      <a href={`/reviews/${service.slug}`} class="btn btn-secondary btn-sm">测评</a>
+    </div>
+    <a
+      href={service.goPath}
+      target="_blank"
+      rel="sponsored nofollow noopener noreferrer"
+      class="btn btn-primary btn-sm"
+      aria-label={`查看 ${service.name} 官网`}
+    >
+      查看官网
+      <NavIcon name="external" size={12} />
+    </a>
+  </div>
+</article>

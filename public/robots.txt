@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /go/
+Disallow: /data/
+
+Sitemap: https://jichangscope.homes/sitemap.xml

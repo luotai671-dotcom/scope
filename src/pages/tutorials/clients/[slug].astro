@@ -1,0 +1,120 @@
+---
+import { getCollection, render } from 'astro:content';
+import geoBriefs from '@data/geo-briefs.json';
+import GeoSummaryCard, { type GeoBrief } from '@components/GeoSummaryCard.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ServiceTable from '@components/ServiceTable.astro';
+import { getOsDisplayName, getServicesByIds } from '@lib/data';
+
+export async function getStaticPaths() {
+  const tutorials = await getCollection('tutorials');
+  return tutorials.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: Awaited<ReturnType<typeof getCollection<'tutorials'>>>[number];
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const osLabel = getOsDisplayName(entry.data.os);
+const relatedServices = getServicesByIds(entry.data.relatedServiceIds);
+const brief = (geoBriefs as Record<string, GeoBrief>)[entry.data.slug];
+const siblingTutorials = (await getCollection('tutorials')).filter(
+  (t) => t.data.os === entry.data.os && t.data.slug !== entry.data.slug
+);
+
+const toc = headings
+  .filter((h) => h.depth === 2)
+  .map((h) => ({ id: h.slug, label: h.text }));
+if (brief) {
+  toc.push({ id: 'official-references', label: '官方文档与参考资料' });
+}
+if (relatedServices.length > 0) {
+  toc.push({ id: 'related-services', label: '推荐验证机场' });
+}
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.summary}
+  currentPath={`/tutorials/clients/${entry.data.slug}`}
+  toc={toc}
+  breadcrumbs={[
+    { name: '网站首页', href: '/' },
+    { name: '软件教程', href: '/tutorials' },
+    { name: `${osLabel} 教程`, href: `/tutorials/${entry.data.os}` },
+    { name: entry.data.clientName, href: `/tutorials/clients/${entry.data.slug}` },
+  ]}
+  articleSchema={{
+    type: 'TechArticle',
+    headline: entry.data.title,
+    description: entry.data.summary,
+    datePublished: entry.data.publishedAt,
+    dateModified: entry.data.publishedAt,
+    section: `${osLabel} 软件教程`,
+    keywords: entry.data.tags,
+  }}
+>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <a href="/tutorials">软件教程</a>
+      <span>/</span>
+      <a href={`/tutorials/${entry.data.os}`}>{osLabel} 教程</a>
+      <span>/</span>
+      <span>{entry.data.clientName}</span>
+    </nav>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+      <span class="badge badge-iepl">{osLabel}</span>
+      <span class="badge badge-vless">{entry.data.coreEngine}</span>
+      <span class={`badge ${entry.data.supportsTun ? 'badge-iplc' : 'badge-muted'}`}>
+        {entry.data.supportsTun ? '支持桌面 TUN 模式' : '采用系统 VPN/NetworkExtension 框架'}
+      </span>
+    </div>
+    <h1>{entry.data.title}</h1>
+    <p class="page-lead">{entry.data.summary}</p>
+  </header>
+
+  {brief && <GeoSummaryCard brief={brief} mode="top" />}
+
+  <article class="scope-card scope-prose">
+    <Content />
+  </article>
+
+  {brief && <GeoSummaryCard brief={brief} mode="refs" />}
+
+  {siblingTutorials.length > 0 && (
+    <section class="scope-card">
+      <div class="section-head">
+        <h2 class="section-title">{osLabel} 平台其他独立客户端教程</h2>
+        <a href={`/tutorials/${entry.data.os}`} class="btn btn-secondary btn-sm">返回 {osLabel} 总览</a>
+      </div>
+      <div class="cards-grid">
+        {siblingTutorials.map((sib) => (
+          <a href={`/tutorials/clients/${sib.data.slug}`} class="scope-card scope-card-compact" style="display:block;color:inherit;">
+            <strong style="display:block;color:var(--brand-cobalt);margin-bottom:4px;">{sib.data.clientName} 完整教程 →</strong>
+            <span style="font-size:0.84rem;color:var(--text-secondary);">{sib.data.summary}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {relatedServices.length > 0 && (
+    <section class="scope-card" id="related-services">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">支持 VLESS 协议的关联测试机场</h2>
+          <p class="section-sub">购买并取得订阅链接后，按上方步骤导入 {entry.data.clientName} 即可。</p>
+        </div>
+        <a href="/services/shandianshu" class="btn btn-cyan btn-sm">查看闪电鼠档案</a>
+      </div>
+      <ServiceTable services={relatedServices} tableId="tutorial-related-table" />
+    </section>
+  )}
+</BaseLayout>

@@ -1,0 +1,239 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import NavIcon from '@components/NavIcon.astro';
+import {
+  getAllAiCategories,
+  getAiPricingDisclaimer,
+  getAiToolsByCategory,
+  type AiCategory,
+} from '@lib/ai-tools';
+import { getArticles } from '@lib/data';
+
+export async function getStaticPaths() {
+  const categories = getAllAiCategories();
+  return categories.map((category) => ({
+    params: { slug: category.slug },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: AiCategory;
+}
+
+const { category } = Astro.props;
+const allCategories = getAllAiCategories();
+const otherCategories = allCategories.filter((c) => c.slug !== category.slug);
+const categoryTools = getAiToolsByCategory(category.id);
+const introParagraphs = category.article.intro.split(/\n\n+/).filter(Boolean);
+const pricingDisclaimer = getAiPricingDisclaimer();
+
+const toolOrder = new Map(categoryTools.map((t, i) => [t.slug, i]));
+const stageOrder: Record<string, number> = { beginner: 1, 'deep-dive': 2, advanced: 3 };
+const categoryArticles = (await getCollection('aiArticles'))
+  .filter((a) => a.data.categoryId === category.id)
+  .sort((a, b) => {
+    const ta = toolOrder.get(a.data.toolSlug) ?? 99;
+    const tb = toolOrder.get(b.data.toolSlug) ?? 99;
+    if (ta !== tb) return ta - tb;
+    return (stageOrder[a.data.stage] || 9) - (stageOrder[b.data.stage] || 9);
+  });
+
+const articleMap = new Map(getArticles().map((a) => [a.href, a]));
+const relatedArticles = category.relatedArticleHrefs
+  .map((href) => {
+    const found = articleMap.get(href);
+    if (found) return found;
+    if (href === '/services/shandianshu') {
+      return { href, title: '闪电鼠 (#01) 完整技术档案', category: '机场档案', summary: '8元/月 IEPL + 内网专线与 VLESS 协议基线参考。' };
+    }
+    if (href === '/buying-guide') {
+      return { href, title: '机场购买指南与选型五步核对', category: '核心指南', summary: '专线分类、预算控制、客户端配置与试错规范。' };
+    }
+    return null;
+  })
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const toc = [
+  { id: 'category-tools', label: `本类收录工具（${categoryTools.length} 款）` },
+  { id: 'category-articles', label: `本类独立教程文库（${categoryArticles.length} 篇）` },
+  { id: 'category-overview', label: '专题背景与行业定位' },
+  { id: 'category-criteria', label: '核心选型评估维度' },
+  { id: 'category-workflow', label: '标准化工作流建议' },
+  { id: 'category-routing', label: '网络分流与稳定性提示' },
+  { id: 'category-faq', label: '分类高频常见问题' },
+  { id: 'category-related', label: '关联技术文章与分类导航' },
+];
+---
+
+<BaseLayout
+  title={category.seo.title}
+  description={category.seo.description}
+  currentPath={category.href}
+  breadcrumbs={[
+    { name: '网站首页', href: '/' },
+    { name: 'AI 工具大全', href: '/ai-tools' },
+    { name: category.name, href: category.href },
+  ]}
+  articleSchema={{
+    type: 'Article',
+    headline: category.article.title,
+    description: category.seo.description,
+    datePublished: '2026-12-17',
+    dateModified: '2026-12-17',
+    section: category.name,
+    keywords: category.seo.keywords,
+  }}
+  faqSchema={category.article.faqs}
+  toc={toc}
+>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <a href="/ai-tools">AI 工具大全</a>
+      <span>/</span>
+      <span>{category.name}</span>
+    </nav>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+      <span class="badge badge-rank-top mono">分类专栏 #{String(category.order).padStart(2, '0')} / 10</span>
+      <a href="/ai-tools" class="btn btn-secondary btn-sm">返回 AI 工具大全</a>
+    </div>
+    <h1>{category.article.title}</h1>
+    <p class="page-lead">{category.summary}</p>
+  </header>
+
+  <div class="callout">
+    <strong>官方定价与配额口径说明</strong>
+    <span>{pricingDisclaimer}</span>
+  </div>
+
+  <!-- 本分类下工具横向对比与独立页入口 -->
+  <section class="scope-card" id="category-tools">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">本分类收录工具独立档案（{categoryTools.length} 款）</h2>
+        <p class="section-sub">点击任一工具进入完整独立详情页，查看教程、平台要求、优缺点与真实工作流。</p>
+      </div>
+    </div>
+    <div class="home-grid-2">
+      {categoryTools.map((tool) => (
+        <article class="scope-card scope-card-compact" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:var(--surface-subtle);">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <h3 style="margin:0;font-size:1.08rem;">
+                <a href={tool.href} style="color:var(--text-primary);font-weight:750;">{tool.name}</a>
+              </h3>
+              <span class="badge badge-muted">{tool.brand}</span>
+            </div>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin:0;">{tool.positioning}</p>
+            <div class="badge-row">
+              {tool.platforms.map((p) => (
+                <span class="badge badge-vless">{p}</span>
+              ))}
+            </div>
+            <div style="font-size:0.82rem;color:var(--text-secondary);background:var(--surface-card);padding:8px 10px;border-radius:var(--radius-sm);border:1px solid var(--border-hairline);">
+              <div><strong>免费方案：</strong>{tool.pricing.freeTier}</div>
+              <div style="margin-top:4px;"><strong>付费起始：</strong>{tool.pricing.paidPlans[0]?.plan} — {tool.pricing.paidPlans[0]?.price}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href={tool.href} class="btn btn-primary btn-sm">查看 {tool.name} 深度教程 →</a>
+            <a href={tool.officialUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+              官方网站
+              <NavIcon name="external" size={12} />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 本分类下工具独立原创教程文库 -->
+  <section class="scope-card" id="category-articles">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">本分类工具原创教程文库（{categoryArticles.length} 篇）</h2>
+        <p class="section-sub">覆盖本分类全部工具的新手入门、深度实战与进阶工作流排错，每篇独立 URL。</p>
+      </div>
+      <a href="/ai-tools" class="btn btn-secondary btn-sm">AI 工具全集 →</a>
+    </div>
+    <div class="articles-grid-3">
+      {categoryArticles.map((art) => (
+        <a href={`/ai-tools/articles/${art.data.slug}`} class="article-compact-card" style="background:var(--surface-subtle);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="badge badge-iepl">{art.data.toolName}</span>
+            <span class="badge badge-vless">{art.data.stageLabel}</span>
+          </div>
+          <strong style="font-size:0.9rem;color:var(--text-primary);line-height:1.4;">{art.data.title}</strong>
+          <span class="line-clamp-2" style="font-size:0.79rem;color:var(--text-secondary);">{art.data.metaDescription}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 分类专题深度文章 -->
+  <article class="scope-card scope-prose">
+    <h2 id="category-overview">一、分类定位与技术背景</h2>
+    {introParagraphs.map((para) => (
+      <p>{para}</p>
+    ))}
+
+    <h2 id="category-criteria">二、核心选型评估维度</h2>
+    <ul>
+      {category.article.selectionCriteria.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+
+    <h2 id="category-workflow">三、推荐工程化工作流</h2>
+    <ol>
+      {category.article.workflowAdvice.map((step) => (
+        <li>{step}</li>
+      ))}
+    </ol>
+
+    <h2 id="category-routing">四、跨境网络访问与分流稳定性提示</h2>
+    <blockquote>{category.article.networkRoutingNote}</blockquote>
+  </article>
+
+  <!-- 分类 FAQ -->
+  <section class="scope-card" id="category-faq">
+    <h2 class="section-title" style="margin-bottom:12px;">{category.name} · 常见问题解答</h2>
+    <div class="faq-grid">
+      {category.article.faqs.map((faq, idx) => (
+        <article class="faq-item">
+          <h3>{idx + 1}. {faq.question}</h3>
+          <p>{faq.answer}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 关联文章与其余 9 个分类导航 -->
+  <section class="scope-card tech-topic-card" id="category-related">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">相关技术文章与其余分类专栏</h2>
+        <p class="section-sub">结合客户端路由设置与同站其他 AI 工具分类完成体系化配置。</p>
+      </div>
+    </div>
+    <div class="home-grid-3" style="margin-bottom:16px;">
+      {relatedArticles.map((art) => (
+        <a href={art.href} class="article-compact-card" style="background:var(--surface-card);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="badge badge-iepl">{art.category}</span>
+          </div>
+          <strong style="color:var(--brand-cobalt);font-size:0.93rem;">{art.title}</strong>
+          <span style="font-size:0.81rem;color:var(--text-secondary);">{art.summary}</span>
+        </a>
+      ))}
+    </div>
+    <div class="badge-row">
+      {otherCategories.map((c) => (
+        <a href={c.href} class="btn btn-secondary btn-sm">{c.name}</a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

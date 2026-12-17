@@ -1,0 +1,88 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ServiceTable from '@components/ServiceTable.astro';
+import { getOsDisplayName, getTopServices } from '@lib/data';
+
+const allTutorials = await getCollection('tutorials');
+const multiPlatformTech = (await getCollection('tech')).find((t) => t.data.slug === 'multi-platform-client-architecture');
+const topServices = getTopServices(5);
+
+const osList: Array<{ key: 'windows' | 'macos' | 'linux' | 'ios' | 'android' | 'ipados'; desc: string }> = [
+  { key: 'windows', desc: 'Clash Verge Rev 与 v2rayN：覆盖 WinTUN 服务模式与多核切换。' },
+  { key: 'macos', desc: 'Clash Verge Rev 与 Stash：覆盖 Apple Silicon 兼容、授权助手与原生规则覆写。' },
+  { key: 'linux', desc: 'Mihomo 与 sing-box：覆盖 systemd 守护进程、nftables/TProxy 与无桌面面板。' },
+  { key: 'ios', desc: 'Shadowrocket 与 Loon：覆盖外区 App Store 切换、NetworkExtension 与插件脚本。' },
+  { key: 'android', desc: 'Clash Meta for Android 与 v2rayNG：覆盖 VpnService 分应用代理与后台保活。' },
+  { key: 'ipados', desc: 'Shadowrocket 与 Stash iPadOS：覆盖分屏多任务、iCloud 规则同步与休眠恢复。' },
+];
+---
+
+<BaseLayout
+  title="软件教程"
+  description="全平台 VLESS 代理客户端教程总览：覆盖 Windows、macOS、Linux、iOS、Android 与 iPadOS 12 篇独立实操教程。"
+  currentPath="/tutorials"
+>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <span>软件教程</span>
+    </nav>
+    <h1>全平台软件教程中心（6 大系统 · 12 篇独立客户端手册）</h1>
+    <p class="page-lead">
+      本站收录的 23 家机场统一支持 VLESS 协议。以下按桌面端与移动端架构差异提供 12 篇完整客户端教程（每篇均含下载、安装、VLESS 兼容、DNS、系统接管与排障细节）。
+    </p>
+  </header>
+
+  {multiPlatformTech && (
+    <section class="callout">
+      <strong>推荐先阅读架构原理：{multiPlatformTech.data.title}</strong>
+      <span>
+        {multiPlatformTech.data.summary}{' '}
+        <a href={`/tech/articles/${multiPlatformTech.data.slug}`}>阅读完整技术解析 →</a>
+      </span>
+    </section>
+  )}
+
+  <section class="scope-card">
+    <h2 class="section-title" style="margin-bottom:14px;">按操作系统选择教程与对应客户端</h2>
+    <div class="home-grid-2">
+      {osList.map((item) => {
+        const items = allTutorials.filter((t) => t.data.os === item.key);
+        return (
+          <div class="scope-card scope-card-compact" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <a href={`/tutorials/${item.key}`} style="font-size:1.05rem;font-weight:700;color:var(--brand-cobalt);">
+                {getOsDisplayName(item.key)} 教程 →
+              </a>
+              <span class="badge badge-iepl">{items.length} 篇独立指南</span>
+            </div>
+            <p style="font-size:0.84rem;color:var(--text-secondary);">{item.desc}</p>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              {items.map((tut) => (
+                <a
+                  href={`/tutorials/clients/${tut.data.slug}`}
+                  class="topic-link-item"
+                >
+                  <span><strong>{tut.data.clientName}</strong> · {tut.data.title}</span>
+                  <span class="badge badge-vless">教程</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="scope-card">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">常用测试与接入推荐机场</h2>
+        <p class="section-sub">取得订阅链接后，按对应系统客户端教程导入即可使用。</p>
+      </div>
+    </div>
+    <ServiceTable services={topServices} tableId="tutorials-top-table" />
+  </section>
+</BaseLayout>

@@ -1,0 +1,390 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ServiceTable from '@components/ServiceTable.astro';
+import { getAllServices, getArticles, getServiceBySlug } from '@lib/data';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('budgetTopics');
+  return entries.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: Awaited<ReturnType<typeof getCollection<'budgetTopics'>>>[number];
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const topicThemeMap: Record<
+  'free' | 'one-yuan' | 'one-cent' | 'cheap',
+  { accent: string; tint: string; badgeBg: string; tag: string }
+> = {
+  free: { accent: '#3F735D', tint: '#EDF4F0', badgeBg: '#E3EFE9', tag: '免费观测专题' },
+  'one-yuan': { accent: '#B77A4D', tint: '#FAF3EA', badgeBg: '#F4E6D6', tag: '一元成本专题' },
+  'one-cent': { accent: '#9F5D3D', tint: '#F8EFEA', badgeBg: '#F1DFD5', tag: '一分风险专题' },
+  cheap: { accent: '#2D5F53', tint: '#EBF3F0', badgeBg: '#DCECE6', tag: '低价选型专题' },
+};
+const topicTheme = topicThemeMap[entry.data.topicId];
+const topicStyleVars = `--topic-accent:${topicTheme.accent};--topic-tint:${topicTheme.tint};--topic-badge-bg:${topicTheme.badgeBg};`;
+
+const allBudgetDocs = await getCollection('budgetTopics');
+const topicOrder: Record<string, number> = { free: 1, 'one-yuan': 2, 'one-cent': 3, cheap: 4 };
+const sortedAllDocs = [...allBudgetDocs].sort((a, b) => {
+  const ta = topicOrder[a.data.topicId] ?? 9;
+  const tb = topicOrder[b.data.topicId] ?? 9;
+  if (ta !== tb) return ta - tb;
+  return a.data.articleOrder - b.data.articleOrder;
+});
+
+const siblingArticles = sortedAllDocs.filter((d) => d.data.topicId === entry.data.topicId);
+const crossTopicRelated = sortedAllDocs
+  .filter((d) => d.data.slug !== entry.data.slug && d.data.topicId !== entry.data.topicId)
+  .slice(0, 2);
+const relatedBudgetArticles = [
+  ...siblingArticles.filter((d) => d.data.slug !== entry.data.slug),
+  ...crossTopicRelated,
+];
+
+const topicGroups = [
+  { id: 'free', name: '免费机场专题', docs: sortedAllDocs.filter((d) => d.data.topicId === 'free') },
+  { id: 'one-yuan', name: '一元机场专题', docs: sortedAllDocs.filter((d) => d.data.topicId === 'one-yuan') },
+  { id: 'one-cent', name: '一分机场专题', docs: sortedAllDocs.filter((d) => d.data.topicId === 'one-cent') },
+  { id: 'cheap', name: '便宜机场专题', docs: sortedAllDocs.filter((d) => d.data.topicId === 'cheap') },
+];
+
+const shandianshu = getServiceBySlug('shandianshu')!;
+const entryServices = getAllServices().filter((s) => s.startingPrice <= 10);
+const articleMap = new Map(getArticles().map((a) => [a.href, a]));
+const relatedInternal = entry.data.relatedArticleHrefs
+  .map((href) => {
+    const found = articleMap.get(href);
+    if (found) return found;
+    if (href === '/pricing') {
+      return { href, title: '23 家机场月付起步价格对比矩阵', category: '价格对比', summary: '覆盖 8 元至 30 元档位起步门槛、协议与优惠码总览。' };
+    }
+    if (href === '/buying-guide') {
+      return { href, title: '机场购买指南与选型五步核对', category: '购买指南', summary: '专线分类、预算控制、客户端配置与试错规范。' };
+    }
+    if (href === '/services/shandianshu') {
+      return { href, title: '闪电鼠 (#01) 完整技术档案', category: '机场档案', summary: '8元/月 IEPL + 内网专线与 VLESS 协议基线参考。' };
+    }
+    if (href === '/tutorials/windows') {
+      return { href, title: 'Windows 客户端教程汇总', category: '软件教程', summary: 'Clash Verge Rev 与 v2rayN 安装、分流规则及 TUN 模式指引。' };
+    }
+    if (href === '/reviews') {
+      return { href, title: '23 家机场独立测评索引', category: '机场测评', summary: '逐一查验计费模式、专线特性与购买前核对要点。' };
+    }
+    return null;
+  })
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const currentPath = `/${entry.data.slug}`;
+const toc = [
+  { id: 'article-summary', label: '独立摘要与核心结论' },
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, label: h.text })),
+  { id: 'shandianshu-cta', label: '闪电鼠专线对照入口' },
+  { id: 'article-faq', label: '常见问题 FAQ' },
+  { id: 'related-content-hub', label: '相关专题与站内延伸' },
+  { id: 'budget-topics-nav', label: '四大低价/免费专题全览' },
+  { id: 'budget-tier-reference', label: '8–10元起步专线基准表' },
+];
+---
+
+<BaseLayout
+  title={entry.data.metaTitle}
+  description={entry.data.metaDescription}
+  currentPath={currentPath}
+  railContext="budget"
+  breadcrumbs={[
+    { name: '网站首页', href: '/' },
+    { name: '机场价格对比', href: '/pricing' },
+    { name: entry.data.topicName, href: currentPath },
+  ]}
+  articleSchema={{
+    type: 'Article',
+    headline: entry.data.title,
+    description: entry.data.metaDescription,
+    datePublished: entry.data.publishedAt,
+    dateModified: entry.data.updatedAt,
+    authorName: entry.data.author,
+    section: entry.data.topicName,
+    keywords: entry.data.keywords,
+  }}
+  faqSchema={entry.data.faqs}
+  toc={toc}
+>
+  <header class="page-header" style={`${topicStyleVars}border-top:3px solid var(--topic-accent);`}>
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <a href="/pricing">机场价格对比</a>
+      <span>/</span>
+      <span>{entry.data.topicName}</span>
+      <span>/</span>
+      <span>专题第 {entry.data.articleOrder} 篇</span>
+    </nav>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+      <div class="badge-row">
+        <span class="badge" style={`background:${topicTheme.badgeBg};color:${topicTheme.accent};border-color:${topicTheme.accent};`}>
+          {entry.data.topicName} · {topicTheme.tag}
+        </span>
+        <span class="badge badge-iepl">独立专题文章 #{entry.data.articleOrder}</span>
+        <span class="badge badge-muted">作者：{entry.data.author}</span>
+        <span class="mono" style="font-size:0.78rem;color:var(--text-muted);">发布 {entry.data.publishedAt} · 更新 {entry.data.updatedAt}</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="/pricing" class="btn btn-secondary btn-sm">查看 23 家价格对比</a>
+        <a href="/buying-guide" class="btn btn-copper btn-sm">机场购买指南 →</a>
+      </div>
+    </div>
+    <h1>{entry.data.title}</h1>
+    <p class="page-lead">{entry.data.summary}</p>
+  </header>
+
+  <section
+    class="scope-card scope-card-compact"
+    id="article-summary"
+    style={`${topicStyleVars}border-left:4px solid var(--topic-accent);background:var(--topic-tint);`}
+  >
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <strong style={`font-size:0.95rem;color:${topicTheme.accent};`}>独立摘要与直接结论（GEO 速览）</strong>
+        <div class="badge-row">
+          {entry.data.keywords.slice(0, 4).map((kw) => (
+            <span class="badge badge-vless">{kw}</span>
+          ))}
+        </div>
+      </div>
+      <p style="margin:0;font-size:0.88rem;color:var(--text-primary);line-height:1.6;">
+        <strong>核心结论：</strong>{entry.data.directAnswer}
+      </p>
+    </div>
+  </section>
+
+  <details class="mobile-toc-accordion scope-card scope-card-compact" style={topicStyleVars} aria-label="移动端文章目录">
+    <summary class="mobile-toc-summary">
+      <span>展开本篇结构目录（共 {toc.length} 节）</span>
+      <span class="mobile-toc-chevron mono">▼ 目录</span>
+    </summary>
+    <ul class="mobile-toc-list">
+      {toc.map((item) => (
+        <li>
+          <a href={`#${item.id}`}>{item.label}</a>
+        </li>
+      ))}
+    </ul>
+  </details>
+
+  {siblingArticles.length > 1 && (
+    <section class="scope-card scope-card-compact" style={topicStyleVars} aria-label={`${entry.data.topicName} 系列篇目`}>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+        <strong style="font-size:0.92rem;color:var(--text-primary);">{entry.data.topicName} · 同专题系列文章（共 {siblingArticles.length} 篇）</strong>
+        <a href="/pricing#budget-topics-hub" style="font-size:0.8rem;">返回全部四大专题 →</a>
+      </div>
+      <div class="home-grid-2">
+        {siblingArticles.map((sib) => {
+          const isCurrent = sib.data.slug === entry.data.slug;
+          return (
+            <a
+              href={`/${sib.data.slug}`}
+              class="article-compact-card"
+              style={isCurrent ? `border-color:${topicTheme.accent};background:${topicTheme.tint};` : undefined}
+            >
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                <span class={`badge ${isCurrent ? 'badge-rank-top' : 'badge-vless'}`}>第 {sib.data.articleOrder} 篇</span>
+                {isCurrent && <span style={`font-size:0.74rem;color:${topicTheme.accent};font-weight:700;`}>当前阅读</span>}
+              </div>
+              <strong style="font-size:0.9rem;color:var(--text-primary);line-height:1.4;">{sib.data.title}</strong>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  <article class="scope-card scope-prose">
+    <Content />
+  </article>
+
+  <section class="scope-card budget-cta-card" id="shandianshu-cta" style={topicStyleVars} aria-label="闪电鼠站内对照入口">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+      <div class="badge-row">
+        <span class="badge badge-rank-top mono">固定榜 #01</span>
+        <span class="badge badge-muted">商业合作观测对象</span>
+        <span class="badge badge-iepl">{shandianshu.lineType}</span>
+      </div>
+      <span class="mono" style="font-size:0.82rem;color:var(--text-muted);">HTTP 302 站内跳转通道</span>
+    </div>
+    <h2 style={`margin:0;font-size:1.12rem;color:${topicTheme.accent};`}>{entry.data.ctaHeading}</h2>
+    <p style="margin:0;font-size:0.9rem;color:var(--text-secondary);line-height:1.68;">
+      {entry.data.ctaCopy}
+    </p>
+    <div class="budget-cta-specs">
+      <span class="badge badge-muted">起步：{shandianshu.startingPriceText}</span>
+      <span class="badge badge-vless">协议：{shandianshu.protocol}</span>
+      <span>
+        公开优惠码：
+        {shandianshu.couponCode ? (
+          <button type="button" class="btn-copy" data-copy-code={shandianshu.couponCode} title="点击复制优惠码">
+            {shandianshu.couponCode}
+          </button>
+        ) : (
+          <span class="badge badge-muted">{shandianshu.couponLabel}</span>
+        )}
+      </span>
+    </div>
+    <div class="budget-cta-actions">
+      <a
+        href={shandianshu.goPath}
+        target="_blank"
+        rel="sponsored nofollow noopener noreferrer"
+        class="btn btn-primary"
+        aria-label={`${entry.data.ctaButtonText}（闪电鼠官网）`}
+      >
+        {entry.data.ctaButtonText} →
+      </a>
+      <a href="/services/shandianshu" class="btn btn-secondary">闪电鼠完整档案</a>
+      <a href="/reviews/shandianshu" class="btn btn-secondary">闪电鼠独立测评</a>
+    </div>
+    <div style="font-size:0.78rem;color:var(--text-muted);">
+      商业推广披露：以上主按钮经由本站内部 <code>/go/shandianshu</code> 路由并由服务端执行 HTTP 302 重定向至合作服务官网，已显式标明商业合作关系，详见 <a href="/affiliate-disclosure">商业推广声明</a>。
+    </div>
+  </section>
+
+  <section class="scope-card" id="article-faq">
+    <div class="section-head">
+      <h2 class="section-title">{entry.data.topicName}常见问题解答（FAQ）</h2>
+      <span class="badge badge-muted">{entry.data.faqs.length} 个独立问答</span>
+    </div>
+    <div class="faq-grid">
+      {entry.data.faqs.map((faq, idx) => (
+        <article class="faq-item">
+          <h3>{idx + 1}. {faq.question}</h3>
+          <p>{faq.answer}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="scope-card" id="related-content-hub" style={topicStyleVars}>
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">相关专题、机场评测与线路技术入口</h2>
+        <p class="section-sub">覆盖专题衍生文章、独立机场测评、套餐价格矩阵、IEPL/IPLC 技术科普及闪电鼠深度档案。</p>
+      </div>
+      <a href="/articles" class="btn btn-secondary btn-sm">全站文章总库 →</a>
+    </div>
+    <div class="related-hub-grid">
+      <div class="related-hub-box">
+        <h3>
+          <span>相关专题文章（{relatedBudgetArticles.length} 篇）</span>
+          <span class="badge badge-vless">专题互链</span>
+        </h3>
+        <ul class="related-hub-links">
+          {relatedBudgetArticles.map((art) => (
+            <li>
+              <a href={`/${art.data.slug}`}>[{art.data.topicName}] {art.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="related-hub-box">
+        <h3>
+          <span>相关机场评测与价格对比</span>
+          <span class="badge badge-iepl">评测与价格</span>
+        </h3>
+        <ul class="related-hub-links">
+          <li><a href="/reviews/shandianshu">闪电鼠 (#01) 独立评测：8元起步 IEPL + 内网专线核查</a></li>
+          <li><a href="/reviews/dalaoyun">大佬云 (#02) 独立评测：8元月付门槛与 VLESS 兼容核验</a></li>
+          <li><a href="/pricing">23 家机场月付起步价格对比矩阵（8元–30元全景）</a></li>
+          <li><a href="/buying-guide">机场购买指南：首月试错与续费排查五步法</a></li>
+        </ul>
+      </div>
+
+      <div class="related-hub-box">
+        <h3>
+          <span>机场线路技术知识入口</span>
+          <span class="badge badge-iplc">底层技术</span>
+        </h3>
+        <ul class="related-hub-links">
+          <li><a href="/tech/iepl">IEPL 专线技术频道（7 家标注品牌与原理）</a></li>
+          <li><a href="/tech/iplc">IPLC 专线技术频道（10 家标注品牌与边界）</a></li>
+          <li><a href="/tech/vless-reality">VLESS 与 Reality 协议栈专题目录</a></li>
+          <li><a href="/tech/articles/iepl-vs-iplc-differences">IEPL 与 IPLC 的底层技术差异深度长文</a></li>
+        </ul>
+      </div>
+
+      <div class="related-hub-box">
+        <h3>
+          <span>闪电鼠相关介绍入口</span>
+          <span class="badge badge-rank-top">#01 档案</span>
+        </h3>
+        <ul class="related-hub-links">
+          <li><a href="/services/shandianshu">闪电鼠完整技术档案（起步价 / 专线 / 优惠码说明）</a></li>
+          <li><a href="/reviews/shandianshu">闪电鼠选购审核与核查要点全解</a></li>
+          <li>
+            <a href={shandianshu.goPath} target="_blank" rel="sponsored nofollow noopener noreferrer">
+              {entry.data.ctaButtonText}（/go/shandianshu 商业推广 302 入口）
+            </a>
+          </li>
+          <li><a href="/affiliate-disclosure">查看本站商业推广合作披露原则</a></li>
+        </ul>
+      </div>
+    </div>
+
+    {relatedInternal.length > 0 && (
+      <div class="home-grid-2" style="margin-top:14px;">
+        {relatedInternal.map((art) => (
+          <a href={art.href} class="article-compact-card" style="background:var(--surface-card);">
+            <span class="badge badge-iepl" style="width:fit-content;">{art.category}</span>
+            <strong style="color:var(--brand-cobalt);font-size:0.9rem;">{art.title}</strong>
+            <span style="font-size:0.8rem;color:var(--text-secondary);">{art.summary}</span>
+          </a>
+        ))}
+      </div>
+    )}
+  </section>
+
+  <section class="scope-card" id="budget-topics-nav">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">四大免费与低价专题导航（共 8 篇独立深度文章）</h2>
+        <p class="section-sub">涵盖免费机场、一元机场、一分机场与便宜机场，每篇均设有独立 URL 与差异化视角。</p>
+      </div>
+    </div>
+    <div class="home-grid-2">
+      {topicGroups.map((grp) => (
+        <div class="scope-card scope-card-compact" style="background:var(--surface-subtle);">
+          <strong style="display:block;font-size:0.95rem;color:var(--brand-primary);margin-bottom:8px;">{grp.name}</strong>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            {grp.docs.map((d) => (
+              <a
+                href={`/${d.data.slug}`}
+                style={`font-size:0.84rem;line-height:1.45;${d.data.slug === entry.data.slug ? 'font-weight:750;color:var(--text-primary);' : 'color:var(--brand-cobalt);'}`}
+              >
+                {d.data.slug === entry.data.slug ? '▶ ' : '• '}
+                {d.data.title}
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="scope-card" id="budget-tier-reference">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">站内 8–10 元起步专线机场基准对照（读取统一数据源）</h2>
+        <p class="section-sub">供告别不稳定免费/超低价测试后，对照正规月付专线门槛参考；未披露实测数据一律标为待核实。</p>
+      </div>
+      <a href="/services" class="btn btn-secondary btn-sm">查看全部 23 家 →</a>
+    </div>
+    <ServiceTable services={entryServices} tableId="budget-entry-services-table" />
+  </section>
+</BaseLayout>

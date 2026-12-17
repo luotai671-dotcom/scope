@@ -1,0 +1,180 @@
+---
+import BrandLogo from '@components/BrandLogo.astro';
+import NavIcon from '@components/NavIcon.astro';
+import { getNavigationGroups, getSiteMetrics } from '@lib/data';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const navGroups = getNavigationGroups();
+const metrics = getSiteMetrics();
+
+function normalizePath(p: string): string {
+  if (!p || p === '/') return '/';
+  return p.replace(/\/+$/, '');
+}
+
+const normalizedCurrent = normalizePath(currentPath);
+
+function isItemActive(href: string): boolean {
+  const normHref = normalizePath(href);
+  if (normHref === '/') return normalizedCurrent === '/';
+  if (normHref === '/services' && normalizedCurrent.startsWith('/services')) return true;
+  if (normHref === '/reviews' && normalizedCurrent.startsWith('/reviews')) return true;
+  if (normHref === '/articles' && normalizedCurrent.startsWith('/tech/articles')) return true;
+  if (normHref === '/tutorials' && normalizedCurrent.startsWith('/tutorials/clients')) return true;
+  if (normHref === '/ai-tools' && normalizedCurrent.startsWith('/ai-tools')) return true;
+  return normalizedCurrent === normHref;
+}
+---
+
+<aside class="left-rail" id="scope-left-rail" aria-label="主导航">
+  <div class="left-rail-header">
+    <BrandLogo idPrefix="sidebar" variant="dark" size={34} />
+    <button
+      type="button"
+      class="rail-collapse-btn"
+      id="sidebar-collapse-toggle"
+      aria-label="折叠或展开左侧导航"
+      title="折叠/展开导航栏"
+    >
+      <NavIcon name="panel-left" size={16} />
+    </button>
+    <button
+      type="button"
+      class="mobile-close-btn"
+      id="mobile-nav-close"
+      aria-label="关闭导航菜单"
+    >
+      <NavIcon name="close" size={16} />
+    </button>
+  </div>
+
+  <nav class="left-rail-scroll" aria-label="站点频道导航">
+    {navGroups.map((group) => (
+      <section class="nav-group" data-group-id={group.id} data-open={group.defaultOpen ? 'true' : 'false'}>
+        <button
+          type="button"
+          class="nav-group-toggle"
+          aria-expanded={group.defaultOpen ? 'true' : 'false'}
+        >
+          <span>{group.label}</span>
+          <span class="nav-group-chevron">
+            <NavIcon name="chevron" size={13} />
+          </span>
+        </button>
+        <ul class="nav-group-list">
+          {group.items.map((item) => {
+            const active = isItemActive(item.href);
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  class={`nav-link${active ? ' is-active' : ''}`}
+                  aria-current={active ? 'page' : undefined}
+                  title={item.label}
+                >
+                  <span class="nav-icon-wrap">
+                    <NavIcon name={item.icon} size={16} />
+                  </span>
+                  <span class="nav-item-label">{item.label}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </nav>
+
+  <div class="left-rail-footer">
+    <span class="mono">DATA SYNC: {metrics.totalServices} 品牌 · {metrics.navigationCount} 频道</span>
+    <span>jichangscope.homes</span>
+  </div>
+</aside>
+
+<script is:inline>
+  (function () {
+    const STORAGE_COLLAPSE = 'jichang_scope_sidebar_collapsed';
+    const STORAGE_GROUPS = 'jichang_scope_nav_groups';
+
+    const body = document.body;
+    const collapseBtn = document.getElementById('sidebar-collapse-toggle');
+    const mobileClose = document.getElementById('mobile-nav-close');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const mobileOpen = document.getElementById('mobile-nav-open');
+
+    // Restore sidebar collapsed state on desktop
+    try {
+      if (localStorage.getItem(STORAGE_COLLAPSE) === 'true') {
+        body.setAttribute('data-sidebar-collapsed', 'true');
+      }
+    } catch (_) {}
+
+    if (collapseBtn) {
+      collapseBtn.addEventListener('click', function () {
+        const isCollapsed = body.getAttribute('data-sidebar-collapsed') === 'true';
+        const next = isCollapsed ? 'false' : 'true';
+        body.setAttribute('data-sidebar-collapsed', next);
+        try {
+          localStorage.setItem(STORAGE_COLLAPSE, next);
+        } catch (_) {}
+      });
+    }
+
+    function setMobileNav(open) {
+      body.setAttribute('data-mobile-nav', open ? 'open' : 'closed');
+    }
+
+    if (mobileOpen) {
+      mobileOpen.addEventListener('click', function () {
+        setMobileNav(true);
+      });
+    }
+    if (mobileClose) {
+      mobileClose.addEventListener('click', function () {
+        setMobileNav(false);
+      });
+    }
+    if (backdrop) {
+      backdrop.addEventListener('click', function () {
+        setMobileNav(false);
+      });
+    }
+
+    // Group accordion state
+    let groupState = {};
+    try {
+      groupState = JSON.parse(localStorage.getItem(STORAGE_GROUPS) || '{}');
+    } catch (_) {
+      groupState = {};
+    }
+
+    document.querySelectorAll('.nav-group').forEach(function (groupEl) {
+      const id = groupEl.getAttribute('data-group-id');
+      const toggle = groupEl.querySelector('.nav-group-toggle');
+      if (id && Object.prototype.hasOwnProperty.call(groupState, id)) {
+        const openVal = Boolean(groupState[id]);
+        groupEl.setAttribute('data-open', openVal ? 'true' : 'false');
+        if (toggle) toggle.setAttribute('aria-expanded', openVal ? 'true' : 'false');
+      }
+
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          const curOpen = groupEl.getAttribute('data-open') !== 'false';
+          const nextOpen = !curOpen;
+          groupEl.setAttribute('data-open', nextOpen ? 'true' : 'false');
+          toggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+          if (id) {
+            groupState[id] = nextOpen;
+            try {
+              localStorage.setItem(STORAGE_GROUPS, JSON.stringify(groupState));
+            } catch (_) {}
+          }
+        });
+      }
+    });
+  })();
+</script>

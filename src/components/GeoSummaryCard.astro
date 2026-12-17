@@ -1,0 +1,66 @@
+---
+export interface GeoTerm {
+  term: string;
+  definition: string;
+}
+
+export interface GeoReference {
+  label: string;
+  url: string;
+}
+
+export interface GeoBrief {
+  coreQuestion: string;
+  directAnswer: string;
+  keyTerms: GeoTerm[];
+  officialReferences: GeoReference[];
+}
+
+interface Props {
+  brief: GeoBrief;
+  mode: 'top' | 'refs';
+}
+
+const { brief, mode } = Astro.props;
+---
+
+{mode === 'top' ? (
+  <section class="geo-summary-box" aria-label="核心问题与直接答案">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+      <strong style="color:var(--surface-dark);font-size:0.98rem;">核心问题：{brief.coreQuestion}</strong>
+      <span class="badge badge-iplc mono">DIRECT ANSWER</span>
+    </div>
+    <p class="geo-answer-text">
+      <strong>直接结论：</strong>{brief.directAnswer}
+    </p>
+    {brief.keyTerms.length > 0 && (
+      <div class="geo-terms-grid">
+        {brief.keyTerms.map((item) => (
+          <div class="geo-term-card">
+            <strong>{item.term}</strong>
+            <span style="color:var(--text-secondary);">{item.definition}</span>
+          </div>
+        ))}
+      </div>
+    )}
+  </section>
+) : (
+  <section class="scope-card" id="official-references" aria-label="参考资料">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">官方文档与标准参考资料</h2>
+        <p class="section-sub">以下参考资料均指向对应协议标准、内核项目或客户端官方发布文档。</p>
+      </div>
+    </div>
+    <ul class="geo-refs-list">
+      {brief.officialReferences.map((ref) => (
+        <li>
+          <span style="font-weight:600;color:var(--text-primary);">{ref.label}</span>
+          <a href={ref.url} target="_blank" rel="noopener noreferrer" class="mono" style="font-size:0.8rem;">
+            {ref.url}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

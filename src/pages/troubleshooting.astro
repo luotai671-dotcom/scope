@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import ChannelTemplate from '@components/ChannelTemplate.astro';
+import { getTopServices } from '@lib/data';
+
+const topServices = getTopServices(5);
+const techArticles = (await getCollection('tech'))
+  .filter((t) => ['/troubleshooting', '/tech/speed-stability'].includes(t.data.topicChannel) && ['network-troubleshooting-playbook', 'network-packet-loss-diagnosis'].includes(t.data.slug))
+  .sort((a, b) => a.data.readingOrder - b.data.readingOrder)
+  .map((t) => ({
+    href: `/tech/articles/${t.data.slug}`,
+    title: t.data.title,
+    summary: t.data.summary,
+    badge: t.data.category,
+  }));
+---
+
+<ChannelTemplate
+  title="网络故障排查"
+  description="跨境代理网络分层故障排查手册：覆盖路由表、PMTU 黑洞、NTP 时钟校准、TLS 握手与 DNS 泄漏诊断。"
+  currentPath="/troubleshooting"
+  breadcrumbGroup="专线与网络技术"
+  breadcrumbGroupHref="/tech/iepl"
+  lead="当出现节点全部超时、部分网页无法打开或订阅拉取失败时，可按照 L3 网络层到 L7 应用层的分层排查模型逐步定界。"
+  featuredArticles={techArticles}
+  featuredArticlesTitle="故障排查与丢包诊断工程手册"
+  sections={[
+    {
+      id: 'check-time',
+      heading: '1. 校准设备系统时间（TLS / VLESS 握手前提）',
+      paragraphs: [
+        '本地系统时间与标准 UTC 时间偏差较大时，TLS 证书校验或抗重放校验可能直接失败。Windows / macOS / Linux 请开启自动 NTP 网络校时。',
+      ],
+    },
+    {
+      id: 'check-proxy-conflict',
+      heading: '2. 排查浏览器插件与多重代理端口冲突',
+      paragraphs: [
+        '同时开启浏览器代理扩展（如 SwitchyOmega）与客户端全局/TUN 模式时，容易发生回环或端口占用。排查时建议先关闭浏览器代理插件，仅保留单一客户端规则模式。',
+      ],
+    },
+    {
+      id: 'check-dns',
+      heading: '3. 清理 DNS 缓存与检查 IPv6 / DoH 泄漏',
+      paragraphs: [
+        '若客户端未接管 IPv6 流量而本地网络分配了公网 IPv6，或浏览器启用了内置 DoH 绕过系统代理，均可能导致分流失效。',
+      ],
+    },
+  ]}
+  relatedServices={topServices}
+/>

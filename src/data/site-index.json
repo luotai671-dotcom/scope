@@ -1,0 +1,4235 @@
+{
+  "schemaVersion": "3.1.0",
+  "generatedAt": "2026-12-17",
+  "site": {
+    "brandCn": "机场 Scope",
+    "brandEn": "Jichang Scope",
+    "domain": "https://jichangscope.homes",
+    "title": "机场 Scope - 专线网络架构与机场服务观察",
+    "subtitleEn": "Jichang Scope · Network Route & Service Observatory",
+    "description": "机场 Scope（Jichang Scope）专注跨境专线网络架构观察、23 家机场服务公开资料档案、VLESS 与 IEPL/IPLC 线路解析及多平台客户端配置文档。"
+  },
+  "rankingPolicy": {
+    "description": "第1名固定为闪电鼠，第2名固定为大佬云，第3-6名在榴莲云/神行加速/环球梯/云界线中锁定本次顺序，第7名固定为极连云，第8-23名其余16家锁定本次顺序，永久固定不随刷新变化。",
+    "lockedAt": "2026-12-17",
+    "totalCount": 23
+  },
+  "metrics": {
+    "totalServices": 23,
+    "minPrice": 8,
+    "maxPrice": 30,
+    "ieplCount": 11,
+    "iplcCount": 10,
+    "unprovidedLineCount": 2,
+    "couponAvailableCount": 16,
+    "navigationCount": 22,
+    "policyPageCount": 6,
+    "articleCount": 122,
+    "profileCount": 23,
+    "reviewCount": 23,
+    "techArticleCount": 16,
+    "tutorialCount": 12,
+    "aiCategoryCount": 10,
+    "aiToolCount": 21,
+    "aiArticleCount": 63,
+    "budgetTopicCount": 8,
+    "totalContentDocs": 145,
+    "canonicalPageCount": 204
+  },
+  "navigation": [
+    {
+      "id": "observatory",
+      "label": "核心观测",
+      "defaultOpen": true,
+      "items": [
+        {
+          "label": "网站首页",
+          "href": "/",
+          "icon": "home"
+        },
+        {
+          "label": "机场推荐",
+          "href": "/recommend",
+          "icon": "award"
+        },
+        {
+          "label": "23家机场档案",
+          "href": "/services",
+          "icon": "database"
+        },
+        {
+          "label": "机场测评",
+          "href": "/reviews",
+          "icon": "activity"
+        },
+        {
+          "label": "机场价格对比",
+          "href": "/pricing",
+          "icon": "bar-chart"
+        },
+        {
+          "label": "机场购买指南",
+          "href": "/buying-guide",
+          "icon": "compass"
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "专线与网络技术",
+      "defaultOpen": true,
+      "items": [
+        {
+          "label": "IEPL 专线技术",
+          "href": "/tech/iepl",
+          "icon": "zap"
+        },
+        {
+          "label": "IPLC 专线技术",
+          "href": "/tech/iplc",
+          "icon": "globe"
+        },
+        {
+          "label": "VLESS 与 Reality",
+          "href": "/tech/vless-reality",
+          "icon": "shield"
+        },
+        {
+          "label": "线路速度与稳定性",
+          "href": "/tech/speed-stability",
+          "icon": "pulse"
+        },
+        {
+          "label": "网络知识",
+          "href": "/knowledge",
+          "icon": "book"
+        },
+        {
+          "label": "网络故障排查",
+          "href": "/troubleshooting",
+          "icon": "wrench"
+        }
+      ]
+    },
+    {
+      "id": "discovery",
+      "label": "索引与工具",
+      "defaultOpen": true,
+      "items": [
+        {
+          "label": "热门搜索",
+          "href": "/hot-search",
+          "icon": "search"
+        },
+        {
+          "label": "最新文章",
+          "href": "/articles",
+          "icon": "file-text"
+        },
+        {
+          "label": "AI 工具大全",
+          "href": "/ai-tools",
+          "icon": "cpu"
+        }
+      ]
+    },
+    {
+      "id": "tutorials",
+      "label": "全平台软件教程",
+      "defaultOpen": true,
+      "items": [
+        {
+          "label": "软件教程",
+          "href": "/tutorials",
+          "icon": "layers"
+        },
+        {
+          "label": "Windows 教程",
+          "href": "/tutorials/windows",
+          "icon": "monitor"
+        },
+        {
+          "label": "macOS 教程",
+          "href": "/tutorials/macos",
+          "icon": "laptop"
+        },
+        {
+          "label": "Linux 教程",
+          "href": "/tutorials/linux",
+          "icon": "terminal"
+        },
+        {
+          "label": "iOS 教程",
+          "href": "/tutorials/ios",
+          "icon": "smartphone"
+        },
+        {
+          "label": "Android 教程",
+          "href": "/tutorials/android",
+          "icon": "android"
+        },
+        {
+          "label": "iPadOS 教程",
+          "href": "/tutorials/ipados",
+          "icon": "tablet"
+        }
+      ]
+    }
+  ],
+  "policyPages": [
+    {
+      "label": "关于本站",
+      "href": "/about"
+    },
+    {
+      "label": "评测标准",
+      "href": "/review-policy"
+    },
+    {
+      "label": "商业推广声明",
+      "href": "/affiliate-disclosure"
+    },
+    {
+      "label": "隐私政策",
+      "href": "/privacy"
+    },
+    {
+      "label": "免责声明",
+      "href": "/disclaimer"
+    },
+    {
+      "label": "联系方式",
+      "href": "/contact"
+    }
+  ],
+  "services": [
+    {
+      "id": "shandianshu",
+      "slug": "shandianshu",
+      "rank": 1,
+      "tier": "flagship",
+      "name": "闪电鼠",
+      "startingPrice": 8,
+      "startingPriceText": "8元/月",
+      "lineType": "IEPL + 内网专线",
+      "lineProvided": true,
+      "lineTags": [
+        "IEPL",
+        "内网专线"
+      ],
+      "protocol": "VLESS",
+      "couponCode": "sd88",
+      "couponStatus": "available",
+      "couponLabel": "sd88",
+      "goPath": "/go/shandianshu",
+      "detailPath": "/services/shandianshu",
+      "unprovidedFields": [
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "dalaoyun",
+      "slug": "dalaoyun",
+      "rank": 2,
+      "tier": "flagship",
+      "name": "大佬云",
+      "startingPrice": 8,
+      "startingPriceText": "8元/月",
+      "lineType": "IEPL",
+      "lineProvided": true,
+      "lineTags": [
+        "IEPL"
+      ],
+      "protocol": "VLESS",
+      "couponCode": "dly88",
+      "couponStatus": "available",
+      "couponLabel": "dly88",
+      "goPath": "/go/dalaoyun",
+      "detailPath": "/services/dalaoyun",
+      "unprovidedFields": [
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "liulianyun",
+      "slug": "liulianyun",
+      "rank": 3,
+      "tier": "featured",
+      "name": "榴莲云",
+      "startingPrice": 8,
+      "startingPriceText": "8元/月",
+      "lineType": "IEPL",
+      "lineProvided": true,
+      "lineTags": [
+        "IEPL"
+      ],
+      "protocol": "VLESS",
+      "couponCode": "ll88",
+      "couponStatus": "available",
+      "couponLabel": "ll88",
+      "goPath": "/go/liulianyun",
+      "detailPath": "/services/liulianyun",
+      "unprovidedFields": [
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "shenxing",
+      "slug": "shenxing",
+      "rank": 4,
+      "tier": "featured",
+      "name": "神行加速",
+      "startingPrice": 15,
+      "startingPriceText": "15元/月",
+      "lineType": "IEPL",
+      "lineProvided": true,
+      "lineTags": [
+        "IEPL"
+      ],
+      "protocol": "VLESS",
+      "couponCode": "sx0077",
+      "couponStatus": "available",
+      "couponLabel": "sx0077",
+      "goPath": "/go/shenxing",
+      "detailPath": "/services/shenxing",
+      "unprovidedFields": [
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "huanqiuti",
+      "slug": "huanqiuti",
+      "rank": 5,
+      "tier": "featured",
+      "name": "环球梯",
+      "startingPrice": 8,
+      "startingPriceText": "8元/月",
+      "lineType": "内网专线 + IEPL",
+      "lineProvided": true,
+      "lineTags": [
+        "内网专线",
+        "IEPL"
+      ],
+      "protocol": "VLESS",
+      "couponCode": "hq66",
+      "couponStatus": "available",
+      "couponLabel": "hq66",
+      "goPath": "/go/huanqiuti",
+      "detailPath": "/services/huanqiuti",
+      "unprovidedFields": [
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "yunjiexian",
+      "slug": "yunjiexian",
+      "rank": 6,
+      "tier": "featured",
+      "name": "云界线",
+      "startingPrice": 15,
+      "startingPriceText": "15元/月",
+      "lineType": "IEPL",
+      "lineProvided": true,
+      "lineTags": [
+        "IEPL"
+      ],
+      "protocol": "VLESS",
+      "couponCode": "yjx888",
+      "couponStatus": "available",
+      "couponLabel": "yjx888",
+      "goPath": "/go/yunjiexian",
+      "detailPath": "/services/yunjiexian",
+      "unprovidedFields": [
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "jilianyun",
+      "slug": "jilianyun",
+      "rank": 7,
+      "tier": "featured",
+      "name": "极连云",
+      "startingPrice": 18,
+      "startingPriceText": "18元/月",
+      "lineType": "IEPL",
+      "lineProvided": true,
+      "lineTags": [
+        "IEPL"
+      ],
+      "protocol": "VLESS",
+      "couponCode": "jly888",
+      "couponStatus": "available",
+      "couponLabel": "jly888",
+      "goPath": "/go/jilianyun",
+      "detailPath": "/services/jilianyun",
+      "unprovidedFields": [
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "guangsuyun",
+      "slug": "guangsuyun",
+      "rank": 8,
+      "tier": "archive",
+      "name": "光速云",
+      "startingPrice": 15,
+      "startingPriceText": "15元/月",
+      "lineType": "IPLC 专线",
+      "lineProvided": true,
+      "lineTags": [
+        "IPLC 专线"
+      ],
+      "protocol": "VLESS",
+      "couponCode": null,
+      "couponStatus": "none",
+      "couponLabel": "无",
+      "goPath": "/go/guangsuyun",
+      "detailPath": "/services/guangsuyun",
+      "unprovidedFields": [
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "muguang",
+      "slug": "muguang",
+      "rank": 9,
+      "tier": "archive",
+      "name": "暮光加速",
+      "startingPrice": 20,
+      "startingPriceText": "20元/月",
+      "lineType": "IPLC 专线",
+      "lineProvided": true,
+      "lineTags": [
+        "IPLC 专线"
+      ],
+      "protocol": "VLESS",
+      "couponCode": "mm88",
+      "couponStatus": "available",
+      "couponLabel": "mm88",
+      "goPath": "/go/muguang",
+      "detailPath": "/services/muguang",
+      "unprovidedFields": [
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "feiv",
+      "slug": "feiv",
+      "rank": 10,
+      "tier": "archive",
+      "name": "飞V",
+      "startingPrice": 25,
+      "startingPriceText": "25元/月",
+      "lineType": "IEPL",
+      "lineProvided": true,
+      "lineTags": [
+        "IEPL"
+      ],
+      "protocol": "VLESS",
+      "couponCode": "fly1111",
+      "couponStatus": "available",
+      "couponLabel": "fly1111",
+      "goPath": "/go/feiv",
+      "detailPath": "/services/feiv",
+      "unprovidedFields": [
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "shunyun",
+      "slug": "shunyun",
+      "rank": 11,
+      "tier": "archive",
+      "name": "瞬云",
+      "startingPrice": 20,
+      "startingPriceText": "20元/月",
+      "lineType": "IPLC 专线",
+      "lineProvided": true,
+      "lineTags": [
+        "IPLC 专线"
+      ],
+      "protocol": "VLESS",
+      "couponCode": null,
+      "couponStatus": "unprovided",
+      "couponLabel": "未提供",
+      "goPath": "/go/shunyun",
+      "detailPath": "/services/shunyun",
+      "unprovidedFields": [
+        "couponCode",
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "lingdongyun",
+      "slug": "lingdongyun",
+      "rank": 12,
+      "tier": "archive",
+      "name": "灵动云",
+      "startingPrice": 20,
+      "startingPriceText": "20元/月",
+      "lineType": "IPLC 专线",
+      "lineProvided": true,
+      "lineTags": [
+        "IPLC 专线"
+      ],
+      "protocol": "VLESS",
+      "couponCode": "ld888",
+      "couponStatus": "available",
+      "couponLabel": "ld888",
+      "goPath": "/go/lingdongyun",
+      "detailPath": "/services/lingdongyun",
+      "unprovidedFields": [
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "xingdaomeng",
+      "slug": "xingdaomeng",
+      "rank": 13,
+      "tier": "archive",
+      "name": "星岛梦",
+      "startingPrice": 20,
+      "startingPriceText": "20元/月",
+      "lineType": "未提供",
+      "lineProvided": false,
+      "lineTags": [
+        "未提供"
+      ],
+      "protocol": "VLESS",
+      "couponCode": null,
+      "couponStatus": "unprovided",
+      "couponLabel": "未提供",
+      "goPath": "/go/xingdaomeng",
+      "detailPath": "/services/xingdaomeng",
+      "unprovidedFields": [
+        "lineType",
+        "couponCode",
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "guangnianti",
+      "slug": "guangnianti",
+      "rank": 14,
+      "tier": "archive",
+      "name": "光年梯",
+      "startingPrice": 10,
+      "startingPriceText": "10元/月",
+      "lineType": "IEPL",
+      "lineProvided": true,
+      "lineTags": [
+        "IEPL"
+      ],
+      "protocol": "VLESS",
+      "couponCode": null,
+      "couponStatus": "unprovided",
+      "couponLabel": "未提供",
+      "goPath": "/go/guangnianti",
+      "detailPath": "/services/guangnianti",
+      "unprovidedFields": [
+        "couponCode",
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "sujie",
+      "slug": "sujie",
+      "rank": 15,
+      "tier": "archive",
+      "name": "速界",
+      "startingPrice": 15,
+      "startingPriceText": "15元/月",
+      "lineType": "IPLC 专线",
+      "lineProvided": true,
+      "lineTags": [
+        "IPLC 专线"
+      ],
+      "protocol": "VLESS",
+      "couponCode": "sujie80",
+      "couponStatus": "available",
+      "couponLabel": "sujie80",
+      "goPath": "/go/sujie",
+      "detailPath": "/services/sujie",
+      "unprovidedFields": [
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "ermaoyun",
+      "slug": "ermaoyun",
+      "rank": 16,
+      "tier": "archive",
+      "name": "二猫云",
+      "startingPrice": 25,
+      "startingPriceText": "25元/月",
+      "lineType": "IEPL",
+      "lineProvided": true,
+      "lineTags": [
+        "IEPL"
+      ],
+      "protocol": "VLESS",
+      "couponCode": null,
+      "couponStatus": "unprovided",
+      "couponLabel": "未提供",
+      "goPath": "/go/ermaoyun",
+      "detailPath": "/services/ermaoyun",
+      "unprovidedFields": [
+        "couponCode",
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "langwang",
+      "slug": "langwang",
+      "rank": 17,
+      "tier": "archive",
+      "name": "浪网",
+      "startingPrice": 30,
+      "startingPriceText": "30元/月",
+      "lineType": "IPLC 专线",
+      "lineProvided": true,
+      "lineTags": [
+        "IPLC 专线"
+      ],
+      "protocol": "VLESS",
+      "couponCode": "lw888",
+      "couponStatus": "available",
+      "couponLabel": "lw888",
+      "goPath": "/go/langwang",
+      "detailPath": "/services/langwang",
+      "unprovidedFields": [
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "tiziyun",
+      "slug": "tiziyun",
+      "rank": 18,
+      "tier": "archive",
+      "name": "梯子云",
+      "startingPrice": 25,
+      "startingPriceText": "25元/月",
+      "lineType": "IPLC 专线",
+      "lineProvided": true,
+      "lineTags": [
+        "IPLC 专线"
+      ],
+      "protocol": "VLESS",
+      "couponCode": "2hy85",
+      "couponStatus": "available",
+      "couponLabel": "2hy85",
+      "goPath": "/go/tiziyun",
+      "detailPath": "/services/tiziyun",
+      "unprovidedFields": [
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "kunpeng",
+      "slug": "kunpeng",
+      "rank": 19,
+      "tier": "archive",
+      "name": "鲲鹏加速",
+      "startingPrice": 15,
+      "startingPriceText": "15元/月",
+      "lineType": "IPLC 专线",
+      "lineProvided": true,
+      "lineTags": [
+        "IPLC 专线"
+      ],
+      "protocol": "VLESS",
+      "couponCode": null,
+      "couponStatus": "unprovided",
+      "couponLabel": "未提供",
+      "goPath": "/go/kunpeng",
+      "detailPath": "/services/kunpeng",
+      "unprovidedFields": [
+        "couponCode",
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "yinxingren",
+      "slug": "yinxingren",
+      "rank": 20,
+      "tier": "archive",
+      "name": "隐形人",
+      "startingPrice": 24,
+      "startingPriceText": "24元/月",
+      "lineType": "IPLC 专线",
+      "lineProvided": true,
+      "lineTags": [
+        "IPLC 专线"
+      ],
+      "protocol": "VLESS",
+      "couponCode": "yxr888",
+      "couponStatus": "available",
+      "couponLabel": "yxr888",
+      "goPath": "/go/yinxingren",
+      "detailPath": "/services/yinxingren",
+      "unprovidedFields": [
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "shanyue",
+      "slug": "shanyue",
+      "rank": 21,
+      "tier": "archive",
+      "name": "闪跃",
+      "startingPrice": 24,
+      "startingPriceText": "24元/月",
+      "lineType": "IEPL",
+      "lineProvided": true,
+      "lineTags": [
+        "IEPL"
+      ],
+      "protocol": "VLESS",
+      "couponCode": "shanyue",
+      "couponStatus": "available",
+      "couponLabel": "shanyue",
+      "goPath": "/go/shanyue",
+      "detailPath": "/services/shanyue",
+      "unprovidedFields": [
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "bianyuan",
+      "slug": "bianyuan",
+      "rank": 22,
+      "tier": "archive",
+      "name": "边缘节点",
+      "startingPrice": 22,
+      "startingPriceText": "22元/月",
+      "lineType": "未提供",
+      "lineProvided": false,
+      "lineTags": [
+        "未提供"
+      ],
+      "protocol": "VLESS",
+      "couponCode": "xk808",
+      "couponStatus": "available",
+      "couponLabel": "xk808",
+      "goPath": "/go/bianyuan",
+      "detailPath": "/services/bianyuan",
+      "unprovidedFields": [
+        "lineType",
+        "extendedTelemetry"
+      ]
+    },
+    {
+      "id": "yuntu",
+      "slug": "yuntu",
+      "rank": 23,
+      "tier": "archive",
+      "name": "云图",
+      "startingPrice": 20,
+      "startingPriceText": "20元/月",
+      "lineType": "IPLC 专线",
+      "lineProvided": true,
+      "lineTags": [
+        "IPLC 专线"
+      ],
+      "protocol": "VLESS",
+      "couponCode": null,
+      "couponStatus": "unprovided",
+      "couponLabel": "未提供",
+      "goPath": "/go/yuntu",
+      "detailPath": "/services/yuntu",
+      "unprovidedFields": [
+        "couponCode",
+        "extendedTelemetry"
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "id": "tech-iepl-dedicated-line",
+      "slug": "iepl-dedicated-line",
+      "type": "tech",
+      "title": "IEPL 国际以太网专线架构拆解：二层透传、BGP 接入聚合与帧开销边界",
+      "category": "专线技术",
+      "topicChannel": "/tech/iepl",
+      "href": "/tech/articles/iepl-dedicated-line",
+      "publishedAt": "2026-12-17",
+      "summary": "从公网国际出口拥塞痛点出发，解析 IEPL 在 OSI 二层以太网虚拟电路、VLAN/QinQ 帧开销、国内 BGP 内网聚合交接及加密解耦上的工程原理与核验边界。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "dalaoyun",
+        "liulianyun",
+        "shenxing",
+        "huanqiuti",
+        "yunjiexian",
+        "jilianyun",
+        "feiv",
+        "guangnianti",
+        "ermaoyun",
+        "shanyue"
+      ],
+      "tags": [
+        "IEPL",
+        "二层透传",
+        "BGP 接入",
+        "帧开销",
+        "内网专线"
+      ]
+    },
+    {
+      "id": "tech-iplc-private-circuit",
+      "slug": "iplc-private-circuit",
+      "type": "tech",
+      "title": "IPLC 国际私有租用线路工程解析：点对点物理通道、时分复用与落地调度",
+      "category": "专线技术",
+      "topicChannel": "/tech/iplc",
+      "href": "/tech/articles/iplc-private-circuit",
+      "publishedAt": "2026-12-17",
+      "summary": "从固定路径与确定性时延需求切入，剖析 IPLC 在 SDH/OTN 时分复用承载、三段式端到端调度、协议栈行为及商业部署核验维度上的工程特征。",
+      "relatedServiceIds": [
+        "guangsuyun",
+        "muguang",
+        "shunyun",
+        "lingdongyun",
+        "sujie",
+        "langwang",
+        "tiziyun",
+        "kunpeng",
+        "yinxingren",
+        "yuntu"
+      ],
+      "tags": [
+        "IPLC",
+        "点对点专线",
+        "时分复用",
+        "SDH",
+        "确定性路由"
+      ]
+    },
+    {
+      "id": "tech-iepl-vs-iplc-differences",
+      "slug": "iepl-vs-iplc-differences",
+      "type": "tech",
+      "title": "IEPL 与 IPLC 的底层技术差异：L2 虚拟交换、L1 私有电路与选型决策矩阵",
+      "category": "专线对比",
+      "topicChannel": "/tech/iepl",
+      "href": "/tech/articles/iepl-vs-iplc-differences",
+      "publishedAt": "2026-12-17",
+      "summary": "破除将 IEPL 与 IPLC 视为同义词的常见误区，从 OSI 协议层、统计复用与刚性时隙、封装开销、多点容灾及档案数据分布建立完整对比矩阵。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "dalaoyun",
+        "huanqiuti",
+        "guangsuyun",
+        "muguang",
+        "sujie",
+        "feiv",
+        "langwang"
+      ],
+      "tags": [
+        "IEPL",
+        "IPLC",
+        "专线对比",
+        "统计复用",
+        "选型矩阵"
+      ]
+    },
+    {
+      "id": "tech-vless-protocol-architecture",
+      "slug": "vless-protocol-architecture",
+      "type": "tech",
+      "title": "VLESS 协议架构深度剖析：无状态帧头、加密解耦与 Reality 抗探测机制",
+      "category": "传输协议",
+      "topicChannel": "/tech/vless-reality",
+      "href": "/tech/articles/vless-protocol-architecture",
+      "publishedAt": "2026-12-17",
+      "summary": "解析 VLESS 如何剥离早期代理协议的时间同步与重复加解密负担，拆解其二进制帧头、XTLS-RPRX-Vision 流控及 Reality 透明回落抗探测架构。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "dalaoyun",
+        "liulianyun",
+        "shenxing",
+        "huanqiuti",
+        "yunjiexian",
+        "jilianyun",
+        "guangsuyun"
+      ],
+      "tags": [
+        "VLESS",
+        "Reality",
+        "XTLS Vision",
+        "加密解耦",
+        "抗探测"
+      ]
+    },
+    {
+      "id": "tech-reality-tls-handshake",
+      "slug": "reality-tls-handshake",
+      "type": "tech",
+      "title": "Reality 握手机制深度解析：免域名 TLS 伪装、uTLS 指纹对齐与透明回落设计",
+      "category": "传输安全",
+      "topicChannel": "/tech/vless-reality",
+      "href": "/tech/articles/reality-tls-handshake",
+      "publishedAt": "2026-12-17",
+      "summary": "从 TLS 1.3 握手字节流与主动探测防御出发，剖析 Reality 如何借助 X25519 共享密钥认证、uTLS 指纹模拟与目标站点回落机制消除服务端证书特征。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "dalaoyun",
+        "liulianyun",
+        "yunjiexian"
+      ],
+      "tags": [
+        "Reality",
+        "VLESS",
+        "uTLS",
+        "TLS 1.3",
+        "抗探测"
+      ]
+    },
+    {
+      "id": "tech-xtls-vision-flow-control",
+      "slug": "xtls-vision-flow-control",
+      "type": "tech",
+      "title": "XTLS-Vision 流控机制剖析：TLS-in-TLS 特征消除、状态机填充与零拷贝直通",
+      "category": "流控机制",
+      "topicChannel": "/tech/vless-reality",
+      "href": "/tech/articles/xtls-vision-flow-control",
+      "publishedAt": "2026-12-17",
+      "summary": "从嵌套 TLS 握手包的包长与时序指纹切入，深入拆解 xtls-rprx-vision 如何通过三段式记录填充与内核级 splice 直通兼顾隐蔽性与吞吐效率。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "shenxing",
+        "huanqiuti",
+        "jilianyun"
+      ],
+      "tags": [
+        "XTLS-Vision",
+        "VLESS",
+        "TLS-in-TLS",
+        "流控",
+        "Splice"
+      ]
+    },
+    {
+      "id": "tech-mihomo-core-architecture",
+      "slug": "mihomo-core-architecture",
+      "type": "tech",
+      "title": "Mihomo 内核架构详解：TUN 虚拟网卡、Fake-IP DNS 管道与 Rule-Set 分流引擎",
+      "category": "代理内核",
+      "topicChannel": "/knowledge",
+      "href": "/tech/articles/mihomo-core-architecture",
+      "publishedAt": "2026-12-17",
+      "summary": "从操作系统网络栈拦截到远端策略组出站，全面梳理 Mihomo（原 Clash.Meta）在规则匹配、域名嗅探、DNS 分流及 VLESS 协议支持上的工程实现。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "dalaoyun",
+        "huanqiuti",
+        "yunjiexian"
+      ],
+      "tags": [
+        "Mihomo",
+        "Clash.Meta",
+        "Fake-IP",
+        "TUN",
+        "分流引擎"
+      ]
+    },
+    {
+      "id": "tech-xray-core-engine",
+      "slug": "xray-core-engine",
+      "type": "tech",
+      "title": "Xray-core 内核引擎架构：有向路由图、传输层解耦与原生协议栈深度解析",
+      "category": "代理内核",
+      "topicChannel": "/knowledge",
+      "href": "/tech/articles/xray-core-engine",
+      "publishedAt": "2026-12-17",
+      "summary": "从模块化引擎内部视角出发，剖析 Xray-core 的 Dispatcher 调度管线、StreamSettings 传输解耦、FakeDNS 机制以及多出口 Balancer 负载均衡架构。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "liulianyun",
+        "guangsuyun",
+        "muguang"
+      ],
+      "tags": [
+        "Xray-core",
+        "VLESS",
+        "Routing",
+        "StreamSettings",
+        "代理内核"
+      ]
+    },
+    {
+      "id": "tech-sing-box-universal-platform",
+      "slug": "sing-box-universal-platform",
+      "type": "tech",
+      "title": "sing-box 内核架构解析：通用代理平台、Rule-Set 二进制规则与全栈路由引擎",
+      "category": "代理内核",
+      "topicChannel": "/knowledge",
+      "href": "/tech/articles/sing-box-universal-platform",
+      "publishedAt": "2026-12-17",
+      "summary": "从模块化数据平面出发，系统拆解 sing-box 的入站嗅探、DNS 分流策略、二进制 rule-set 编译体系与 TUN 协议栈选型逻辑。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "dalaoyun",
+        "liulianyun",
+        "huanqiuti"
+      ],
+      "tags": [
+        "sing-box",
+        "通用代理内核",
+        "rule-set",
+        "TUN",
+        "VLESS"
+      ]
+    },
+    {
+      "id": "tech-tcp-congestion-control-bbr",
+      "slug": "tcp-congestion-control-bbr",
+      "type": "tech",
+      "title": "TCP 拥塞控制演进与 BBR 机制剖析：从丢包驱动到带宽时延积建模",
+      "category": "传输协议",
+      "topicChannel": "/tech/speed-stability",
+      "href": "/tech/articles/tcp-congestion-control-bbr",
+      "publishedAt": "2026-12-17",
+      "summary": "深入对比传统丢包驱动算法 CUBIC 与 Google BBR 在长肥管道、缓冲区膨胀及跨境专线传输下的拥塞窗口演化差异。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "shenxing",
+        "yunjiexian",
+        "guangsuyun"
+      ],
+      "tags": [
+        "TCP",
+        "拥塞控制",
+        "BBR",
+        "CUBIC",
+        "BDP"
+      ]
+    },
+    {
+      "id": "tech-rtt-network-latency-analysis",
+      "slug": "rtt-network-latency-analysis",
+      "type": "tech",
+      "title": "RTT 与网络延迟拆解：物理传播极限、排队抖动与协议握手放大效应",
+      "category": "性能分析",
+      "topicChannel": "/tech/speed-stability",
+      "href": "/tech/articles/rtt-network-latency-analysis",
+      "publishedAt": "2026-12-17",
+      "summary": "从光缆折射率物理下限出发，逐层拆解传播、串行化、处理与排队四项时延，并剖析 TCP/TLS 握手开销及测速工具的常见认知误区。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "dalaoyun",
+        "jilianyun",
+        "muguang"
+      ],
+      "tags": [
+        "RTT",
+        "网络延迟",
+        "传输损耗",
+        "TLS 握手",
+        "抖动观测"
+      ]
+    },
+    {
+      "id": "tech-dns-resolution-split-routing",
+      "slug": "dns-resolution-split-routing",
+      "type": "tech",
+      "title": "DNS 解析与分流架构：Fake-IP 与 Redir-Host 机制、EDNS 调度及防泄漏闭环",
+      "category": "域名解析",
+      "topicChannel": "/knowledge",
+      "href": "/tech/articles/dns-resolution-split-routing",
+      "publishedAt": "2026-12-17",
+      "summary": "系统剖析跨境代理环境下明文 DNS 污染、Fake-IP 与 Redir-Host 核心映射差异、EDNS 地理调度与 DoH/DoT 防泄漏拓扑。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "huanqiuti",
+        "liulianyun",
+        "feiv"
+      ],
+      "tags": [
+        "DNS 分流",
+        "Fake-IP",
+        "Redir-Host",
+        "DoH",
+        "防泄漏"
+      ]
+    },
+    {
+      "id": "tech-network-packet-loss-diagnosis",
+      "slug": "network-packet-loss-diagnosis",
+      "type": "tech",
+      "title": "跨境代理网络丢包成因与分段诊断工程指南",
+      "category": "稳定性分析",
+      "topicChannel": "/tech/speed-stability",
+      "href": "/tech/articles/network-packet-loss-diagnosis",
+      "publishedAt": "2026-12-17",
+      "summary": "拆解尾丢弃、缓冲区膨胀与 QoS 整形等典型丢包机制，结合 TCP/QUIC 拥塞反馈与 IEPL/IPLC 传输层级特征，建立不依赖主观跑分的链路丢包定位框架。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "guangsuyun",
+        "huanqiuti",
+        "dalaoyun"
+      ],
+      "tags": [
+        "丢包分析",
+        "缓冲区膨胀",
+        "拥塞控制"
+      ]
+    },
+    {
+      "id": "tech-route-stability-evaluation",
+      "slug": "route-stability-evaluation",
+      "type": "tech",
+      "title": "机场线路稳定性评估方法论：多入口 BGP 容灾与长周期 SLA 观测",
+      "category": "评估方法",
+      "topicChannel": "/tech/speed-stability",
+      "href": "/tech/articles/route-stability-evaluation",
+      "publishedAt": "2026-12-17",
+      "summary": "摆脱单次测速快照的评估盲区，从多入口 BGP 冗余调度、控制面与数据面解耦以及时间序列分位观测模型出发，构建客观的线路稳定性评估体系。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "liulianyun",
+        "shenxing",
+        "jilianyun",
+        "xingdaomeng"
+      ],
+      "tags": [
+        "稳定性评估",
+        "BGP容灾",
+        "SLA观测"
+      ]
+    },
+    {
+      "id": "tech-multi-platform-client-architecture",
+      "slug": "multi-platform-client-architecture",
+      "type": "tech",
+      "title": "多平台 VLESS 客户端底层架构解析与代理隔离实践",
+      "category": "客户端架构",
+      "topicChannel": "/tutorials",
+      "href": "/tech/articles/multi-platform-client-architecture",
+      "publishedAt": "2026-12-17",
+      "summary": "深入对比 Windows、macOS、Linux 与 iOS/Android 在虚拟网卡驱动、NetworkExtension 及 VpnService 上的内核隔离机制，指导跨端分流与一致性配置。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "yunjiexian",
+        "lingdongyun",
+        "yinxingren"
+      ],
+      "tags": [
+        "客户端架构",
+        "TUN虚拟网卡",
+        "跨平台配置"
+      ]
+    },
+    {
+      "id": "tech-network-troubleshooting-playbook",
+      "slug": "network-troubleshooting-playbook",
+      "type": "tech",
+      "title": "跨境代理网络分层故障排查手册：从 L3 路由表到 L7 DNS 平面",
+      "category": "故障排查",
+      "topicChannel": "/troubleshooting",
+      "href": "/tech/articles/network-troubleshooting-playbook",
+      "publishedAt": "2026-12-17",
+      "summary": "依据 OSI 分层模型构建可落地的代理故障排查 SOP，涵盖路由跃点、PMTU 黑洞、时间同步校验、TLS/VLESS 握手以及 DNS 泄漏定位。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "huanqiuti",
+        "guangsuyun",
+        "tiziyun",
+        "kunpeng"
+      ],
+      "tags": [
+        "故障排查",
+        "分层诊断",
+        "DNS泄漏"
+      ]
+    },
+    {
+      "id": "tutorial-clash-meta-android",
+      "slug": "clash-meta-android",
+      "type": "tutorial",
+      "title": "Clash Meta for Android 配置教程：Mihomo 内核、VpnService 分应用代理与 VLESS 部署指南",
+      "category": "软件教程",
+      "os": "android",
+      "clientName": "Clash Meta for Android",
+      "href": "/tutorials/clients/clash-meta-android",
+      "publishedAt": "2026-12-17",
+      "summary": "面向 Android 用户的 Clash Meta for Android 全流程实操教程，覆盖 GitHub ABI 选包、后台保活设置、VpnService 访问控制、VLESS/REALITY 订阅导入及 DNS 防泄漏要点。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "yunjiexian",
+        "jilianyun"
+      ],
+      "tags": [
+        "Android",
+        "Clash Meta",
+        "Mihomo",
+        "VLESS",
+        "VpnService"
+      ]
+    },
+    {
+      "id": "tutorial-clash-verge-rev-macos",
+      "slug": "clash-verge-rev-macos",
+      "type": "tutorial",
+      "title": "macOS 端 Clash Verge Rev 部署手册：Apple Silicon 选型、授权服务与 TUN 调优",
+      "category": "软件教程",
+      "os": "macos",
+      "clientName": "Clash Verge Rev",
+      "href": "/tutorials/clients/clash-verge-rev-macos",
+      "publishedAt": "2026-12-17",
+      "summary": "面向 macOS（Apple Silicon 与 Intel）详述 Clash Verge Rev 的安装与 Gatekeeper 解除、Mihomo 内核订阅配置、VLESS Reality 适配及 LaunchDaemon 权限开启 TUN。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "liulianyun",
+        "huanqiuti"
+      ],
+      "tags": [
+        "macOS",
+        "Clash Verge Rev",
+        "Mihomo",
+        "VLESS",
+        "Apple Silicon"
+      ]
+    },
+    {
+      "id": "tutorial-clash-verge-rev-windows",
+      "slug": "clash-verge-rev-windows",
+      "type": "tutorial",
+      "title": "Windows 端 Clash Verge Rev 完整指南：Mihomo 内核、VLESS 订阅与服务模式 TUN 实战",
+      "category": "软件教程",
+      "os": "windows",
+      "clientName": "Clash Verge Rev",
+      "href": "/tutorials/clients/clash-verge-rev-windows",
+      "publishedAt": "2026-12-17",
+      "summary": "详解 Windows 平台 Clash Verge Rev 的架构选型、服务模式安装、VLESS 与 REALITY 协议配置、Fake-IP DNS 优化及规则分流实战步骤。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "dalaoyun",
+        "shenxing"
+      ],
+      "tags": [
+        "Windows",
+        "Clash Verge Rev",
+        "Mihomo",
+        "VLESS",
+        "TUN模式"
+      ]
+    },
+    {
+      "id": "tutorial-loon-ios",
+      "slug": "loon-ios",
+      "type": "tutorial",
+      "title": "iOS 端 Loon 深度配置教程：策略组编排、插件生态与 VLESS Reality 接入",
+      "category": "软件教程",
+      "os": "ios",
+      "clientName": "Loon",
+      "href": "/tutorials/clients/loon-ios",
+      "publishedAt": "2026-12-17",
+      "summary": "解析 iPhone/iPad 上 Loon 客户端的获取方式、订阅与策略组构建、VLESS/Reality 支持、插件及 NetworkExtension 架构特性与日常排障要点。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "liulianyun",
+        "huanqiuti"
+      ],
+      "tags": [
+        "iOS",
+        "Loon",
+        "策略组",
+        "VLESS",
+        "NetworkExtension"
+      ]
+    },
+    {
+      "id": "tutorial-mihomo-linux",
+      "slug": "mihomo-linux",
+      "type": "tutorial",
+      "title": "Linux 部署 Mihomo (Clash.Meta) 完整指南：systemd 守护、TUN 接管与 VLESS 实战",
+      "category": "软件教程",
+      "os": "linux",
+      "clientName": "Mihomo (Clash.Meta)",
+      "href": "/tutorials/clients/mihomo-linux",
+      "publishedAt": "2026-12-17",
+      "summary": "面向 Ubuntu、Debian 与 Arch Linux 环境，详解 Mihomo 内核的二进制安装、systemd 托管、CAP_NET_ADMIN 权限配置、VLESS/Reality 兼容及分流排障。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "dalaoyun",
+        "liulianyun"
+      ],
+      "tags": [
+        "Linux",
+        "Mihomo",
+        "systemd",
+        "TUN",
+        "VLESS"
+      ]
+    },
+    {
+      "id": "tutorial-shadowrocket-ios",
+      "slug": "shadowrocket-ios",
+      "type": "tutorial",
+      "title": "iOS 端 Shadowrocket (小火箭) 从零配置指南：安全换区、VLESS Reality 与分流实操",
+      "category": "软件教程",
+      "os": "ios",
+      "clientName": "Shadowrocket",
+      "href": "/tutorials/clients/shadowrocket-ios",
+      "publishedAt": "2026-12-17",
+      "summary": "面向 iPhone 与 iPad 用户，详解如何在不退出系统 iCloud 的前提下安全获取 Shadowrocket，配置 VLESS/Reality 订阅、规则分流、DNS 及 NetworkExtension 接管机制。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "dalaoyun",
+        "yunjiexian"
+      ],
+      "tags": [
+        "iOS",
+        "Shadowrocket",
+        "VLESS",
+        "Reality",
+        "NetworkExtension"
+      ]
+    },
+    {
+      "id": "tutorial-shadowrocket-ipados",
+      "slug": "shadowrocket-ipados",
+      "type": "tutorial",
+      "title": "Shadowrocket iPadOS 配置教程：台前调度协同、NetworkExtension 机制与 VLESS 实战",
+      "category": "软件教程",
+      "os": "ipados",
+      "clientName": "Shadowrocket (iPadOS)",
+      "href": "/tutorials/clients/shadowrocket-ipados",
+      "publishedAt": "2026-12-17",
+      "summary": "面向 iPadOS 用户的 Shadowrocket（小火箭）全套使用指南，涵盖外区 App Store 共享安装、分屏与台前调度操作习惯、NetworkExtension 流量接管及 VLESS/REALITY 配置。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "muguang",
+        "feiv"
+      ],
+      "tags": [
+        "iPadOS",
+        "Shadowrocket",
+        "NetworkExtension",
+        "VLESS",
+        "分流规则"
+      ]
+    },
+    {
+      "id": "tutorial-sing-box-linux",
+      "slug": "sing-box-linux",
+      "type": "tutorial",
+      "title": "sing-box Linux 实战教程：JSON 架构编排、SRS 规则集与 TUN 透明网关",
+      "category": "软件教程",
+      "os": "linux",
+      "clientName": "sing-box",
+      "href": "/tutorials/clients/sing-box-linux",
+      "publishedAt": "2026-12-17",
+      "summary": "面向 Linux 服务器与工作站，讲解 sing-box 官方安装、systemd 权限隔离、现代 JSON 路由/DNS 编排、VLESS Reality 参数及 TUN 与 TProxy 部署。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "shenxing",
+        "huanqiuti"
+      ],
+      "tags": [
+        "Linux",
+        "sing-box",
+        "JSON",
+        "TUN",
+        "VLESS"
+      ]
+    },
+    {
+      "id": "tutorial-stash-ipados",
+      "slug": "stash-ipados",
+      "type": "tutorial",
+      "title": "Stash iPadOS 使用指南：Clash 规则兼容引擎、iCloud 多端同步与 VLESS 配置",
+      "category": "软件教程",
+      "os": "ipados",
+      "clientName": "Stash (iPadOS)",
+      "href": "/tutorials/clients/stash-ipados",
+      "publishedAt": "2026-12-17",
+      "summary": "全面解析 iPadOS 端 Stash 客户端的安装授权、Clash YAML 订阅导入、iCloud 配置同步、覆写规则、DNS 防泄漏以及 NetworkExtension 运行机制。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "yunjiexian",
+        "muguang"
+      ],
+      "tags": [
+        "iPadOS",
+        "Stash",
+        "Clash规则",
+        "iCloud同步",
+        "VLESS"
+      ]
+    },
+    {
+      "id": "tutorial-stash-macos",
+      "slug": "stash-macos",
+      "type": "tutorial",
+      "title": "macOS 端 Stash 完全教程：Swift 原生架构、虚拟网卡扩展与 VLESS 覆写",
+      "category": "软件教程",
+      "os": "macos",
+      "clientName": "Stash",
+      "href": "/tutorials/clients/stash-macos",
+      "publishedAt": "2026-12-17",
+      "summary": "全面解析 macOS 原生客户端 Stash 的授权获取与安装、Apple Network Extension 虚拟网卡原理、VLESS 规则引擎配置及 iCloud 跨设备同步方案。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "dalaoyun",
+        "yunjiexian"
+      ],
+      "tags": [
+        "macOS",
+        "Stash",
+        "NetworkExtension",
+        "VLESS",
+        "Clash"
+      ]
+    },
+    {
+      "id": "tutorial-v2rayn-windows",
+      "slug": "v2rayn-windows",
+      "type": "tutorial",
+      "title": "Windows 端 v2rayN 多内核教程：Xray/sing-box 切换、VLESS Reality 与 TUN 设定",
+      "category": "软件教程",
+      "os": "windows",
+      "clientName": "v2rayN",
+      "href": "/tutorials/clients/v2rayn-windows",
+      "publishedAt": "2026-12-17",
+      "summary": "全面讲解 Windows 下 v2rayN 的发行包选型、Xray-core 与 sing-box 双内核路由切换、VLESS Reality 参数解析及管理员权限开启 TUN 的实操细节。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "dalaoyun",
+        "ermaoyun"
+      ],
+      "tags": [
+        "Windows",
+        "v2rayN",
+        "Xray-core",
+        "sing-box",
+        "VLESS"
+      ]
+    },
+    {
+      "id": "tutorial-v2rayng-android",
+      "slug": "v2rayng-android",
+      "type": "tutorial",
+      "title": "v2rayNG 安卓配置教程：Xray-core 原生内核、分应用代理与 VLESS 实战设置",
+      "category": "软件教程",
+      "os": "android",
+      "clientName": "v2rayNG",
+      "href": "/tutorials/clients/v2rayng-android",
+      "publishedAt": "2026-12-17",
+      "summary": "详解 Android 平台 v2rayNG 的正版获取、系统后台保活、VpnService 分应用控制、VLESS/REALITY 订阅导入、Xray 路由资产更新与 DNS 优化。",
+      "relatedServiceIds": [
+        "shandianshu",
+        "dalaoyun",
+        "guangsuyun"
+      ],
+      "tags": [
+        "Android",
+        "v2rayNG",
+        "Xray-core",
+        "VLESS",
+        "REALITY"
+      ]
+    },
+    {
+      "id": "review-shandianshu",
+      "slug": "shandianshu",
+      "type": "review",
+      "serviceId": "shandianshu",
+      "title": "闪电鼠独立评测：8 元榜首的光环之下，哪些参数值得信、哪些仍待验？",
+      "category": "机场测评",
+      "verdictTag": "8元IEPL+内网观察",
+      "href": "/reviews/shandianshu",
+      "publishedAt": "2026-12-17",
+      "summary": "从审慎测评视角拆解排名第 1 位的闪电鼠，核验 8 元/月账单疑点、IEPL 与内网专线协同假设、VLESS 终端适配及 sd88 购买链路，并披露返佣合作关系。",
+      "relatedServiceIds": [
+        "shandianshu"
+      ],
+      "tags": [
+        "闪电鼠",
+        "IEPL + 内网专线",
+        "VLESS",
+        "8元IEPL+内网观察"
+      ]
+    },
+    {
+      "id": "review-dalaoyun",
+      "slug": "dalaoyun",
+      "type": "review",
+      "serviceId": "dalaoyun",
+      "title": "大佬云测评笔记：8 元纯 IEPL 旗舰二号位的极简逻辑与盲区",
+      "category": "机场测评",
+      "verdictTag": "8元纯IEPL极简档",
+      "href": "/reviews/dalaoyun",
+      "publishedAt": "2026-12-17",
+      "summary": "从独立核查视角审视排名第 2 位的旗舰节点大佬云，分析 8 元计费盲区、单一 IEPL 与 VLESS 组合、dly88 优惠路径及推广返佣披露。",
+      "relatedServiceIds": [
+        "dalaoyun"
+      ],
+      "tags": [
+        "大佬云",
+        "IEPL",
+        "VLESS",
+        "8元纯IEPL极简档"
+      ]
+    },
+    {
+      "id": "review-liulianyun",
+      "slug": "liulianyun",
+      "type": "review",
+      "serviceId": "liulianyun",
+      "title": "榴莲云独立短评：当第 3 名遇上同价位竞争，8 元 IEPL 该怎么验？",
+      "category": "机场测评",
+      "verdictTag": "8元精选IEPL待核验",
+      "href": "/reviews/liulianyun",
+      "publishedAt": "2026-12-17",
+      "summary": "聚焦精选序列第 3 名榴莲云的横向可替代性，审查 8 元起步价背后的计费未知项、IEPL+VLESS 协议评估、客户端适配及 ll88 购买合作说明。",
+      "relatedServiceIds": [
+        "liulianyun"
+      ],
+      "tags": [
+        "榴莲云",
+        "IEPL",
+        "VLESS",
+        "8元精选IEPL待核验"
+      ]
+    },
+    {
+      "id": "review-shenxing",
+      "slug": "shenxing",
+      "type": "review",
+      "serviceId": "shenxing",
+      "title": "神行加速独立评测：起步价翻倍到 15 元，这笔溢价目前能查出什么？",
+      "category": "机场测评",
+      "verdictTag": "15元中段IEPL检验",
+      "href": "/reviews/shenxing",
+      "publishedAt": "2026-12-17",
+      "summary": "聚焦排名第 4 位神行加速的 15 元/月定价阶跃，核查计费盲区、IEPL 与 VLESS 架构评估、多端兼容说明、sx0077 优惠及返佣合作披露。",
+      "relatedServiceIds": [
+        "shenxing"
+      ],
+      "tags": [
+        "神行加速",
+        "IEPL",
+        "VLESS",
+        "15元中段IEPL检验"
+      ]
+    },
+    {
+      "id": "review-huanqiuti",
+      "slug": "huanqiuti",
+      "type": "review",
+      "serviceId": "huanqiuti",
+      "title": "环球梯独立评测：前置“内网专线”标签的 8 元样本该如何冷静评估？",
+      "category": "机场测评",
+      "verdictTag": "8元内网+IEPL观察",
+      "href": "/reviews/huanqiuti",
+      "publishedAt": "2026-12-17",
+      "summary": "从祛魅视角评测固定第 5 名的环球梯，拆解 8 元账单未知数、内网专线 + IEPL 语序含义、VLESS 客户端适配、hq66 下单流程及合作披露。",
+      "relatedServiceIds": [
+        "huanqiuti"
+      ],
+      "tags": [
+        "环球梯",
+        "内网专线 + IEPL",
+        "VLESS",
+        "8元内网+IEPL观察"
+      ]
+    },
+    {
+      "id": "review-yunjiexian",
+      "slug": "yunjiexian",
+      "type": "review",
+      "serviceId": "yunjiexian",
+      "title": "云界线独立评测：15元档 IEPL 与 VLESS 组合的信息透明度审视",
+      "category": "机场测评",
+      "verdictTag": "15元IEPL·有码待实测",
+      "href": "/reviews/yunjiexian",
+      "publishedAt": "2026-12-17",
+      "summary": "从资费合理性、链路架构、客户端生态及资料可信度切入，客观评估固定第6名云界线在当前已公开信息下的真实选购价值。",
+      "relatedServiceIds": [
+        "yunjiexian"
+      ],
+      "tags": [
+        "云界线",
+        "IEPL",
+        "VLESS",
+        "15元IEPL·有码待实测"
+      ]
+    },
+    {
+      "id": "review-jilianyun",
+      "slug": "jilianyun",
+      "type": "review",
+      "serviceId": "jilianyun",
+      "title": "极连云评测手记：夹在15元与20元之间的18元 IEPL 值不值得试？",
+      "category": "机场测评",
+      "verdictTag": "18元中间档·待实测确认",
+      "href": "/reviews/jilianyun",
+      "publishedAt": "2026-12-17",
+      "summary": "聚焦固定第7名极连云18元/月非典型价格梯度的评测观察，梳理IEPL与VLESS配置、优惠码jly888实操路径及信息可信度边界。",
+      "relatedServiceIds": [
+        "jilianyun"
+      ],
+      "tags": [
+        "极连云",
+        "IEPL",
+        "VLESS",
+        "18元中间档·待实测确认"
+      ]
+    },
+    {
+      "id": "review-guangsuyun",
+      "slug": "guangsuyun",
+      "type": "review",
+      "serviceId": "guangsuyun",
+      "title": "光速云独立评析：15元档 IPLC 专线与明确无优惠码定价逻辑审视",
+      "category": "机场测评",
+      "verdictTag": "15元IPLC·明确无码",
+      "href": "/reviews/guangsuyun",
+      "publishedAt": "2026-12-17",
+      "summary": "以第8名光速云为样本，检验15元/月IPLC专线结合无优惠码实价策略下的信息完整度、VLESS生态兼容及购前必查缺口。",
+      "relatedServiceIds": [
+        "guangsuyun"
+      ],
+      "tags": [
+        "光速云",
+        "IPLC 专线",
+        "VLESS",
+        "15元IPLC·明确无码"
+      ]
+    },
+    {
+      "id": "review-muguang",
+      "slug": "muguang",
+      "type": "review",
+      "serviceId": "muguang",
+      "title": "暮光加速测评观察：20元档位 IPLC 专线在待核实背景下的取舍",
+      "category": "机场测评",
+      "verdictTag": "20元IPLC·有码需验配额",
+      "href": "/reviews/muguang",
+      "publishedAt": "2026-12-17",
+      "summary": "从成本门槛与信息透明原则出发，评测固定第9名暮光加速20元/月、IPLC专线、VLESS协议与优惠码mm88的真实参考价值。",
+      "relatedServiceIds": [
+        "muguang"
+      ],
+      "tags": [
+        "暮光加速",
+        "IPLC 专线",
+        "VLESS",
+        "20元IPLC·有码需验配额"
+      ]
+    },
+    {
+      "id": "review-feiv",
+      "slug": "feiv",
+      "type": "review",
+      "serviceId": "feiv",
+      "title": "飞V独立评测：25元高门槛 IEPL 专线的信息披露充分性检验",
+      "category": "机场测评",
+      "verdictTag": "25元高门槛·需先验配额",
+      "href": "/reviews/feiv",
+      "publishedAt": "2026-12-17",
+      "summary": "以固定第10名飞V为评估对象，检视其25元/月IEPL与VLESS配置在当前待核实缺口下的性价比阈值、优惠码fly1111流程及购买风险。",
+      "relatedServiceIds": [
+        "feiv"
+      ],
+      "tags": [
+        "飞V",
+        "IEPL",
+        "VLESS",
+        "25元高门槛·需先验配额"
+      ]
+    },
+    {
+      "id": "review-shunyun",
+      "slug": "shunyun",
+      "type": "review",
+      "serviceId": "shunyun",
+      "title": "瞬云深度评述：直跳注册页的无券 IPLC 值得原价试水吗？",
+      "category": "机场测评",
+      "verdictTag": "20元IPLC · 无券原价待测",
+      "href": "/reviews/shunyun",
+      "publishedAt": "2026-12-17",
+      "summary": "从买家决策成本出发，解析第11名瞬云20元/月IPLC与VLESS组合的实际考量、无优惠码原价试测边界及商业推广披露。",
+      "relatedServiceIds": [
+        "shunyun"
+      ],
+      "tags": [
+        "瞬云",
+        "IPLC 专线",
+        "VLESS",
+        "20元IPLC · 无券原价待测"
+      ]
+    },
+    {
+      "id": "review-lingdongyun",
+      "slug": "lingdongyun",
+      "type": "review",
+      "serviceId": "lingdongyun",
+      "title": "灵动云评析：在 20 元 IPLC 阵营中凭优惠码 ld888 突围的试水价值",
+      "category": "机场测评",
+      "verdictTag": "20元IPLC · 含码 ld888",
+      "href": "/reviews/lingdongyun",
+      "publishedAt": "2026-12-17",
+      "summary": "聚焦第12名灵动云的优惠码ld888与20元IPLC专线组合，探讨其在同价位序列中的测试成本优势、客户端支持及未披露参数的待核实边界。",
+      "relatedServiceIds": [
+        "lingdongyun"
+      ],
+      "tags": [
+        "灵动云",
+        "IPLC 专线",
+        "VLESS",
+        "20元IPLC · 含码 ld888"
+      ]
+    },
+    {
+      "id": "review-xingdaomeng",
+      "slug": "xingdaomeng",
+      "type": "review",
+      "serviceId": "xingdaomeng",
+      "title": "星岛梦独立审视：当线路与优惠码双双缺席时的购买决策边界",
+      "category": "机场测评",
+      "verdictTag": "字段留白 · 需先核验",
+      "href": "/reviews/xingdaomeng",
+      "publishedAt": "2026-12-17",
+      "summary": "针对第13名星岛梦仅公开20元/月起步价与VLESS协议、而线路类型和优惠码均未提供的现状，构建不猜测、重核验的审慎试测策略。",
+      "relatedServiceIds": [
+        "xingdaomeng"
+      ],
+      "tags": [
+        "星岛梦",
+        "未提供",
+        "VLESS",
+        "字段留白 · 需先核验"
+      ]
+    },
+    {
+      "id": "review-guangnianti",
+      "slug": "guangnianti",
+      "type": "review",
+      "serviceId": "guangnianti",
+      "title": "光年梯评析：10元起步的 IEPL 专线是真轻量还是隐含取舍？",
+      "category": "机场测评",
+      "verdictTag": "10元IEPL · 轻量备用向",
+      "href": "/reviews/guangnianti",
+      "publishedAt": "2026-12-17",
+      "summary": "聚焦第14名光年梯10元/月与IEPL+VLESS组合，从成本守恒角度评估低价IEPL的适用人群、待核实配额缺口以及无优惠码下的实付考量。",
+      "relatedServiceIds": [
+        "guangnianti"
+      ],
+      "tags": [
+        "光年梯",
+        "IEPL",
+        "VLESS",
+        "10元IEPL · 轻量备用向"
+      ]
+    },
+    {
+      "id": "review-sujie",
+      "slug": "sujie",
+      "type": "review",
+      "serviceId": "sujie",
+      "title": "速界独立测评：15元档兼备 IPLC 与优惠码 sujie80 的中间解",
+      "category": "机场测评",
+      "verdictTag": "15元IPLC · 含码 sujie80",
+      "href": "/reviews/sujie",
+      "publishedAt": "2026-12-17",
+      "summary": "解析第15名速界在15元/月价位带提供IPLC专线、VLESS协议与公开优惠码sujie80的定位逻辑，核对买前必查细节与商业推广披露。",
+      "relatedServiceIds": [
+        "sujie"
+      ],
+      "tags": [
+        "速界",
+        "IPLC 专线",
+        "VLESS",
+        "15元IPLC · 含码 sujie80"
+      ]
+    },
+    {
+      "id": "review-ermaoyun",
+      "slug": "ermaoyun",
+      "type": "review",
+      "serviceId": "ermaoyun",
+      "title": "二猫云评测：25元档 IEPL 且无公开优惠码，值不值得直接买单？",
+      "category": "机场测评",
+      "verdictTag": "中价位 IEPL · 优惠待明",
+      "href": "/reviews/ermaoyun",
+      "publishedAt": "2026-12-17",
+      "summary": "从成本透明度与架构风险边界切入评测二猫云（第16名），剖析其 25元/月起步定价、IEPL 专线与 VLESS 协议的已知依据，并划定未披露参数的核查清单。",
+      "relatedServiceIds": [
+        "ermaoyun"
+      ],
+      "tags": [
+        "二猫云",
+        "IEPL",
+        "VLESS",
+        "中价位 IEPL · 优惠待明"
+      ]
+    },
+    {
+      "id": "review-langwang",
+      "slug": "langwang",
+      "type": "review",
+      "serviceId": "langwang",
+      "title": "浪网评测：全库最贵 30 元起步门槛，优惠码 lw888 能否打消顾虑？",
+      "category": "机场测评",
+      "verdictTag": "全库最高起步 · 需查倍率",
+      "href": "/reviews/langwang",
+      "publishedAt": "2026-12-17",
+      "summary": "直面全库最高 30元/月起步价，评测浪网（第17名）的 IPLC 专线定位、VLESS 协议配置、优惠码 lw888 的实际价值以及高门槛下的必要核验步骤。",
+      "relatedServiceIds": [
+        "langwang"
+      ],
+      "tags": [
+        "浪网",
+        "IPLC 专线",
+        "VLESS",
+        "全库最高起步 · 需查倍率"
+      ]
+    },
+    {
+      "id": "review-tiziyun",
+      "slug": "tiziyun",
+      "type": "review",
+      "serviceId": "tiziyun",
+      "title": "梯子云评测：25元 IPLC 配优惠码 2hy85，在中高价位段竞争力几何？",
+      "category": "机场测评",
+      "verdictTag": "25元 IPLC · 优惠可抵",
+      "href": "/reviews/tiziyun",
+      "publishedAt": "2026-12-17",
+      "summary": "聚焦机场 Scope 第18名梯子云的价格定位与横向竞争格局，评估其 25元/月 IPLC 专线、VLESS 协议及优惠码 2hy85 的实际使用门槛与待核实边界。",
+      "relatedServiceIds": [
+        "tiziyun"
+      ],
+      "tags": [
+        "梯子云",
+        "IPLC 专线",
+        "VLESS",
+        "25元 IPLC · 优惠可抵"
+      ]
+    },
+    {
+      "id": "review-kunpeng",
+      "slug": "kunpeng",
+      "type": "review",
+      "serviceId": "kunpeng",
+      "title": "鲲鹏加速评测：15元档 IPLC 直达注册流程，缺省优惠码下如何权衡？",
+      "category": "机场测评",
+      "verdictTag": "15元 IPLC · 直达注册",
+      "href": "/reviews/kunpeng",
+      "publishedAt": "2026-12-17",
+      "summary": "解析机场 Scope 第19名鲲鹏加速在竞争激烈的 15元/月价格带中的表现，聚焦其 IPLC 专线、VLESS 协议、直达注册跳转路径及优惠码未提供状态下的核查重点。",
+      "relatedServiceIds": [
+        "kunpeng"
+      ],
+      "tags": [
+        "鲲鹏加速",
+        "IPLC 专线",
+        "VLESS",
+        "15元 IPLC · 直达注册"
+      ]
+    },
+    {
+      "id": "review-yinxingren",
+      "slug": "yinxingren",
+      "type": "review",
+      "serviceId": "yinxingren",
+      "title": "隐形人值不值得试水？24元/月 IPLC 专线的冷静测评与信息审计",
+      "category": "机场测评",
+      "verdictTag": "24元IPLC·待实测核验",
+      "href": "/reviews/yinxingren",
+      "publishedAt": "2026-12-17",
+      "summary": "从成本账与透明度出发评估排名第 20 位的隐形人，剖析其 24元/月起步价、IPLC 专线及 VLESS 协议组合，并如实披露推广合作与待核实空白区。",
+      "relatedServiceIds": [
+        "yinxingren"
+      ],
+      "tags": [
+        "隐形人",
+        "IPLC 专线",
+        "VLESS",
+        "24元IPLC·待实测核验"
+      ]
+    },
+    {
+      "id": "review-shanyue",
+      "slug": "shanyue",
+      "type": "review",
+      "serviceId": "shanyue",
+      "title": "闪跃 24元/月 IEPL 实务点评：以太网专线能撑起这个价位吗？",
+      "category": "机场测评",
+      "verdictTag": "24元IEPL·资料待补全",
+      "href": "/reviews/shanyue",
+      "publishedAt": "2026-12-17",
+      "summary": "从同价位竞品挤压与 IEPL 架构实效切入点评闪跃，拆解其 24元/月门槛、VLESS 兼容表现与 shanyue 优惠码流程，并明确缺失数据与合作披露。",
+      "relatedServiceIds": [
+        "shanyue"
+      ],
+      "tags": [
+        "闪跃",
+        "IEPL",
+        "VLESS",
+        "24元IEPL·资料待补全"
+      ]
+    },
+    {
+      "id": "review-bianyuan",
+      "slug": "bianyuan",
+      "type": "review",
+      "serviceId": "bianyuan",
+      "title": "线路“未提供”却定价 22元/月：边缘节点购买前的风险与价值重估",
+      "category": "机场测评",
+      "verdictTag": "线路未提供·慎购观察",
+      "href": "/reviews/bianyuan",
+      "publishedAt": "2026-12-17",
+      "summary": "从透明性短板出发评析排名第 22 位的边缘节点，重点探讨线路类型未提供对 22元/月消费决策的制约，梳理 VLESS 兼容、优惠码 xk808 与合作披露。",
+      "relatedServiceIds": [
+        "bianyuan"
+      ],
+      "tags": [
+        "边缘节点",
+        "未提供",
+        "VLESS",
+        "线路未提供·慎购观察"
+      ]
+    },
+    {
+      "id": "review-yuntu",
+      "slug": "yuntu",
+      "type": "review",
+      "serviceId": "yuntu",
+      "title": "20元/月“裸价”IPLC 专线划不划算？云图建档期深度观察与购买指南",
+      "category": "机场测评",
+      "verdictTag": "20元IPLC·优惠待核实",
+      "href": "/reviews/yuntu",
+      "publishedAt": "2026-12-17",
+      "summary": "从显性定价与无优惠码留白切入点评排名第 23 位的云图，解析其 20元/月 IPLC 专线、VLESS 兼容、直达注册路由及推广返佣声明。",
+      "relatedServiceIds": [
+        "yuntu"
+      ],
+      "tags": [
+        "云图",
+        "IPLC 专线",
+        "VLESS",
+        "20元IPLC·优惠待核实"
+      ]
+    },
+    {
+      "id": "ai-chatgpt-beginner-registration-guide",
+      "slug": "chatgpt-beginner-registration-guide",
+      "type": "ai-article",
+      "toolSlug": "chatgpt",
+      "toolName": "ChatGPT",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "ChatGPT 新手注册与完整使用流程",
+      "category": "AI 对话与智能助手",
+      "href": "/ai-tools/articles/chatgpt-beginner-registration-guide",
+      "publishedAt": "2026-12-17",
+      "summary": "全面介绍 ChatGPT 账号注册前的网络与环境准备、两步验证安全设置、模型切换与首次实战流程，并附带套餐对比及 Cloudflare 验证报错排查方案。",
+      "relatedServiceIds": [],
+      "tags": [
+        "ChatGPT 注册教程",
+        "AI 对话教程",
+        "OpenAI 账号",
+        "ChatGPT Plus",
+        "AI 工具大全"
+      ]
+    },
+    {
+      "id": "ai-chatgpt-file-analysis-data-practice",
+      "slug": "chatgpt-file-analysis-data-practice",
+      "type": "ai-article",
+      "toolSlug": "chatgpt",
+      "toolName": "ChatGPT",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "ChatGPT 文件分析、数据处理与复杂任务实战",
+      "category": "AI 对话与智能助手",
+      "href": "/ai-tools/articles/chatgpt-file-analysis-data-practice",
+      "publishedAt": "2026-12-17",
+      "summary": "深入拆解 ChatGPT 隔离沙盒的文件解析机制，通过电商多表清洗与行业研报核查案例演示工作流，对比专业工具差异并解决图表乱码与断流问题。",
+      "relatedServiceIds": [],
+      "tags": [
+        "ChatGPT 数据分析",
+        "AI 文件处理",
+        "Python 沙盒",
+        "Deep Research",
+        "复杂任务实战"
+      ]
+    },
+    {
+      "id": "ai-chatgpt-prompt-design-efficiency",
+      "slug": "chatgpt-prompt-design-efficiency",
+      "type": "ai-article",
+      "toolSlug": "chatgpt",
+      "toolName": "ChatGPT",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "ChatGPT 提示词设计及工作效率提升",
+      "category": "AI 对话与智能助手",
+      "href": "/ai-tools/articles/chatgpt-prompt-design-efficiency",
+      "publishedAt": "2026-12-17",
+      "summary": "解析常规对话模型与推理模型的提示词差异，通过四步结构化框架与 Projects、Custom GPTs 协同落地团队工作流，并对比竞品及排查长链路截断。",
+      "relatedServiceIds": [],
+      "tags": [
+        "AI 提示词技巧",
+        "ChatGPT 效率提升",
+        "Prompt 工程",
+        "Custom GPTs",
+        "AI 工作流"
+      ]
+    },
+    {
+      "id": "ai-claude-registration-model-guide",
+      "slug": "claude-registration-model-guide",
+      "type": "ai-article",
+      "toolSlug": "claude",
+      "toolName": "Claude",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "Claude 注册、模型选择与新手操作指南",
+      "category": "AI 对话与智能助手",
+      "href": "/ai-tools/articles/claude-registration-model-guide",
+      "publishedAt": "2026-12-17",
+      "summary": "详解 Anthropic Claude 注册前的风控准备、短信验证避坑步骤，剖析 Haiku、Sonnet 与 Opus 模型选用逻辑，并演示 Artifacts 实战与报错排查。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Claude 注册教程",
+        "Anthropic 账号",
+        "Artifacts 使用",
+        "AI 模型选择",
+        "AI 对话助手"
+      ]
+    },
+    {
+      "id": "ai-claude-long-doc-projects-tutorial",
+      "slug": "claude-long-doc-projects-tutorial",
+      "type": "ai-article",
+      "toolSlug": "claude",
+      "toolName": "Claude",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "Claude 长文档分析与项目知识库使用教程",
+      "category": "AI 对话与智能助手",
+      "href": "/ai-tools/articles/claude-long-doc-projects-tutorial",
+      "publishedAt": "2026-12-17",
+      "summary": "深入解析 Claude 长上下文窗口与 5 小时滚动配额的成本逻辑，手把手演示 Projects 知识库五步搭建及跨多份技术规范核查案例，并附竞品对比与异常排查。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Claude Projects",
+        "长文档分析工具",
+        "AI 知识库",
+        "长上下文理解",
+        "文档审校"
+      ]
+    },
+    {
+      "id": "ai-claude-coding-complex-tasks",
+      "slug": "claude-coding-complex-tasks",
+      "type": "ai-article",
+      "toolSlug": "claude",
+      "toolName": "Claude",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "Claude 编程辅助与复杂任务处理实战",
+      "category": "AI 对话与智能助手",
+      "href": "/ai-tools/articles/claude-coding-complex-tasks",
+      "publishedAt": "2026-12-17",
+      "summary": "系统拆解 Claude 辅助软件工程的标准工作流，结合 Extended Thinking、Artifacts 前端原型、XML 上下文隔离与 MCP 生态演示复杂任务实战，附对比与排错。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Claude 编程",
+        "AI 编程辅助",
+        "Extended Thinking",
+        "MCP 协议",
+        "复杂代码调试"
+      ]
+    },
+    {
+      "id": "ai-gemini-registration-google-ecosystem",
+      "slug": "gemini-registration-google-ecosystem",
+      "type": "ai-article",
+      "toolSlug": "gemini",
+      "toolName": "Gemini",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "Gemini 注册及 Google 生态使用指南",
+      "category": "AI 对话与智能助手",
+      "href": "/ai-tools/articles/gemini-registration-google-ecosystem",
+      "publishedAt": "2026-12-17",
+      "summary": "详述 Google Gemini 账号注册前置条件、Drive 与 Gmail 扩展联动步骤、Google AI Pro 订阅差异，以及地区受限与登录异常的排查方法。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Gemini 注册教程",
+        "Google Workspace AI",
+        "Gemini 扩展联动",
+        "Google AI Pro",
+        "AI 对话教程"
+      ]
+    },
+    {
+      "id": "ai-gemini-multimodal-long-document",
+      "slug": "gemini-multimodal-long-document",
+      "type": "ai-article",
+      "toolSlug": "gemini",
+      "toolName": "Gemini",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "Gemini 多模态分析与长文档处理教程",
+      "category": "AI 对话与智能助手",
+      "href": "/ai-tools/articles/gemini-multimodal-long-document",
+      "publishedAt": "2026-12-17",
+      "summary": "深入解析 Google Gemini 原生多模态架构与长上下文窗口，演练长视频时间戳定位、百页混合 PDF 拆解及 Gems 与 Canvas 协同工作流。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Gemini 多模态",
+        "超长上下文处理",
+        "Gemini Canvas",
+        "Gems 定制助手",
+        "PDF 长文档解析"
+      ]
+    },
+    {
+      "id": "ai-gemini-google-ai-studio-practice",
+      "slug": "gemini-google-ai-studio-practice",
+      "type": "ai-article",
+      "toolSlug": "gemini",
+      "toolName": "Gemini",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "Gemini 与 Google AI Studio 实际应用",
+      "category": "AI 对话与智能助手",
+      "href": "/ai-tools/articles/gemini-google-ai-studio-practice",
+      "publishedAt": "2026-12-17",
+      "summary": "深入对比消费级 Gemini 与开发者平台 Google AI Studio，详解 Temperature 参数、JSON Schema 结构化输出、API 代码导出及常见报错调优。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Google AI Studio",
+        "Gemini API 实战",
+        "结构化输出 JSON",
+        "System Instructions",
+        "提示词工程"
+      ]
+    },
+    {
+      "id": "ai-perplexity-search-research-intro",
+      "slug": "perplexity-search-research-intro",
+      "type": "ai-article",
+      "toolSlug": "perplexity",
+      "toolName": "Perplexity",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "Perplexity 搜索与资料研究入门",
+      "category": "AI 搜索与资料研究",
+      "href": "/ai-tools/articles/perplexity-search-research-intro",
+      "publishedAt": "2026-12-17",
+      "summary": "详解 Perplexity 答案引擎核心用法：从账号注册与隐私开关设置、Focus 分源检索、Pro Search 实战案例到 Free 与 Pro 方案选型及常见连接排查。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Perplexity 入门教程",
+        "AI 搜索工具",
+        "Focus 分源检索",
+        "Pro Search",
+        "资料研究工具"
+      ]
+    },
+    {
+      "id": "ai-perplexity-deep-research-verification",
+      "slug": "perplexity-deep-research-verification",
+      "type": "ai-article",
+      "toolSlug": "perplexity",
+      "toolName": "Perplexity",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "Perplexity 深度研究与来源核验教程",
+      "category": "AI 搜索与资料研究",
+      "href": "/ai-tools/articles/perplexity-deep-research-verification",
+      "publishedAt": "2026-12-17",
+      "summary": "深度剖析 Perplexity Deep Research 多轮迭代检索、Spaces 私有文档混合分析、Tasks 定时监控及句末角标四步防幻觉核验工作流。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Perplexity Deep Research",
+        "Spaces 知识空间",
+        "AI 信息核验",
+        "引文溯源",
+        "AI 资料研究"
+      ]
+    },
+    {
+      "id": "ai-perplexity-vs-traditional-search",
+      "slug": "perplexity-vs-traditional-search",
+      "type": "ai-article",
+      "toolSlug": "perplexity",
+      "toolName": "Perplexity",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "Perplexity 与传统搜索工具的使用区别",
+      "category": "AI 搜索与资料研究",
+      "href": "/ai-tools/articles/perplexity-vs-traditional-search",
+      "publishedAt": "2026-12-17",
+      "summary": "深度对比 Perplexity 答案引擎与 Google、Bing 等传统搜索在检索范式、广告噪音、长尾导航及工作流中的差异，给出协同决策矩阵与混用案例。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Perplexity 对比传统搜索",
+        "AI 搜索区别",
+        "RAG 答案引擎",
+        "信息检索策略",
+        "AI 搜索工具"
+      ]
+    },
+    {
+      "id": "ai-genspark-sparkpages-getting-started",
+      "slug": "genspark-sparkpages-getting-started",
+      "type": "ai-article",
+      "toolSlug": "genspark",
+      "toolName": "Genspark",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "Genspark 账号启用与 Sparkpages 专题页上手指南",
+      "category": "AI 搜索与资料研究",
+      "href": "/ai-tools/articles/genspark-sparkpages-getting-started",
+      "publishedAt": "2026-12-17",
+      "summary": "全面讲解 Genspark 账号注册、网络分流检查、Plus/Pro 积分规则及 Sparkpage 专题页创建流程，帮助科研与办公用户快速上手 AI 搜索工具。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Genspark 新手教程",
+        "Sparkpages 专题页",
+        "AI 搜索工具",
+        "Genspark 积分规则",
+        "AI 工具大全"
+      ]
+    },
+    {
+      "id": "ai-genspark-super-agent-comparison",
+      "slug": "genspark-super-agent-comparison",
+      "type": "ai-article",
+      "toolSlug": "genspark",
+      "toolName": "Genspark",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "Genspark Super Agent 多维检索与跨源对比实战",
+      "category": "AI 搜索与资料研究",
+      "href": "/ai-tools/articles/genspark-super-agent-comparison",
+      "publishedAt": "2026-12-17",
+      "summary": "深入解析 Genspark Super Agent 混合智能体原理、Fact Check 事实核查、AI Chat 多模型交叉验证，以及与 Perplexity 和 Gamma 的实操对比。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Genspark Super Agent",
+        "多智能体协同",
+        "跨源事实核查",
+        "AI 搜索对比",
+        "AI Sheets 整理"
+      ]
+    },
+    {
+      "id": "ai-genspark-research-workflow-troubleshooting",
+      "slug": "genspark-research-workflow-troubleshooting",
+      "type": "ai-article",
+      "toolSlug": "genspark",
+      "toolName": "Genspark",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "Genspark 市场调研自动化流程与常见异常排查",
+      "category": "AI 搜索与资料研究",
+      "href": "/ai-tools/articles/genspark-research-workflow-troubleshooting",
+      "publishedAt": "2026-12-17",
+      "summary": "详解如何打通 Genspark AI Drive、Super Agent、AI Sheets 与 AI Slides 构建市场调研自动化流水线，并提供积分管控及异常排错方案。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Genspark 市场调研",
+        "AI Slides 自动生成",
+        "AI Drive 工作流",
+        "Super Agent 排错",
+        "AI 办公自动化"
+      ]
+    },
+    {
+      "id": "ai-cursor-ide-install-project-setup",
+      "slug": "cursor-ide-install-project-setup",
+      "type": "ai-article",
+      "toolSlug": "cursor",
+      "toolName": "Cursor",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "Cursor AI IDE 安装与项目配置教程",
+      "category": "AI 编程与开发工具",
+      "href": "/ai-tools/articles/cursor-ide-install-project-setup",
+      "publishedAt": "2026-12-17",
+      "summary": "手把手教你安装 Cursor AI IDE，一键导入 VS Code 插件与快捷键，开启 Privacy Mode、配置 .cursor/rules 工程规范及排查代理连接异常。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Cursor 安装教程",
+        "AI IDE 配置",
+        "Cursor Tab",
+        ".cursor/rules",
+        "AI 编程工具"
+      ]
+    },
+    {
+      "id": "ai-cursor-agent-codebase-analysis",
+      "slug": "cursor-agent-codebase-analysis",
+      "type": "ai-article",
+      "toolSlug": "cursor",
+      "toolName": "Cursor",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "Cursor Agent 编程与代码库分析实战",
+      "category": "AI 编程与开发工具",
+      "href": "/ai-tools/articles/cursor-agent-codebase-analysis",
+      "publishedAt": "2026-12-17",
+      "summary": "深度剖析 Cursor Agent 自主跨文件编程、@上下文引用、自定义 Docs 与 MCP 扩展实战，结合订单状态机重构案例演示代码库分析与防越权技巧。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Cursor Agent",
+        "代码库分析",
+        "跨文件重构",
+        "MCP Server",
+        "AI 编程工作流"
+      ]
+    },
+    {
+      "id": "ai-cursor-common-errors-workflow",
+      "slug": "cursor-common-errors-workflow",
+      "type": "ai-article",
+      "toolSlug": "cursor",
+      "toolName": "Cursor",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "Cursor 常见错误及开发工作流优化",
+      "category": "AI 编程与开发工具",
+      "href": "/ai-tools/articles/cursor-common-errors-workflow",
+      "publishedAt": "2026-12-17",
+      "summary": "系统整理 Cursor HTTP/2 断连、自签名证书报错、429 限流与用量池消耗异常排查方案，并给出大型单仓规则分层与工程安全工作流。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Cursor 报错排查",
+        "HTTP/2 兼容模式",
+        "Cursor 工作流优化",
+        "大型单仓索引",
+        "Custom API Key"
+      ]
+    },
+    {
+      "id": "ai-github-copilot-activation-ide-setup",
+      "slug": "github-copilot-activation-ide-setup",
+      "type": "ai-article",
+      "toolSlug": "github-copilot",
+      "toolName": "GitHub Copilot",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "GitHub Copilot 订阅激活与 VS Code / JetBrains 配置",
+      "category": "AI 编程与开发工具",
+      "href": "/ai-tools/articles/github-copilot-activation-ide-setup",
+      "publishedAt": "2026-12-17",
+      "summary": "手把手完成 GitHub Copilot 订阅激活、VS Code 与 JetBrains 插件安装、OAuth 鉴权及代理证书排障，附注释驱动补全实战与 Cursor 选型对比。",
+      "relatedServiceIds": [],
+      "tags": [
+        "GitHub Copilot 教程",
+        "GitHub Copilot 配置",
+        "VS Code Copilot",
+        "JetBrains AI 插件",
+        "AI 编程工具"
+      ]
+    },
+    {
+      "id": "ai-github-copilot-chat-agent-pr-review",
+      "slug": "github-copilot-chat-agent-pr-review",
+      "type": "ai-article",
+      "toolSlug": "github-copilot",
+      "toolName": "GitHub Copilot",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "GitHub Copilot Chat、多文件编辑与 PR 审查实战",
+      "category": "AI 编程与开发工具",
+      "href": "/ai-tools/articles/github-copilot-chat-agent-pr-review",
+      "publishedAt": "2026-12-17",
+      "summary": "深入掌握 GitHub Copilot Chat 多模型切换、Agent 跨文件编辑与终端闭环测试，结合 TypeScript 重构案例详解 GitHub PR 自动审查与断流排错。",
+      "relatedServiceIds": [],
+      "tags": [
+        "GitHub Copilot Chat",
+        "Copilot Agent 模式",
+        "多文件编辑",
+        "PR 自动审查",
+        "AI 编程实战"
+      ]
+    },
+    {
+      "id": "ai-github-copilot-enterprise-rules-security",
+      "slug": "github-copilot-enterprise-rules-security",
+      "type": "ai-article",
+      "toolSlug": "github-copilot",
+      "toolName": "GitHub Copilot",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "GitHub Copilot 团队规范、指令定制与上下文排障",
+      "category": "AI 编程与开发工具",
+      "href": "/ai-tools/articles/github-copilot-enterprise-rules-security",
+      "publishedAt": "2026-12-17",
+      "summary": "深入解析 .github/copilot-instructions.md 仓库规范定制、Copilot Extensions 与 CLI 运维、Business/Enterprise 合规治理及深层 TLS 上下文排障。",
+      "relatedServiceIds": [],
+      "tags": [
+        "copilot-instructions",
+        "GitHub Copilot 企业版",
+        "Copilot CLI",
+        "AI 编程团队规范",
+        "TLS 证书排障"
+      ]
+    },
+    {
+      "id": "ai-notion-ai-workspace-activation-basics",
+      "slug": "notion-ai-workspace-activation-basics",
+      "type": "ai-article",
+      "toolSlug": "notion-ai",
+      "toolName": "Notion AI",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "Notion AI 工作区开启与页面辅助写作入门",
+      "category": "AI 写作与办公效率",
+      "href": "/ai-tools/articles/notion-ai-workspace-activation-basics",
+      "publishedAt": "2026-12-17",
+      "summary": "详解 Notion AI 最新工作区打包计费变化、免费试用开启方式、空格键与斜杠命令辅助写作实战，以及访客权限受限和跨境同步卡顿排查。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Notion AI 教程",
+        "Notion AI 定价",
+        "Notion 辅助写作",
+        "AI 办公效率",
+        "Notion 同步卡顿"
+      ]
+    },
+    {
+      "id": "ai-notion-ai-database-autofill-qa",
+      "slug": "notion-ai-database-autofill-qa",
+      "type": "ai-article",
+      "toolSlug": "notion-ai",
+      "toolName": "Notion AI",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "Notion AI 数据库自动填充与跨页 Q&A 检索实战",
+      "category": "AI 写作与办公效率",
+      "href": "/ai-tools/articles/notion-ai-database-autofill-qa",
+      "publishedAt": "2026-12-17",
+      "summary": "深度实战 Notion Database AI 自动填充属性列、多维度标签提炼，以及基于权限隔离的跨页 Q&A 与第三方连接器检索，附限流与索引延迟排错。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Notion 数据库 AI",
+        "Notion AI 自动填充",
+        "Notion Q&A",
+        "AI 知识库检索",
+        "工作区连接器"
+      ]
+    },
+    {
+      "id": "ai-notion-ai-team-wiki-knowledge-ops",
+      "slug": "notion-ai-team-wiki-knowledge-ops",
+      "type": "ai-article",
+      "toolSlug": "notion-ai",
+      "toolName": "Notion AI",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "Notion AI 团队 Wiki 治理与会议纪要流转优化",
+      "category": "AI 写作与办公效率",
+      "href": "/ai-tools/articles/notion-ai-team-wiki-knowledge-ops",
+      "publishedAt": "2026-12-17",
+      "summary": "面向团队管理者的 Notion AI 进阶治理指南：利用 Wiki 认证状态消除幻觉污染、打通 AI 会议纪要与任务流、Enterprise 零留存合规及协同故障排查。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Notion Wiki 治理",
+        "AI 会议纪要",
+        "Notion Enterprise",
+        "企业知识库",
+        "Notion AI 自动化"
+      ]
+    },
+    {
+      "id": "ai-gamma-account-first-deck-guide",
+      "slug": "gamma-account-first-deck-guide",
+      "type": "ai-article",
+      "toolSlug": "gamma",
+      "toolName": "Gamma",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "Gamma 注册上手与首份交互式演示文稿生成",
+      "category": "AI 写作与办公效率",
+      "href": "/ai-tools/articles/gamma-account-first-deck-guide",
+      "publishedAt": "2026-12-17",
+      "summary": "面向新手的 Gamma 入门实操教程：详解账号注册、一次性 400 点数规则、三种创建模式选择、首份交互式卡片生成流程及常见登录加载报错排查。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Gamma",
+        "AI 演示文稿",
+        "AI PPT 教程",
+        "卡片式排版",
+        "AI 写作与办公效率"
+      ]
+    },
+    {
+      "id": "ai-gamma-document-to-slides-theming",
+      "slug": "gamma-document-to-slides-theming",
+      "type": "ai-article",
+      "toolSlug": "gamma",
+      "toolName": "Gamma",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "Gamma 长文档转 PPT、版式卡片与品牌主题定制",
+      "category": "AI 写作与办公效率",
+      "href": "/ai-tools/articles/gamma-document-to-slides-theming",
+      "publishedAt": "2026-12-17",
+      "summary": "深入掌握 Gamma 的 Paste in text 与文件导入策略、零点数版式卡片切换以及企业 Brand Theme 主题规范搭建，高效把长篇报告变为专业提案。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Gamma 长文档转 PPT",
+        "Gamma 主题定制",
+        "Brand Theme",
+        "卡片版式重构",
+        "AI 办公效率"
+      ]
+    },
+    {
+      "id": "ai-gamma-pitch-deck-export-pitfalls",
+      "slug": "gamma-pitch-deck-export-pitfalls",
+      "type": "ai-article",
+      "toolSlug": "gamma",
+      "toolName": "Gamma",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "Gamma 商业提案协作流程与导出排版问题解决",
+      "category": "AI 写作与办公效率",
+      "href": "/ai-tools/articles/gamma-pitch-deck-export-pitfalls",
+      "publishedAt": "2026-12-17",
+      "summary": "面向进阶团队的 Gamma 商业交付实战：详解多人协作、外部原型嵌入、Pro 自定义域名与访客追踪、Plus/Pro 点数规划及 PPTX/PDF 导出错位修复方案。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Gamma 导出 PPTX",
+        "Gamma 商业提案",
+        "自定义域名发布",
+        "Pitch Deck 制作",
+        "Gamma Pro 评测"
+      ]
+    },
+    {
+      "id": "ai-midjourney-web-discord-quickstart",
+      "slug": "midjourney-web-discord-quickstart",
+      "type": "ai-article",
+      "toolSlug": "midjourney",
+      "toolName": "Midjourney",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "Midjourney 网页端与 Discord 订阅接入入门",
+      "category": "AI 图片生成工具",
+      "href": "/ai-tools/articles/midjourney-web-discord-quickstart",
+      "publishedAt": "2026-12-17",
+      "summary": "2026 新手必看的 Midjourney 上手指南：对比 Web 画布与 Discord 差异、拆解 Basic/Standard/Pro 算力机制、完成账号绑定与首组图实战并排查加载白屏。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Midjourney 入门教程",
+        "Midjourney 网页端",
+        "Midjourney 订阅套餐",
+        "AI 图片生成工具",
+        "Discord 机器人"
+      ]
+    },
+    {
+      "id": "ai-midjourney-parameters-style-consistency",
+      "slug": "midjourney-parameters-style-consistency",
+      "type": "ai-article",
+      "toolSlug": "midjourney",
+      "toolName": "Midjourney",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "Midjourney 核心参数、--sref 风格与角色一致性实战",
+      "category": "AI 图片生成工具",
+      "href": "/ai-tools/articles/midjourney-parameters-style-consistency",
+      "publishedAt": "2026-12-17",
+      "summary": "深入解析 Midjourney 进阶控图参数体系：掌握 --s/--c/--no 权重控制、--sref 风格参考码复用、角色一致性控制及 --p 个性化微调与 Niji 二次元协同。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Midjourney 参数",
+        "Midjourney --sref",
+        "AI 绘画角色一致性",
+        "Niji 模型",
+        "Midjourney 教程"
+      ]
+    },
+    {
+      "id": "ai-midjourney-commercial-visual-pipeline",
+      "slug": "midjourney-commercial-visual-pipeline",
+      "type": "ai-article",
+      "toolSlug": "midjourney",
+      "toolName": "Midjourney",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "Midjourney 商业视觉迭代工作流与出图瑕疵修正",
+      "category": "AI 图片生成工具",
+      "href": "/ai-tools/articles/midjourney-commercial-visual-pipeline",
+      "publishedAt": "2026-12-17",
+      "summary": "面向商业设计团队的 Midjourney 进阶实战：解析 Stealth Mode 隐私条款与商业授权、Web Editor 局部重绘与 Pan/Zoom 延展、畸变瑕疵修复及视频联动交付。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Midjourney 商业工作流",
+        "Stealth Mode 隐私模式",
+        "Midjourney 局部重绘",
+        "AI 出图瑕疵修复",
+        "Midjourney Pro"
+      ]
+    },
+    {
+      "id": "ai-ideogram-signup-canvas-basics",
+      "slug": "ideogram-signup-canvas-basics",
+      "type": "ai-article",
+      "toolSlug": "ideogram",
+      "toolName": "Ideogram",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "Ideogram 账号注册与文字海报生成基础指南",
+      "category": "AI 图片生成工具",
+      "href": "/ai-tools/articles/ideogram-signup-canvas-basics",
+      "publishedAt": "2026-12-17",
+      "summary": "从零掌握 Ideogram 账号注册、免费额度边界与网络环境准备，配合双引号文字渲染语法与 Canvas 基础界面拆解，快速生成无拼写错误的英文海报与活动封面。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Ideogram 注册",
+        "AI 图片生成工具",
+        "文字海报生成",
+        "Ideogram 教程",
+        "Canvas 画布入门",
+        "AI 设计工具"
+      ]
+    },
+    {
+      "id": "ai-ideogram-typography-magic-prompt",
+      "slug": "ideogram-typography-magic-prompt",
+      "type": "ai-article",
+      "toolSlug": "ideogram",
+      "toolName": "Ideogram",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "Ideogram 精准排版渲染、Magic Prompt 与 Canvas 编辑",
+      "category": "AI 图片生成工具",
+      "href": "/ai-tools/articles/ideogram-typography-magic-prompt",
+      "publishedAt": "2026-12-17",
+      "summary": "深入拆解 Ideogram 双引号文本层级控制、Magic Prompt 自动扩写切换技巧及 Canvas 局部重绘与 Extend 扩图流程，全面提升商业出图可控度。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Ideogram Magic Prompt",
+        "Canvas 局部重绘",
+        "Magic Fill",
+        "AI 文字排版",
+        "Ideogram 进阶技巧",
+        "AI 海报精修"
+      ]
+    },
+    {
+      "id": "ai-ideogram-brand-assets-consistency",
+      "slug": "ideogram-brand-assets-consistency",
+      "type": "ai-article",
+      "toolSlug": "ideogram",
+      "toolName": "Ideogram",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "Ideogram 品牌社媒物料批量制作与配色控制",
+      "category": "AI 图片生成工具",
+      "href": "/ai-tools/articles/ideogram-brand-assets-consistency",
+      "publishedAt": "2026-12-17",
+      "summary": "面向电商卖家与品牌设计团队，系统讲解 Ideogram HEX 色板锁定、Style 与 Character Reference 一致性复用、Pro 批量队列及矢量后处理交付工作流。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Ideogram 配色控制",
+        "Color Palette HEX",
+        "Batch 批量生图",
+        "品牌视觉一致性",
+        "POD 印花设计",
+        "AI 电商物料"
+      ]
+    },
+    {
+      "id": "ai-runway-studio-onboarding-guide",
+      "slug": "runway-studio-onboarding-guide",
+      "type": "ai-article",
+      "toolSlug": "runway",
+      "toolName": "Runway",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "Runway 账号开通与云端视频工作台基础操作",
+      "category": "AI 视频生成工具",
+      "href": "/ai-tools/articles/runway-studio-onboarding-guide",
+      "publishedAt": "2026-12-17",
+      "summary": "详解 Runway 账号注册、125 一次性试用积分合理分配及 Generative Session 界面布局，协助新手避开纯文生视频误区，完成首段 AI 动态短片输出。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Runway 教程",
+        "AI 视频生成工具",
+        "Runway 注册",
+        "Gen-4 Turbo",
+        "AI 短片制作",
+        "云端视频工作台"
+      ]
+    },
+    {
+      "id": "ai-runway-gen-video-camera-control",
+      "slug": "runway-gen-video-camera-control",
+      "type": "ai-article",
+      "toolSlug": "runway",
+      "toolName": "Runway",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "Runway 图生视频、运镜控制与 Motion Brush 实战",
+      "category": "AI 视频生成工具",
+      "href": "/ai-tools/articles/runway-gen-video-camera-control",
+      "publishedAt": "2026-12-17",
+      "summary": "全面剖析 Runway Gen-4 图生视频核心工作流，涵盖相机多轴运镜滑块配合、Multi-Motion Brush 局部运动锚定及 Act-One 表演驱动实战技巧。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Runway 图生视频",
+        "Motion Brush",
+        "Camera Control",
+        "Gen-4 运镜",
+        "Act-One",
+        "AI 分镜制作"
+      ]
+    },
+    {
+      "id": "ai-runway-post-production-workflow-fixes",
+      "slug": "runway-post-production-workflow-fixes",
+      "type": "ai-article",
+      "toolSlug": "runway",
+      "toolName": "Runway",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "Runway 短片后期拼接、积分控制与伪影排查",
+      "category": "AI 视频生成工具",
+      "href": "/ai-tools/articles/runway-post-production-workflow-fixes",
+      "publishedAt": "2026-12-17",
+      "summary": "面向进阶创作者与小型影视团队，解析 Runway 多段 5 秒镜头组接、Green Screen 抠像擦除、ProRes 与 4K 导出及积分预算管控，治理闪烁穿模伪影。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Runway 积分控制",
+        "AI 视频去伪影",
+        "ProRes 导出",
+        "Green Screen 抠像",
+        "AI 短片后期",
+        "Runway 进阶"
+      ]
+    },
+    {
+      "id": "ai-sora-retirement-archive-overview",
+      "slug": "sora-retirement-archive-overview",
+      "type": "ai-article",
+      "toolSlug": "sora",
+      "toolName": "Sora",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "Sora 停服时间线回顾与历史能力技术档案",
+      "category": "AI 视频生成工具",
+      "href": "/ai-tools/articles/sora-retirement-archive-overview",
+      "publishedAt": "2026-12-17",
+      "summary": "梳理 OpenAI 视频生成产品 Sora 从发布、整合至 2026 年分阶段停服的完整时间线，客观归档其技术特征、历史订阅边界与当前替代路线核对方法。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Sora 停服时间线",
+        "Sora 技术档案",
+        "AI 视频生成工具",
+        "OpenAI 视频模型",
+        "AI 工具大全"
+      ]
+    },
+    {
+      "id": "ai-sora-storyboard-physics-retrospective",
+      "slug": "sora-storyboard-physics-retrospective",
+      "type": "ai-article",
+      "toolSlug": "sora",
+      "toolName": "Sora",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "Sora Storyboard 分镜与物理模拟机制深度复盘",
+      "category": "AI 视频生成工具",
+      "href": "/ai-tools/articles/sora-storyboard-physics-retrospective",
+      "publishedAt": "2026-12-17",
+      "summary": "深入解析已退役视频平台 Sora 的时空分块、物理连续性规律及 Storyboard 关键帧时间轴控制逻辑，提炼可复用于现役 AI 视频工具的方法论。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Sora Storyboard",
+        "物理模拟机制",
+        "时空块架构",
+        "AI 视频分镜",
+        "AI 视频生成"
+      ]
+    },
+    {
+      "id": "ai-sora-asset-backup-migration-guide",
+      "slug": "sora-asset-backup-migration-guide",
+      "type": "ai-article",
+      "toolSlug": "sora",
+      "toolName": "Sora",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "Sora 历史素材归档与替代视频工具迁移方案",
+      "category": "AI 视频生成工具",
+      "href": "/ai-tools/articles/sora-asset-backup-migration-guide",
+      "publishedAt": "2026-12-17",
+      "summary": "面向曾在 Sora 积累提示词与分镜资料的团队，提供资产标准化归档清单、接口下线清理步骤以及向 Runway、Midjourney 组合迁移的工程落地方案。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Sora 素材迁移",
+        "AI 视频工具替代",
+        "Runway 迁移方案",
+        "提示词资产归档",
+        "AI 视频生成"
+      ]
+    },
+    {
+      "id": "ai-elevenlabs-voice-studio-quickstart",
+      "slug": "elevenlabs-voice-studio-quickstart",
+      "type": "ai-article",
+      "toolSlug": "elevenlabs",
+      "toolName": "ElevenLabs",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "ElevenLabs 注册设置与首次文本转语音配音教程",
+      "category": "AI 音频与语音工具",
+      "href": "/ai-tools/articles/elevenlabs-voice-studio-quickstart",
+      "publishedAt": "2026-12-17",
+      "summary": "面向新手详述 ElevenLabs 账号开通、免费积分边界、Voice Library 选声、模型版本切换及首次中英文混合文本转语音配音全流程与故障排查。",
+      "relatedServiceIds": [],
+      "tags": [
+        "ElevenLabs 入门教程",
+        "AI 文本转语音",
+        "Voice Library 选声",
+        "AI 配音工具",
+        "ElevenLabs 注册"
+      ]
+    },
+    {
+      "id": "ai-elevenlabs-voice-cloning-dubbing",
+      "slug": "elevenlabs-voice-cloning-dubbing",
+      "type": "ai-article",
+      "toolSlug": "elevenlabs",
+      "toolName": "ElevenLabs",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "ElevenLabs 声音克隆、多语种配音与情绪参数调节",
+      "category": "AI 音频与语音工具",
+      "href": "/ai-tools/articles/elevenlabs-voice-cloning-dubbing",
+      "publishedAt": "2026-12-17",
+      "summary": "深度解析 ElevenLabs 即时与专业声音克隆权限差异、高保真样本录制标准、AI Dubbing 多语种视频配音工程以及稳定性与风格参数精细调节实战。",
+      "relatedServiceIds": [],
+      "tags": [
+        "ElevenLabs 声音克隆",
+        "AI 多语种配音",
+        "Voice Cloning 教程",
+        "情绪参数调节",
+        "AI 音频工具"
+      ]
+    },
+    {
+      "id": "ai-elevenlabs-podcast-audio-pipeline",
+      "slug": "elevenlabs-podcast-audio-pipeline",
+      "type": "ai-article",
+      "toolSlug": "elevenlabs",
+      "toolName": "ElevenLabs",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "ElevenLabs 播客与视频旁白生产流及读音校正",
+      "category": "AI 音频与语音工具",
+      "href": "/ai-tools/articles/elevenlabs-podcast-audio-pipeline",
+      "publishedAt": "2026-12-17",
+      "summary": "讲解使用 ElevenLabs Studio 制作长篇双人对谈播客与长视频旁白的批量工程流，涵盖多音字矫正、发音词典配置、API 自动化集成与成本管控技巧。",
+      "relatedServiceIds": [],
+      "tags": [
+        "ElevenLabs Studio",
+        "AI 播客制作",
+        "发音词典校正",
+        "TTS 批量工作流",
+        "AI 音频生产流"
+      ]
+    },
+    {
+      "id": "ai-suno-account-first-song-tutorial",
+      "slug": "suno-account-first-song-tutorial",
+      "type": "ai-article",
+      "toolSlug": "suno",
+      "toolName": "Suno",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "Suno 新手注册与首支 AI 原创歌曲创作指南",
+      "category": "AI 音频与语音工具",
+      "href": "/ai-tools/articles/suno-account-first-song-tutorial",
+      "publishedAt": "2026-12-17",
+      "summary": "详述 Suno 网页端与移动端注册登录、每日免费积分与 Pro/Premier 商用授权区别，并手把手演示首次文本生曲、试听筛选与导出全过程。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Suno 教程",
+        "AI 写歌入门",
+        "Suno 注册指南",
+        "AI 音频与语音工具",
+        "AI 工具大全"
+      ]
+    },
+    {
+      "id": "ai-suno-custom-lyrics-metatags-craft",
+      "slug": "suno-custom-lyrics-metatags-craft",
+      "type": "ai-article",
+      "toolSlug": "suno",
+      "toolName": "Suno",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "Suno 自定义歌词、结构元标签与风格提示词实战",
+      "category": "AI 音频与语音工具",
+      "href": "/ai-tools/articles/suno-custom-lyrics-metatags-craft",
+      "publishedAt": "2026-12-17",
+      "summary": "深度讲解 Suno Custom 自定义模式的核心技法：方括号结构元标签（Intro/Verse/Chorus/Bridge）精准编排、风格标签组合矩阵及中文押韵咬字优化。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Suno Custom 模式",
+        "Suno 元标签 Metatags",
+        "Style of Music 写法",
+        "AI 歌词编排",
+        "Suno 进阶技巧"
+      ]
+    },
+    {
+      "id": "ai-suno-extend-stems-copyright-guide",
+      "slug": "suno-extend-stems-copyright-guide",
+      "type": "ai-article",
+      "toolSlug": "suno",
+      "toolName": "Suno",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "Suno 片段续写、分轨导出与商用授权注意事项",
+      "category": "AI 音频与语音工具",
+      "href": "/ai-tools/articles/suno-extend-stems-copyright-guide",
+      "publishedAt": "2026-12-17",
+      "summary": "解析 Suno Extend 秒级续写接力、Get Whole Song 合并、Stems 人声与多乐器分轨导出及专业 DAW 后期混音流程，并梳理免费与付费版权边界。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Suno Extend 续写",
+        "Suno Stems 分轨",
+        "AI 音乐版权授权",
+        "音频后期混音",
+        "Suno 进阶应用"
+      ]
+    },
+    {
+      "id": "ai-dify-cloud-docker-quickstart",
+      "slug": "dify-cloud-docker-quickstart",
+      "type": "ai-article",
+      "toolSlug": "dify",
+      "toolName": "Dify",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "Dify 云端版启用与本地 Docker 快速部署入门",
+      "category": "AI 自动化与智能 Agent",
+      "href": "/ai-tools/articles/dify-cloud-docker-quickstart",
+      "publishedAt": "2026-12-17",
+      "summary": "详述 Dify Cloud Sandbox 与本地 Docker Compose 开源社区版部署完整步骤，覆盖模型供应商配置、首次聊天助手创建及端口容器常见报错排障。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Dify 部署教程",
+        "Docker Compose 安装 Dify",
+        "AI 应用开发平台",
+        "LLM Agent 入门",
+        "Dify Cloud"
+      ]
+    },
+    {
+      "id": "ai-dify-rag-knowledge-workflow-build",
+      "slug": "dify-rag-knowledge-workflow-build",
+      "type": "ai-article",
+      "toolSlug": "dify",
+      "toolName": "Dify",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "Dify RAG 知识库分段检索与编排工作流实战",
+      "category": "AI 自动化与智能 Agent",
+      "href": "/ai-tools/articles/dify-rag-knowledge-workflow-build",
+      "publishedAt": "2026-12-17",
+      "summary": "深入拆解 Dify RAG 知识库的分段清洗策略、混合检索与 Rerank 重排调优，以及利用 Workflow 画布实现条件分支、代码节点与知识库联动实战。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Dify RAG 知识库",
+        "Dify Workflow 编排",
+        "混合检索 Rerank",
+        "文档分段调优",
+        "AI 自动化工具"
+      ]
+    },
+    {
+      "id": "ai-dify-agent-api-production-tuning",
+      "slug": "dify-agent-api-production-tuning",
+      "type": "ai-article",
+      "toolSlug": "dify",
+      "toolName": "Dify",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "Dify 智能体工具调用、API 发布与常见故障排查",
+      "category": "AI 自动化与智能 Agent",
+      "href": "/ai-tools/articles/dify-agent-api-production-tuning",
+      "publishedAt": "2026-12-17",
+      "summary": "讲解 Dify Agent 自主工具调用、自定义 OpenAPI 外部工具扩展、应用后端 API 发布与密钥安全，以及生产环境下超时死循环与观测日志排查方案。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Dify Agent 开发",
+        "OpenAPI 自定义工具",
+        "Dify API 发布",
+        "LLMOps 观测日志",
+        "AI Agent 排障"
+      ]
+    },
+    {
+      "id": "ai-n8n-install-first-automation-guide",
+      "slug": "n8n-install-first-automation-guide",
+      "type": "ai-article",
+      "toolSlug": "n8n",
+      "toolName": "n8n",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "n8n 自托管安装与首个节点自动化流程搭建",
+      "category": "AI 自动化与智能 Agent",
+      "href": "/ai-tools/articles/n8n-install-first-automation-guide",
+      "publishedAt": "2026-12-17",
+      "summary": "讲解 n8n 开源自托管与 n8n Cloud 方案差异、Docker 持久化部署关键变量，以及从零搭建一条定时拉取并写入通知的节点自动化流水线。",
+      "relatedServiceIds": [],
+      "tags": [
+        "n8n 安装教程",
+        "n8n 自托管",
+        "节点自动化工作流",
+        "Docker 部署 n8n",
+        "AI 自动化工具"
+      ]
+    },
+    {
+      "id": "ai-n8n-ai-agent-webhook-integration",
+      "slug": "n8n-ai-agent-webhook-integration",
+      "type": "ai-article",
+      "toolSlug": "n8n",
+      "toolName": "n8n",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "n8n AI Agent 节点、Webhook 与多服务串联实战",
+      "category": "AI 自动化与智能 Agent",
+      "href": "/ai-tools/articles/n8n-ai-agent-webhook-integration",
+      "publishedAt": "2026-12-17",
+      "summary": "全面演示如何在 n8n 画布中配置 LangChain AI Agent 节点、挂载 Memory 记忆与 Structured Output 解析器，打通 Webhook 回调与外部业务系统闭环。",
+      "relatedServiceIds": [],
+      "tags": [
+        "n8n AI Agent",
+        "n8n Webhook 教程",
+        "Structured Output Parser",
+        "自动化多系统集成",
+        "AI Agent 工具"
+      ]
+    },
+    {
+      "id": "ai-n8n-error-handling-scaling-ops",
+      "slug": "n8n-error-handling-scaling-ops",
+      "type": "ai-article",
+      "toolSlug": "n8n",
+      "toolName": "n8n",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "n8n 异常重试分支、凭证安全与长期运行排障",
+      "category": "AI 自动化与智能 Agent",
+      "href": "/ai-tools/articles/n8n-error-handling-scaling-ops",
+      "publishedAt": "2026-12-17",
+      "summary": "深度总结 n8n 自动化上线后的长期稳定运行实践：节点级 Retry 重试、Error Workflow 全局报警捕获、凭证密钥备份规范、SQLite 迁 Postgres 与磁盘清理。",
+      "relatedServiceIds": [],
+      "tags": [
+        "n8n Error Workflow",
+        "n8n 运维排障",
+        "自动化凭证安全",
+        "n8n 性能优化",
+        "Queue Mode"
+      ]
+    },
+    {
+      "id": "ai-notebooklm-setup-source-import",
+      "slug": "notebooklm-setup-source-import",
+      "type": "ai-article",
+      "toolSlug": "notebooklm",
+      "toolName": "NotebookLM",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "NotebookLM 启用指南与多源资料导入入门",
+      "category": "AI 知识库与文档分析",
+      "href": "/ai-tools/articles/notebooklm-setup-source-import",
+      "publishedAt": "2026-12-17",
+      "summary": "详述 Google NotebookLM 账号启用条件、免费与 Plus/Pro 笔记本配额差异，以及 PDF、网页链接、YouTube 视频与 Drive 多源资料导入实操步骤。",
+      "relatedServiceIds": [],
+      "tags": [
+        "NotebookLM 入门教程",
+        "Google 知识库工具",
+        "多源资料导入",
+        "AI 知识库分析",
+        "NotebookLM 免费额度"
+      ]
+    },
+    {
+      "id": "ai-notebooklm-citations-audio-overview",
+      "slug": "notebooklm-citations-audio-overview",
+      "type": "ai-article",
+      "toolSlug": "notebooklm",
+      "toolName": "NotebookLM",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "NotebookLM 引文溯源问答与 Audio Overview 播客实战",
+      "category": "AI 知识库与文档分析",
+      "href": "/ai-tools/articles/notebooklm-citations-audio-overview",
+      "publishedAt": "2026-12-17",
+      "summary": "深入演示 NotebookLM 内联数字引文定位原文、Audio Overview 生成双人互动中文/多语播客、Interactive Mode 插话提问及 Studio 思维导图实用技巧。",
+      "relatedServiceIds": [],
+      "tags": [
+        "NotebookLM Audio Overview",
+        "AI 播客生成",
+        "引文精准溯源",
+        "Studio 思维导图",
+        "AI 知识库分析"
+      ]
+    },
+    {
+      "id": "ai-notebooklm-research-synthesis-limits",
+      "slug": "notebooklm-research-synthesis-limits",
+      "type": "ai-article",
+      "toolSlug": "notebooklm",
+      "toolName": "NotebookLM",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "NotebookLM 跨文献综合研读流程与来源上限应对",
+      "category": "AI 知识库与文档分析",
+      "href": "/ai-tools/articles/notebooklm-research-synthesis-limits",
+      "publishedAt": "2026-12-17",
+      "summary": "针对大型学术与商业研究面临的超量文献导入瓶颈，提供来源浓缩归并、分层笔记本管理、跨文献观点冲突矩阵提取以及导图/简报协同交付进阶策略。",
+      "relatedServiceIds": [],
+      "tags": [
+        "NotebookLM 来源上限",
+        "跨文献综合分析",
+        "知识库分层管理",
+        "AI 文档分析",
+        "科研文献综述"
+      ]
+    },
+    {
+      "id": "ai-consensus-academic-search-basics",
+      "slug": "consensus-academic-search-basics",
+      "type": "ai-article",
+      "toolSlug": "consensus",
+      "toolName": "Consensus",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "Consensus 学术搜索入门与文献检索界面指南",
+      "category": "AI 知识库与文档分析",
+      "href": "/ai-tools/articles/consensus-academic-search-basics",
+      "publishedAt": "2026-12-17",
+      "summary": "面向学者与行业研究员详解 Consensus 账号注册、免费检索权益边界、同行评议文献索引范围，以及用自然语言提问替代布尔检索式的入门实操。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Consensus 学术搜索",
+        "AI 论文检索",
+        "同行评议文献",
+        "AI 知识库与文档分析",
+        "科研入门工具"
+      ]
+    },
+    {
+      "id": "ai-consensus-meter-study-snapshot",
+      "slug": "consensus-meter-study-snapshot",
+      "type": "ai-article",
+      "toolSlug": "consensus",
+      "toolName": "Consensus",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "Consensus 共识仪表盘、研究快照与筛选器实战",
+      "category": "AI 知识库与文档分析",
+      "href": "/ai-tools/articles/consensus-meter-study-snapshot",
+      "publishedAt": "2026-12-17",
+      "summary": "深入解析 Consensus Meter 是/否共识百分比仪表盘、Study Snapshot 实验设计提取卡片、研究方法及影响因子筛选器组合用法与防误读策略。",
+      "relatedServiceIds": [],
+      "tags": [
+        "Consensus Meter",
+        "Study Snapshot 研究快照",
+        "AI 学术筛选器",
+        "RCT 随机对照检索",
+        "科研证据分级"
+      ]
+    },
+    {
+      "id": "ai-consensus-literature-review-workflow",
+      "slug": "consensus-literature-review-workflow",
+      "type": "ai-article",
+      "toolSlug": "consensus",
+      "toolName": "Consensus",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "Consensus 文献综述高效协作流与引用核查避坑",
+      "category": "AI 知识库与文档分析",
+      "href": "/ai-tools/articles/consensus-literature-review-workflow",
+      "publishedAt": "2026-12-17",
+      "summary": "打造“Consensus 初筛—Research Agent 扩链—Zotero 引文入库—NotebookLM 精读—人工校验撰写”完整文献综述闭环，杜绝二手幻觉与引用错位陷阱。",
+      "relatedServiceIds": [],
+      "tags": [
+        "文献综述工作流",
+        "Consensus Research Agent",
+        "学术引用核查",
+        "Zotero 导出",
+        "AI 科研避坑"
+      ]
+    },
+    {
+      "id": "ai-openrouter-apikey-client-quickstart",
+      "slug": "openrouter-apikey-client-quickstart",
+      "type": "ai-article",
+      "toolSlug": "openrouter",
+      "toolName": "OpenRouter",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "OpenRouter 注册充值、API Key 创建与客户端接入",
+      "category": "AI 模型及 API 平台",
+      "href": "/ai-tools/articles/openrouter-apikey-client-quickstart",
+      "publishedAt": "2026-12-17",
+      "summary": "详述 OpenRouter 账号创建、:free 免费测试模型限额规则、预付费充值与 5.5% 平台服务费结构，以及 OpenAI SDK、Cursor、Cherry Studio 快速接入教程。",
+      "relatedServiceIds": [],
+      "tags": [
+        "OpenRouter 教程",
+        "统一 AI API 网关",
+        "OpenRouter API Key",
+        "OpenAI SDK 兼容",
+        "AI 模型及 API 平台"
+      ]
+    },
+    {
+      "id": "ai-openrouter-model-routing-fallback",
+      "slug": "openrouter-model-routing-fallback",
+      "type": "ai-article",
+      "toolSlug": "openrouter",
+      "toolName": "OpenRouter",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "OpenRouter 多模型统一路由、价格比对与自动回退",
+      "category": "AI 模型及 API 平台",
+      "href": "/ai-tools/articles/openrouter-model-routing-fallback",
+      "publishedAt": "2026-12-17",
+      "summary": "深度剖析 OpenRouter 模型备选回退（models fallback）、Provider 供应商底价与隐私留存过滤、:floor/:nitro 路由后缀及模型智能路由 Auto Router 实战。",
+      "relatedServiceIds": [],
+      "tags": [
+        "OpenRouter 自动回退",
+        "Provider 供应商路由",
+        "大模型比价排序",
+        ":nitro :floor 后缀",
+        "AI 网关容灾"
+      ]
+    },
+    {
+      "id": "ai-openrouter-rate-limits-cost-control",
+      "slug": "openrouter-rate-limits-cost-control",
+      "type": "ai-article",
+      "toolSlug": "openrouter",
+      "toolName": "OpenRouter",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "OpenRouter 限流排查、延迟优化与预算上限治理",
+      "category": "AI 模型及 API 平台",
+      "href": "/ai-tools/articles/openrouter-rate-limits-cost-control",
+      "publishedAt": "2026-12-17",
+      "summary": "针对生产环境高频调用 OpenRouter 的运维痛点，详述 429 限流根因拆解、BYOK 自带上游密钥混编、Provisioning Key 批量发卡限额及缓存降本实践。",
+      "relatedServiceIds": [],
+      "tags": [
+        "OpenRouter 限流 429",
+        "BYOK 自带密钥",
+        "API 预算治理",
+        "Prompt Caching 降本",
+        "AI 网关运维"
+      ]
+    },
+    {
+      "id": "ai-openai-api-console-first-request",
+      "slug": "openai-api-console-first-request",
+      "type": "ai-article",
+      "toolSlug": "openai-api",
+      "toolName": "OpenAI API",
+      "stage": "beginner",
+      "stageLabel": "新手入门",
+      "title": "OpenAI API 控制台配置、计费开启与首次请求",
+      "category": "AI 模型及 API 平台",
+      "href": "/ai-tools/articles/openai-api-console-first-request",
+      "publishedAt": "2026-12-17",
+      "summary": "面向初次接入 OpenAI Platform 的开发者详解注册、$5 预付费计费激活与 Usage Tiers 分级规则、Project API Key 权限划分，以及 cURL/Python 首次调通实战。",
+      "relatedServiceIds": [],
+      "tags": [
+        "OpenAI API 教程",
+        "OpenAI Platform 配置",
+        "API Key 计费激活",
+        "Usage Tiers 等级",
+        "AI 模型及 API 平台"
+      ]
+    },
+    {
+      "id": "ai-openai-api-responses-structured-output",
+      "slug": "openai-api-responses-structured-output",
+      "type": "ai-article",
+      "toolSlug": "openai-api",
+      "toolName": "OpenAI API",
+      "stage": "deep-dive",
+      "stageLabel": "深度应用",
+      "title": "OpenAI API 结构化输出、函数调用与流式响应实战",
+      "category": "AI 模型及 API 平台",
+      "href": "/ai-tools/articles/openai-api-responses-structured-output",
+      "publishedAt": "2026-12-17",
+      "summary": "深入拆解 OpenAI API 的 Structured Outputs 严格 JSON Schema、Pydantic 类型映射、Function Calling 工具协同编排及 SSE 流式打字机工程落地方法。",
+      "relatedServiceIds": [],
+      "tags": [
+        "OpenAI Structured Outputs",
+        "Function Calling 函数调用",
+        "Responses API 实战",
+        "JSON Schema 约束",
+        "流式输出 SSE"
+      ]
+    },
+    {
+      "id": "ai-openai-api-batch-caching-troubleshooting",
+      "slug": "openai-api-batch-caching-troubleshooting",
+      "type": "ai-article",
+      "toolSlug": "openai-api",
+      "toolName": "OpenAI API",
+      "stage": "advanced",
+      "stageLabel": "进阶实战",
+      "title": "OpenAI API 批量接口、缓存降本与错误码排查指南",
+      "category": "AI 模型及 API 平台",
+      "href": "/ai-tools/articles/openai-api-batch-caching-troubleshooting",
+      "publishedAt": "2026-12-17",
+      "summary": "全面剖析如何通过 OpenAI Batch API 异步队列五折降本、自动 Prompt Caching 提示词缓存写法、Token 预算控制以及 400/429/5xx 常见错误码生产级排查。",
+      "relatedServiceIds": [],
+      "tags": [
+        "OpenAI Batch API",
+        "Prompt Caching 降本",
+        "API 错误码排查",
+        "生产并发优化",
+        "OpenAI 成本控制"
+      ]
+    },
+    {
+      "id": "budget-free-airport-guide-2027",
+      "slug": "free-airport-guide-2027",
+      "type": "budget-topic",
+      "topicId": "free",
+      "articleOrder": 1,
+      "title": "免费机场怎么选？2027免费节点、流量限制与使用注意事项",
+      "category": "免费机场专题",
+      "href": "/free-airport-guide-2027",
+      "publishedAt": "2026-12-17",
+      "summary": "针对 2027 年免费机场与免费梯子常见搜索诉求，拆解节点来源、流量限制、VLESS/IEPL 协议与专线区别、延迟稳定性测试方法、隐私安全及购前检查清单。",
+      "relatedServiceIds": [],
+      "tags": [
+        "免费机场",
+        "免费梯子",
+        "免费机场是否安全",
+        "免费机场流量限制",
+        "机场节点稳定性",
+        "稳定机场"
+      ]
+    },
+    {
+      "id": "budget-free-airport-vs-paid",
+      "slug": "free-airport-vs-paid",
+      "type": "budget-topic",
+      "topicId": "free",
+      "articleOrder": 2,
+      "title": "免费机场和付费机场有什么区别？从稳定性、隐私到长期使用全面分析",
+      "category": "免费机场专题",
+      "href": "/free-airport-vs-paid",
+      "publishedAt": "2026-12-17",
+      "summary": "深度比较免费机场与月付付费机场在 IEPL/IPLC 专线、VLESS 协议维护、带宽配额限制、延迟稳定性自测、隐私日志边界及退款续费政策上的真实差距。",
+      "relatedServiceIds": [],
+      "tags": [
+        "免费机场",
+        "机场评测",
+        "稳定机场",
+        "专线机场",
+        "机场节点稳定性",
+        "机场价格"
+      ]
+    },
+    {
+      "id": "budget-one-yuan-airport-guide",
+      "slug": "one-yuan-airport-guide",
+      "type": "budget-topic",
+      "topicId": "one-yuan",
+      "articleOrder": 1,
+      "title": "一元机场真的靠谱吗？低价套餐、线路质量与购买前检查指南",
+      "category": "一元机场专题",
+      "href": "/one-yuan-airport-guide",
+      "publishedAt": "2026-12-17",
+      "summary": "针对一元机场靠谱吗等真实搜索疑问，全面剖析低价机场首月与续费价差、流量倍率与带宽限速、IEPL/IPLC 与 VLESS 技术真相及七步购前排查清单。",
+      "relatedServiceIds": [],
+      "tags": [
+        "一元机场",
+        "一元机场靠谱吗",
+        "低价机场",
+        "机场续费价格",
+        "机场退款政策",
+        "梯子推荐"
+      ]
+    },
+    {
+      "id": "budget-one-yuan-airport-cost",
+      "slug": "one-yuan-airport-cost",
+      "type": "budget-topic",
+      "topicId": "one-yuan",
+      "articleOrder": 2,
+      "title": "一元机场推荐怎么选？月付成本、流量限制与服务稳定性分析",
+      "category": "一元机场专题",
+      "href": "/one-yuan-airport-cost",
+      "publishedAt": "2026-12-17",
+      "summary": "结合一元机场月付套餐真实场景与长期成本核算公式，深入对比高倍率流量限制、VLESS/IEPL 专线适用性、延迟自测方法、隐私安全及退款续费边界。",
+      "relatedServiceIds": [],
+      "tags": [
+        "一元机场",
+        "一元机场月付套餐",
+        "月付机场",
+        "机场套餐对比",
+        "机场优惠码",
+        "机场推荐"
+      ]
+    },
+    {
+      "id": "budget-one-cent-airport-guide",
+      "slug": "one-cent-airport-guide",
+      "type": "budget-topic",
+      "topicId": "one-cent",
+      "articleOrder": 1,
+      "title": "一分机场是什么？超低价网络服务的套餐机制与使用风险解析",
+      "category": "一分机场专题",
+      "href": "/one-cent-airport-guide",
+      "publishedAt": "2026-12-17",
+      "summary": "解答「一分机场是什么」及「0.01 元套餐怎么运作」：揭示获客漏斗、支付通道费陷阱、IEPL 与 VLESS 差距、延迟测试方法、隐私安全与购前检查清单。",
+      "relatedServiceIds": [],
+      "tags": [
+        "一分机场",
+        "一分机场是什么",
+        "低价机场",
+        "机场续费价格",
+        "机场节点稳定性",
+        "机场大全"
+      ]
+    },
+    {
+      "id": "budget-one-cent-airport-review",
+      "slug": "one-cent-airport-review",
+      "type": "budget-topic",
+      "topicId": "one-cent",
+      "articleOrder": 2,
+      "title": "一分机场值得购买吗？从线路、流量、退款政策到长期使用成本分析",
+      "category": "一分机场专题",
+      "href": "/one-cent-airport-review",
+      "publishedAt": "2026-12-17",
+      "summary": "深入评测一分机场是否值得购买：拆解线路可用性、带宽流量限额、不退不换政策、VLESS 与 IEPL/IPLC 对比、延迟测试手段、隐私边界及多端重配成本。",
+      "relatedServiceIds": [],
+      "tags": [
+        "一分机场",
+        "机场评测",
+        "机场退款政策",
+        "便宜机场",
+        "月付机场",
+        "机场排行"
+      ]
+    },
+    {
+      "id": "budget-cheap-airport-guide-2027",
+      "slug": "cheap-airport-guide-2027",
+      "type": "budget-topic",
+      "topicId": "cheap",
+      "articleOrder": 1,
+      "title": "便宜机场怎么挑选？2027低价机场套餐与专线线路选购指南",
+      "category": "便宜机场专题",
+      "href": "/cheap-airport-guide-2027",
+      "publishedAt": "2026-12-17",
+      "summary": "面向 2027 年「便宜机场怎么选」「低价机场」搜索诉求，依托站内 8–15 元起步样本解析 IEPL/IPLC 专线、VLESS 协议、延迟测试、隐私退款及购前检查。",
+      "relatedServiceIds": [],
+      "tags": [
+        "便宜机场",
+        "便宜机场怎么选",
+        "低价机场",
+        "专线机场",
+        "机场优惠码",
+        "机场推荐"
+      ]
+    },
+    {
+      "id": "budget-cheap-airport-comparison",
+      "slug": "cheap-airport-comparison",
+      "type": "budget-topic",
+      "topicId": "cheap",
+      "articleOrder": 2,
+      "title": "便宜机场和高价机场有什么区别？价格、带宽、延迟与实际体验对比",
+      "category": "便宜机场专题",
+      "href": "/cheap-airport-comparison",
+      "publishedAt": "2026-12-17",
+      "summary": "深度比较 8–15 元便宜机场与 20–30 元高价机场在套餐结构、带宽并发、IEPL/IPLC 专线差异、VLESS 协议、稳定性自测、隐私退款及长期性价比的差距。",
+      "relatedServiceIds": [],
+      "tags": [
+        "便宜机场",
+        "便宜机场线路对比",
+        "机场套餐对比",
+        "高速机场",
+        "机场价格",
+        "机场排名"
+      ]
+    }
+  ],
+  "aiCategories": [
+    {
+      "id": "ai-chat",
+      "slug": "ai-chat",
+      "order": 1,
+      "name": "AI 对话与智能助手",
+      "href": "/ai-tools/category/ai-chat",
+      "summary": "涵盖通用大语言模型交互入口，重点考察长上下文推理深度、多模态附件解析、实时语音通话及跨终端记忆持久化能力，为个人与团队提供高可靠日常生产力底座。",
+      "toolCount": 3
+    },
+    {
+      "id": "ai-search",
+      "slug": "ai-search",
+      "order": 2,
+      "name": "AI 搜索与资料研究",
+      "href": "/ai-tools/category/ai-search",
+      "summary": "聚焦融合实时网页抓取与检索增强生成技术的智能引擎，支持多路并发子查询拆解、句级可溯源引文标注及多源交叉核验，大幅提升行业研究与资料汇总效率。",
+      "toolCount": 2
+    },
+    {
+      "id": "ai-coding",
+      "slug": "ai-coding",
+      "order": 3,
+      "name": "AI 编程与开发工具",
+      "href": "/ai-tools/category/ai-coding",
+      "summary": "覆盖原生 AI 代码编辑器与主流 IDE 辅助插件，提供跨文件语义索引、光标行内预测补全、终端命令生成及受控自主编码代理，助力全流程软件工程提效。",
+      "toolCount": 2
+    },
+    {
+      "id": "ai-writing",
+      "slug": "ai-writing",
+      "order": 4,
+      "name": "AI 写作与办公效率",
+      "href": "/ai-tools/category/ai-writing",
+      "summary": "面向文档协作与演示文稿制作场景，将上下文感知润色、结构化知识块重组以及自动化卡片排版引擎深度融入日常办公流程，减少重复排版与格式转换成本。",
+      "toolCount": 2
+    },
+    {
+      "id": "ai-image",
+      "slug": "ai-image",
+      "order": 5,
+      "name": "AI 图片生成工具",
+      "href": "/ai-tools/category/ai-image",
+      "summary": "基于扩散模型与流匹配视觉架构，专注于高审美商业视觉创作、画面内嵌文字精准渲染、局部重绘修图以及角色与品牌风格一致性控制，赋能设计生产。",
+      "toolCount": 2
+    },
+    {
+      "id": "ai-video",
+      "slug": "ai-video",
+      "order": 6,
+      "name": "AI 视频生成工具",
+      "href": "/ai-tools/category/ai-video",
+      "summary": "依托三维时空注意力与视频扩散架构，提供文生视频、图生视频、多轴虚拟运镜轨迹控制及首尾帧动态连贯性锚定，辅助影视分镜与动态短片原型创作。",
+      "toolCount": 2
+    },
+    {
+      "id": "ai-audio",
+      "slug": "ai-audio",
+      "order": 7,
+      "name": "AI 音频与语音工具",
+      "href": "/ai-tools/category/ai-audio",
+      "summary": "涵盖神经网络高拟真文本转语音、零样本跨语种音色克隆、交互式实时语音代理以及端到端多轨音乐与伴奏编曲生成，满足配音与音频内容制作需求。",
+      "toolCount": 2
+    },
+    {
+      "id": "ai-agent",
+      "slug": "ai-agent",
+      "order": 8,
+      "name": "AI 自动化与智能 Agent",
+      "href": "/ai-tools/category/ai-agent",
+      "summary": "聚焦可视化工作流编排与自主智能体构建，整合大模型推理节点、Webhook 事件触发器、MCP 工具调用协议及容器化私有部署，实现业务管线全自动闭环。",
+      "toolCount": 2
+    },
+    {
+      "id": "ai-knowledge",
+      "slug": "ai-knowledge",
+      "order": 9,
+      "name": "AI 知识库与文档分析",
+      "href": "/ai-tools/category/ai-knowledge",
+      "summary": "面向高严谨度科研与专业文档研读场景，基于封闭源文档与同行评审文献数据库实现低幻觉问答、跨文档矛盾梳理及结构化引文摘要，保障结论可查证。",
+      "toolCount": 2
+    },
+    {
+      "id": "ai-api",
+      "slug": "ai-api",
+      "order": 10,
+      "name": "AI 模型及 API 平台",
+      "href": "/ai-tools/category/ai-api",
+      "summary": "提供标准化的云端大模型推理接口与统一多模型聚合网关，支持按 Token 精确计费、结构化 JSON 输出、前缀缓存降本及生产级高并发路由容灾。",
+      "toolCount": 2
+    }
+  ],
+  "aiTools": [
+    {
+      "id": "chatgpt",
+      "slug": "chatgpt",
+      "name": "ChatGPT",
+      "brand": "OpenAI",
+      "categoryId": "ai-chat",
+      "categoryName": "AI 对话与智能助手",
+      "href": "/ai-tools/chatgpt",
+      "positioning": "ChatGPT 是 OpenAI 推出的多模态通用对话与智能体工作平台，面向日常问答、深度研究、长文写作、代码辅助与数据分析等高频场景。它把通用推理模型、实时联网检索、Canvas 协作编辑、语音交互以及自定义 GPTs 整合在统一界面中，既能满足个人用户的轻量提问，也能支撑团队与企业的标准化知识生产。",
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "iOS",
+        "Android"
+      ]
+    },
+    {
+      "id": "claude",
+      "slug": "claude",
+      "name": "Claude",
+      "brand": "Anthropic",
+      "categoryId": "ai-chat",
+      "categoryName": "AI 对话与智能助手",
+      "href": "/ai-tools/claude",
+      "positioning": "Claude 是由 Anthropic 研发的新一代高安全、长上下文对话与编程协作助手，在中文长篇深度写作、复杂逻辑推演以及软件工程代码重构领域表现突出。其标志性的 Artifacts 实时渲染区与 Projects 知识库让创作者和开发者无需离开对话界面，即可完成文档审校、前端原型预览与多文件项目协同。",
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "iOS",
+        "Android"
+      ]
+    },
+    {
+      "id": "gemini",
+      "slug": "gemini",
+      "name": "Gemini",
+      "brand": "Google",
+      "categoryId": "ai-chat",
+      "categoryName": "AI 对话与智能助手",
+      "href": "/ai-tools/gemini",
+      "positioning": "Gemini 是 Google 打造的原生多模态智能助手与办公生态中枢，依托百万级超长上下文窗口与深度整合的 Google Workspace 能力，为用户提供文本、长视频、音频与代码的一体化处理体验。它既可通过网页和移动端处理海量资料解析与 Deep Research，也能直接嵌入 Gmail、Docs、Drive 与 Sheets 承担日常办公协同。",
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ]
+    },
+    {
+      "id": "perplexity",
+      "slug": "perplexity",
+      "name": "Perplexity",
+      "brand": "Perplexity AI",
+      "categoryId": "ai-search",
+      "categoryName": "AI 搜索与资料研究",
+      "href": "/ai-tools/perplexity",
+      "positioning": "Perplexity 是以「实时检索与可验证引用」为核心的对话式 AI 搜索引擎，致力于替代传统逐条点击蓝链的繁琐查找流程。它能够在一次提问中并行抓取全网最新网页、学术论文、财经信息或社交讨论，自动提炼条理清晰的综述并在句末附带精确出处编号，是信息查证、学术初筛与快速调研的高效入口。",
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "iOS",
+        "Android"
+      ]
+    },
+    {
+      "id": "genspark",
+      "slug": "genspark",
+      "name": "Genspark",
+      "brand": "MainFunc",
+      "categoryId": "ai-search",
+      "categoryName": "AI 搜索与资料研究",
+      "href": "/ai-tools/genspark",
+      "positioning": "Genspark 是由 MainFunc 推出的多智能体协同搜索与创作工作台，以实时生成的 Sparkpage 专题页面和 Super Agent 自动化任务执行为核心特色。它不仅能检索并整合多方资讯，还能围绕一个主题自动调度多模型与专业子代理，直接交付研究报告、演示文稿（AI Slides）、电子表格与多媒体内容。",
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ]
+    },
+    {
+      "id": "cursor",
+      "slug": "cursor",
+      "name": "Cursor",
+      "brand": "Anysphere",
+      "categoryId": "ai-coding",
+      "categoryName": "AI 编程与开发工具",
+      "href": "/ai-tools/cursor",
+      "positioning": "Cursor 是由 Anysphere 基于 VS Code 架构深度重构的 AI 原生代码编辑器，将大语言模型从「外挂侧边栏插件」升级为具备全局工程理解力的核心编辑引擎。通过上下文代码库索引、多行预测补全（Tab）与自主跨文件编辑代理（Agent），Cursor 让开发者在熟悉的操作习惯下完成需求拆解、批量重构与终端排错。",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ]
+    },
+    {
+      "id": "github-copilot",
+      "slug": "github-copilot",
+      "name": "GitHub Copilot",
+      "brand": "GitHub",
+      "categoryId": "ai-coding",
+      "categoryName": "AI 编程与开发工具",
+      "href": "/ai-tools/github-copilot",
+      "positioning": "GitHub Copilot 是 GitHub 与主流云端研发生态深度绑定的全生命周期 AI 编程助手，覆盖本地 IDE 实时代码补全、Next Edit Suggestions 编辑预测、多模型对话代理、命令行 CLI 以及 GitHub 网页端的 Pull Request 自动审阅。它不强迫开发者更换熟悉的编辑器，而是无缝嵌入 VS Code、JetBrains 全家桶、Visual Studio 与 Xcode 等多元开发工具。",
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux"
+      ]
+    },
+    {
+      "id": "notion-ai",
+      "slug": "notion-ai",
+      "name": "Notion AI",
+      "brand": "Notion Labs",
+      "categoryId": "ai-writing",
+      "categoryName": "AI 写作与办公效率",
+      "href": "/ai-tools/notion-ai",
+      "positioning": "Notion AI 是深度嵌入 Notion 全空间工作台的智能协作助手，围绕文档撰写、Database 数据库结构化填充、AI 会议纪要与跨工具企业搜索构建能力。与外部独立对话网页不同，它直接读取团队页面上下文与权限边界，适合将知识库沉淀、项目追踪与自动化文本处理统一在同一工作区内的个人与团队。",
+      "platforms": [
+        "Web 浏览器",
+        "Windows 桌面端",
+        "macOS 桌面端",
+        "iOS",
+        "Android",
+        "iPadOS"
+      ]
+    },
+    {
+      "id": "gamma",
+      "slug": "gamma",
+      "name": "Gamma",
+      "brand": "Gamma Tech",
+      "categoryId": "ai-writing",
+      "categoryName": "AI 写作与办公效率",
+      "href": "/ai-tools/gamma",
+      "positioning": "Gamma 是以“卡片流”替代传统固定幻灯片画布的新一代 AI 演示文稿、文档与单页网页创作平台。用户只需输入一句话主题、粘贴长文提纲或导入文档，即可在数十秒内生成排版现代、图文兼备且自适应屏幕比例的可视化卡片内容，极大压缩商业汇报与提案制作的排版成本。",
+      "platforms": [
+        "Web 浏览器",
+        "移动端浏览器自适应查看"
+      ]
+    },
+    {
+      "id": "midjourney",
+      "slug": "midjourney",
+      "name": "Midjourney",
+      "brand": "Midjourney Inc.",
+      "categoryId": "ai-image",
+      "categoryName": "AI 图片生成工具",
+      "href": "/ai-tools/midjourney",
+      "positioning": "Midjourney 是由独立研究实验室 Midjourney Inc. 打造的顶级商业级视觉生成平台，以极具电影感的光影构图、丰富的艺术笔触与领先的人物及材质细节闻名。目前已从早期纯 Discord 机器人形态全面进化为集成了网页端画布、局部重绘、风格参考与基础视频生成能力于一体的专业视觉创作工作台。",
+      "platforms": [
+        "Web 浏览器（midjourney.com）",
+        "Discord 客户端（Windows / macOS / Linux / iOS / Android）"
+      ]
+    },
+    {
+      "id": "ideogram",
+      "slug": "ideogram",
+      "name": "Ideogram",
+      "brand": "Ideogram AI",
+      "categoryId": "ai-image",
+      "categoryName": "AI 图片生成工具",
+      "href": "/ai-tools/ideogram",
+      "positioning": "Ideogram 是由前 Google Brain 核心研究员创立的高精度图像生成与平面设计平台，以业界领先的“画面内嵌文字精准排版”能力而著称。相比传统扩散模型容易出现乱码和拼写错误，Ideogram 能准确在海报、T恤印花、品牌 Logo 与信息卡片中渲染清晰且排版考究的英文标题与标语，是平面与营销物料创作的利器。",
+      "platforms": [
+        "Web 浏览器（ideogram.ai）",
+        "iOS 客户端",
+        "开发者 REST API"
+      ]
+    },
+    {
+      "id": "runway",
+      "slug": "runway",
+      "name": "Runway",
+      "brand": "Runway AI",
+      "categoryId": "ai-video",
+      "categoryName": "AI 视频生成工具",
+      "href": "/ai-tools/runway",
+      "positioning": "Runway 是面向影视工业、广告导演与专业内容创作者打造的 AI 视频生成与后期创作套件，凭借 Gen-3 Alpha 与新一代 Gen-4 系列世界模拟视频模型，实现了高保真物理动态、跨镜头角色场景一致性与精细运镜控制。不同于单一的玩具级生视频网页，Runway 将文生视频、图生视频、Act-One 表情捕捉、口型同步与非编时间线剪辑整合进同一云端工作台。",
+      "platforms": [
+        "Web 浏览器（runwayml.com / app.runwayml.com）",
+        "iOS 客户端"
+      ]
+    },
+    {
+      "id": "sora",
+      "slug": "sora",
+      "name": "Sora",
+      "brand": "OpenAI",
+      "categoryId": "ai-video",
+      "categoryName": "AI 视频生成工具",
+      "href": "/ai-tools/sora",
+      "positioning": "Sora 是 OpenAI 曾推出的旗舰级扩散 Transformer 视频生成模型与独立创作平台，以物理模拟、多主体一致性和时间轴 Storyboard 分镜著称。需要特别说明的是，OpenAI 已于 2026 年 4 月 26 日停服 Sora 网页端与独立应用，并于同年 9 月 24 日下线 API，目前该产品已全面退役，本条目仅作技术档案与迁移参考。",
+      "platforms": [
+        "原 Web 端（sora.com，已于 2026 年 4 月停服）",
+        "原移动客户端（已于 2026 年 4 月下线）",
+        "原开发者 API（已于 2026 年 9 月下线）"
+      ]
+    },
+    {
+      "id": "elevenlabs",
+      "slug": "elevenlabs",
+      "name": "ElevenLabs",
+      "brand": "ElevenLabs",
+      "categoryId": "ai-audio",
+      "categoryName": "AI 音频与语音工具",
+      "href": "/ai-tools/elevenlabs",
+      "positioning": "ElevenLabs 是全球领先的 AI 语音合成、声音克隆与多语种有声制作平台，以接近真人呼吸停顿、自然情绪起伏和极低推理延迟著称。平台将文本转语音（TTS）、即时/专业声音克隆、全自动视频配音（Dubbing）、音效生成、音乐创作及实时对话语音 Agent API 整合于统一积分体系，广泛服务于有声书出版、跨境自媒体、游戏配音与企业级智能客服场景。",
+      "platforms": [
+        "Web 浏览器（elevenlabs.io）",
+        "iOS / Android 阅读伴侣应用（ElevenReader）",
+        "REST API 与 WebSocket SDK（Python / TypeScript）"
+      ]
+    },
+    {
+      "id": "suno",
+      "slug": "suno",
+      "name": "Suno",
+      "brand": "Suno Inc.",
+      "categoryId": "ai-audio",
+      "categoryName": "AI 音频与语音工具",
+      "href": "/ai-tools/suno",
+      "positioning": "Suno 是由 Suno Inc. 研发的端到端 AI 音乐与歌曲生成平台，支持仅凭文本描述或自定义歌词直接合成包含人声演唱、和声编排、器乐伴奏与完整曲式结构的广播级音频作品，并进一步提供分轨导出与多轨编辑能力，面向独立创作者、短视频制作者与音乐制作人大幅降低编曲与试听门槛。",
+      "platforms": [
+        "Web 端浏览器",
+        "iOS 客户端",
+        "Android 客户端"
+      ]
+    },
+    {
+      "id": "dify",
+      "slug": "dify",
+      "name": "Dify",
+      "brand": "LangGenius",
+      "categoryId": "ai-agent",
+      "categoryName": "AI 自动化与智能 Agent",
+      "href": "/ai-tools/dify",
+      "positioning": "Dify 是由 LangGenius 打造的企业级开源 LLM 应用开发与 Agent 编排平台，将可视化 Workflow 画布、RAG 知识库管道、多模型网关、工具调用与 LLMOps 监控整合于统一界面，帮助研发与业务团队快速构建并上线生产级生成式 AI 应用。",
+      "platforms": [
+        "Web 端（Dify Cloud）",
+        "Docker / Kubernetes 自托管（Linux / macOS / Windows WSL2）"
+      ]
+    },
+    {
+      "id": "n8n",
+      "slug": "n8n",
+      "name": "n8n",
+      "brand": "n8n GmbH",
+      "categoryId": "ai-agent",
+      "categoryName": "AI 自动化与智能 Agent",
+      "href": "/ai-tools/n8n",
+      "positioning": "n8n 是总部位于柏林的 n8n GmbH 推出的可扩展工作流自动化与 AI Agent 编排平台，以节点化画布连接超过 400 种主流服务、Webhook 与数据库，同时原生支持 JavaScript/Python 代码节点、LangChain 智能体及源代码可见的自托管部署，兼具无代码效率与工程级自由度。",
+      "platforms": [
+        "Web 端（n8n Cloud）",
+        "Docker / npm 自托管（Linux / macOS / Windows）"
+      ]
+    },
+    {
+      "id": "notebooklm",
+      "slug": "notebooklm",
+      "name": "NotebookLM",
+      "brand": "Google",
+      "categoryId": "ai-knowledge",
+      "categoryName": "AI 知识库与文档分析",
+      "href": "/ai-tools/notebooklm",
+      "positioning": "NotebookLM 是由 Google 推出的以个人资料源为核心锚点的 AI 研究与知识库笔记工具，所有问答、摘要与推导均严格限定在用户上传的 PDF、文档、网页、YouTube 视频与音频资料内，并提供可一键跳转至原文段落的精确引文溯源，大幅抑制通用大模型的无依据编造。",
+      "platforms": [
+        "Web 端（notebooklm.google.com / notebook.google）",
+        "iOS 客户端",
+        "Android 客户端"
+      ]
+    },
+    {
+      "id": "consensus",
+      "slug": "consensus",
+      "name": "Consensus",
+      "brand": "Consensus NLP",
+      "categoryId": "ai-knowledge",
+      "categoryName": "AI 知识库与文档分析",
+      "href": "/ai-tools/consensus",
+      "positioning": "Consensus 是专注于经同行评审学术文献的 AI 科研搜索引擎，通过自然语言理解直接检索数亿篇权威期刊论文并提炼实证结论，凭借独创的学术共识仪表盘（Consensus Meter）、研究类型标签与可溯源深度综述智能体，帮助科研人员、医生与学生高效完成循证检索。",
+      "platforms": [
+        "Web 端浏览器",
+        "外部 AI 客户端集成（如 MCP / ChatGPT 生态扩展）"
+      ]
+    },
+    {
+      "id": "openrouter",
+      "slug": "openrouter",
+      "name": "OpenRouter",
+      "brand": "OpenRouter",
+      "categoryId": "ai-api",
+      "categoryName": "AI 模型及 API 平台",
+      "href": "/ai-tools/openrouter",
+      "positioning": "OpenRouter 是面向开发者与 AI 应用的统一大模型 API 聚合与智能路由网关，通过单一 OpenAI 兼容接口即可调用来自 OpenAI、Anthropic、Google、Meta、DeepSeek 等数十家供应商的数百款闭源与开源模型，提供跨节点负载均衡、自动故障切换、透明比价与零溢价按量计费能力。",
+      "platforms": [
+        "Web 端控制台与 Model Playground",
+        "REST API（兼容所有支持 OpenAI SDK 的语言与第三方客户端）"
+      ]
+    },
+    {
+      "id": "openai-api",
+      "slug": "openai-api",
+      "name": "OpenAI API",
+      "brand": "OpenAI",
+      "categoryId": "ai-api",
+      "categoryName": "AI 模型及 API 平台",
+      "href": "/ai-tools/openai-api",
+      "positioning": "OpenAI API（OpenAI Platform）是 OpenAI 面向全球开发者、软件工程团队与企业提供的官方云端大模型编程接口与算力底座，全面开放前沿推理模型、多模态视觉、超低延迟语音、向量嵌入与内置工具链，通过预付按量计费与多层级速率体系支撑从个人原型到海量生产级 AI 产品的商业落地。",
+      "platforms": [
+        "Web 端开发者控制台（platform.openai.com）",
+        "REST API 与官方 SDK（Python / TypeScript / Go / Java / .NET 等）"
+      ]
+    }
+  ],
+  "canonicalUrls": [
+    "https://jichangscope.homes/",
+    "https://jichangscope.homes/recommend",
+    "https://jichangscope.homes/services",
+    "https://jichangscope.homes/reviews",
+    "https://jichangscope.homes/pricing",
+    "https://jichangscope.homes/buying-guide",
+    "https://jichangscope.homes/tech/iepl",
+    "https://jichangscope.homes/tech/iplc",
+    "https://jichangscope.homes/tech/vless-reality",
+    "https://jichangscope.homes/tech/speed-stability",
+    "https://jichangscope.homes/knowledge",
+    "https://jichangscope.homes/troubleshooting",
+    "https://jichangscope.homes/hot-search",
+    "https://jichangscope.homes/articles",
+    "https://jichangscope.homes/ai-tools",
+    "https://jichangscope.homes/tutorials",
+    "https://jichangscope.homes/tutorials/windows",
+    "https://jichangscope.homes/tutorials/macos",
+    "https://jichangscope.homes/tutorials/linux",
+    "https://jichangscope.homes/tutorials/ios",
+    "https://jichangscope.homes/tutorials/android",
+    "https://jichangscope.homes/tutorials/ipados",
+    "https://jichangscope.homes/about",
+    "https://jichangscope.homes/review-policy",
+    "https://jichangscope.homes/affiliate-disclosure",
+    "https://jichangscope.homes/privacy",
+    "https://jichangscope.homes/disclaimer",
+    "https://jichangscope.homes/contact",
+    "https://jichangscope.homes/services/shandianshu",
+    "https://jichangscope.homes/services/dalaoyun",
+    "https://jichangscope.homes/services/liulianyun",
+    "https://jichangscope.homes/services/shenxing",
+    "https://jichangscope.homes/services/huanqiuti",
+    "https://jichangscope.homes/services/yunjiexian",
+    "https://jichangscope.homes/services/jilianyun",
+    "https://jichangscope.homes/services/guangsuyun",
+    "https://jichangscope.homes/services/muguang",
+    "https://jichangscope.homes/services/feiv",
+    "https://jichangscope.homes/services/shunyun",
+    "https://jichangscope.homes/services/lingdongyun",
+    "https://jichangscope.homes/services/xingdaomeng",
+    "https://jichangscope.homes/services/guangnianti",
+    "https://jichangscope.homes/services/sujie",
+    "https://jichangscope.homes/services/ermaoyun",
+    "https://jichangscope.homes/services/langwang",
+    "https://jichangscope.homes/services/tiziyun",
+    "https://jichangscope.homes/services/kunpeng",
+    "https://jichangscope.homes/services/yinxingren",
+    "https://jichangscope.homes/services/shanyue",
+    "https://jichangscope.homes/services/bianyuan",
+    "https://jichangscope.homes/services/yuntu",
+    "https://jichangscope.homes/tech/articles/iepl-dedicated-line",
+    "https://jichangscope.homes/tech/articles/iplc-private-circuit",
+    "https://jichangscope.homes/tech/articles/iepl-vs-iplc-differences",
+    "https://jichangscope.homes/tech/articles/vless-protocol-architecture",
+    "https://jichangscope.homes/tech/articles/reality-tls-handshake",
+    "https://jichangscope.homes/tech/articles/xtls-vision-flow-control",
+    "https://jichangscope.homes/tech/articles/mihomo-core-architecture",
+    "https://jichangscope.homes/tech/articles/xray-core-engine",
+    "https://jichangscope.homes/tech/articles/sing-box-universal-platform",
+    "https://jichangscope.homes/tech/articles/tcp-congestion-control-bbr",
+    "https://jichangscope.homes/tech/articles/rtt-network-latency-analysis",
+    "https://jichangscope.homes/tech/articles/dns-resolution-split-routing",
+    "https://jichangscope.homes/tech/articles/network-packet-loss-diagnosis",
+    "https://jichangscope.homes/tech/articles/route-stability-evaluation",
+    "https://jichangscope.homes/tech/articles/multi-platform-client-architecture",
+    "https://jichangscope.homes/tech/articles/network-troubleshooting-playbook",
+    "https://jichangscope.homes/tutorials/clients/clash-meta-android",
+    "https://jichangscope.homes/tutorials/clients/clash-verge-rev-macos",
+    "https://jichangscope.homes/tutorials/clients/clash-verge-rev-windows",
+    "https://jichangscope.homes/tutorials/clients/loon-ios",
+    "https://jichangscope.homes/tutorials/clients/mihomo-linux",
+    "https://jichangscope.homes/tutorials/clients/shadowrocket-ios",
+    "https://jichangscope.homes/tutorials/clients/shadowrocket-ipados",
+    "https://jichangscope.homes/tutorials/clients/sing-box-linux",
+    "https://jichangscope.homes/tutorials/clients/stash-ipados",
+    "https://jichangscope.homes/tutorials/clients/stash-macos",
+    "https://jichangscope.homes/tutorials/clients/v2rayn-windows",
+    "https://jichangscope.homes/tutorials/clients/v2rayng-android",
+    "https://jichangscope.homes/reviews/shandianshu",
+    "https://jichangscope.homes/reviews/dalaoyun",
+    "https://jichangscope.homes/reviews/liulianyun",
+    "https://jichangscope.homes/reviews/shenxing",
+    "https://jichangscope.homes/reviews/huanqiuti",
+    "https://jichangscope.homes/reviews/yunjiexian",
+    "https://jichangscope.homes/reviews/jilianyun",
+    "https://jichangscope.homes/reviews/guangsuyun",
+    "https://jichangscope.homes/reviews/muguang",
+    "https://jichangscope.homes/reviews/feiv",
+    "https://jichangscope.homes/reviews/shunyun",
+    "https://jichangscope.homes/reviews/lingdongyun",
+    "https://jichangscope.homes/reviews/xingdaomeng",
+    "https://jichangscope.homes/reviews/guangnianti",
+    "https://jichangscope.homes/reviews/sujie",
+    "https://jichangscope.homes/reviews/ermaoyun",
+    "https://jichangscope.homes/reviews/langwang",
+    "https://jichangscope.homes/reviews/tiziyun",
+    "https://jichangscope.homes/reviews/kunpeng",
+    "https://jichangscope.homes/reviews/yinxingren",
+    "https://jichangscope.homes/reviews/shanyue",
+    "https://jichangscope.homes/reviews/bianyuan",
+    "https://jichangscope.homes/reviews/yuntu",
+    "https://jichangscope.homes/ai-tools/articles/chatgpt-beginner-registration-guide",
+    "https://jichangscope.homes/ai-tools/articles/chatgpt-file-analysis-data-practice",
+    "https://jichangscope.homes/ai-tools/articles/chatgpt-prompt-design-efficiency",
+    "https://jichangscope.homes/ai-tools/articles/claude-registration-model-guide",
+    "https://jichangscope.homes/ai-tools/articles/claude-long-doc-projects-tutorial",
+    "https://jichangscope.homes/ai-tools/articles/claude-coding-complex-tasks",
+    "https://jichangscope.homes/ai-tools/articles/gemini-registration-google-ecosystem",
+    "https://jichangscope.homes/ai-tools/articles/gemini-multimodal-long-document",
+    "https://jichangscope.homes/ai-tools/articles/gemini-google-ai-studio-practice",
+    "https://jichangscope.homes/ai-tools/articles/perplexity-search-research-intro",
+    "https://jichangscope.homes/ai-tools/articles/perplexity-deep-research-verification",
+    "https://jichangscope.homes/ai-tools/articles/perplexity-vs-traditional-search",
+    "https://jichangscope.homes/ai-tools/articles/genspark-sparkpages-getting-started",
+    "https://jichangscope.homes/ai-tools/articles/genspark-super-agent-comparison",
+    "https://jichangscope.homes/ai-tools/articles/genspark-research-workflow-troubleshooting",
+    "https://jichangscope.homes/ai-tools/articles/cursor-ide-install-project-setup",
+    "https://jichangscope.homes/ai-tools/articles/cursor-agent-codebase-analysis",
+    "https://jichangscope.homes/ai-tools/articles/cursor-common-errors-workflow",
+    "https://jichangscope.homes/ai-tools/articles/github-copilot-activation-ide-setup",
+    "https://jichangscope.homes/ai-tools/articles/github-copilot-chat-agent-pr-review",
+    "https://jichangscope.homes/ai-tools/articles/github-copilot-enterprise-rules-security",
+    "https://jichangscope.homes/ai-tools/articles/notion-ai-workspace-activation-basics",
+    "https://jichangscope.homes/ai-tools/articles/notion-ai-database-autofill-qa",
+    "https://jichangscope.homes/ai-tools/articles/notion-ai-team-wiki-knowledge-ops",
+    "https://jichangscope.homes/ai-tools/articles/gamma-account-first-deck-guide",
+    "https://jichangscope.homes/ai-tools/articles/gamma-document-to-slides-theming",
+    "https://jichangscope.homes/ai-tools/articles/gamma-pitch-deck-export-pitfalls",
+    "https://jichangscope.homes/ai-tools/articles/midjourney-web-discord-quickstart",
+    "https://jichangscope.homes/ai-tools/articles/midjourney-parameters-style-consistency",
+    "https://jichangscope.homes/ai-tools/articles/midjourney-commercial-visual-pipeline",
+    "https://jichangscope.homes/ai-tools/articles/ideogram-signup-canvas-basics",
+    "https://jichangscope.homes/ai-tools/articles/ideogram-typography-magic-prompt",
+    "https://jichangscope.homes/ai-tools/articles/ideogram-brand-assets-consistency",
+    "https://jichangscope.homes/ai-tools/articles/runway-studio-onboarding-guide",
+    "https://jichangscope.homes/ai-tools/articles/runway-gen-video-camera-control",
+    "https://jichangscope.homes/ai-tools/articles/runway-post-production-workflow-fixes",
+    "https://jichangscope.homes/ai-tools/articles/sora-retirement-archive-overview",
+    "https://jichangscope.homes/ai-tools/articles/sora-storyboard-physics-retrospective",
+    "https://jichangscope.homes/ai-tools/articles/sora-asset-backup-migration-guide",
+    "https://jichangscope.homes/ai-tools/articles/elevenlabs-voice-studio-quickstart",
+    "https://jichangscope.homes/ai-tools/articles/elevenlabs-voice-cloning-dubbing",
+    "https://jichangscope.homes/ai-tools/articles/elevenlabs-podcast-audio-pipeline",
+    "https://jichangscope.homes/ai-tools/articles/suno-account-first-song-tutorial",
+    "https://jichangscope.homes/ai-tools/articles/suno-custom-lyrics-metatags-craft",
+    "https://jichangscope.homes/ai-tools/articles/suno-extend-stems-copyright-guide",
+    "https://jichangscope.homes/ai-tools/articles/dify-cloud-docker-quickstart",
+    "https://jichangscope.homes/ai-tools/articles/dify-rag-knowledge-workflow-build",
+    "https://jichangscope.homes/ai-tools/articles/dify-agent-api-production-tuning",
+    "https://jichangscope.homes/ai-tools/articles/n8n-install-first-automation-guide",
+    "https://jichangscope.homes/ai-tools/articles/n8n-ai-agent-webhook-integration",
+    "https://jichangscope.homes/ai-tools/articles/n8n-error-handling-scaling-ops",
+    "https://jichangscope.homes/ai-tools/articles/notebooklm-setup-source-import",
+    "https://jichangscope.homes/ai-tools/articles/notebooklm-citations-audio-overview",
+    "https://jichangscope.homes/ai-tools/articles/notebooklm-research-synthesis-limits",
+    "https://jichangscope.homes/ai-tools/articles/consensus-academic-search-basics",
+    "https://jichangscope.homes/ai-tools/articles/consensus-meter-study-snapshot",
+    "https://jichangscope.homes/ai-tools/articles/consensus-literature-review-workflow",
+    "https://jichangscope.homes/ai-tools/articles/openrouter-apikey-client-quickstart",
+    "https://jichangscope.homes/ai-tools/articles/openrouter-model-routing-fallback",
+    "https://jichangscope.homes/ai-tools/articles/openrouter-rate-limits-cost-control",
+    "https://jichangscope.homes/ai-tools/articles/openai-api-console-first-request",
+    "https://jichangscope.homes/ai-tools/articles/openai-api-responses-structured-output",
+    "https://jichangscope.homes/ai-tools/articles/openai-api-batch-caching-troubleshooting",
+    "https://jichangscope.homes/free-airport-guide-2027",
+    "https://jichangscope.homes/free-airport-vs-paid",
+    "https://jichangscope.homes/one-yuan-airport-guide",
+    "https://jichangscope.homes/one-yuan-airport-cost",
+    "https://jichangscope.homes/one-cent-airport-guide",
+    "https://jichangscope.homes/one-cent-airport-review",
+    "https://jichangscope.homes/cheap-airport-guide-2027",
+    "https://jichangscope.homes/cheap-airport-comparison",
+    "https://jichangscope.homes/ai-tools/category/ai-chat",
+    "https://jichangscope.homes/ai-tools/category/ai-search",
+    "https://jichangscope.homes/ai-tools/category/ai-coding",
+    "https://jichangscope.homes/ai-tools/category/ai-writing",
+    "https://jichangscope.homes/ai-tools/category/ai-image",
+    "https://jichangscope.homes/ai-tools/category/ai-video",
+    "https://jichangscope.homes/ai-tools/category/ai-audio",
+    "https://jichangscope.homes/ai-tools/category/ai-agent",
+    "https://jichangscope.homes/ai-tools/category/ai-knowledge",
+    "https://jichangscope.homes/ai-tools/category/ai-api",
+    "https://jichangscope.homes/ai-tools/chatgpt",
+    "https://jichangscope.homes/ai-tools/claude",
+    "https://jichangscope.homes/ai-tools/gemini",
+    "https://jichangscope.homes/ai-tools/perplexity",
+    "https://jichangscope.homes/ai-tools/genspark",
+    "https://jichangscope.homes/ai-tools/cursor",
+    "https://jichangscope.homes/ai-tools/github-copilot",
+    "https://jichangscope.homes/ai-tools/notion-ai",
+    "https://jichangscope.homes/ai-tools/gamma",
+    "https://jichangscope.homes/ai-tools/midjourney",
+    "https://jichangscope.homes/ai-tools/ideogram",
+    "https://jichangscope.homes/ai-tools/runway",
+    "https://jichangscope.homes/ai-tools/sora",
+    "https://jichangscope.homes/ai-tools/elevenlabs",
+    "https://jichangscope.homes/ai-tools/suno",
+    "https://jichangscope.homes/ai-tools/dify",
+    "https://jichangscope.homes/ai-tools/n8n",
+    "https://jichangscope.homes/ai-tools/notebooklm",
+    "https://jichangscope.homes/ai-tools/consensus",
+    "https://jichangscope.homes/ai-tools/openrouter",
+    "https://jichangscope.homes/ai-tools/openai-api"
+  ],
+  "goRoutes": [
+    {
+      "rank": 1,
+      "slug": "shandianshu",
+      "name": "闪电鼠",
+      "goPath": "/go/shandianshu"
+    },
+    {
+      "rank": 2,
+      "slug": "dalaoyun",
+      "name": "大佬云",
+      "goPath": "/go/dalaoyun"
+    },
+    {
+      "rank": 3,
+      "slug": "liulianyun",
+      "name": "榴莲云",
+      "goPath": "/go/liulianyun"
+    },
+    {
+      "rank": 4,
+      "slug": "shenxing",
+      "name": "神行加速",
+      "goPath": "/go/shenxing"
+    },
+    {
+      "rank": 5,
+      "slug": "huanqiuti",
+      "name": "环球梯",
+      "goPath": "/go/huanqiuti"
+    },
+    {
+      "rank": 6,
+      "slug": "yunjiexian",
+      "name": "云界线",
+      "goPath": "/go/yunjiexian"
+    },
+    {
+      "rank": 7,
+      "slug": "jilianyun",
+      "name": "极连云",
+      "goPath": "/go/jilianyun"
+    },
+    {
+      "rank": 8,
+      "slug": "guangsuyun",
+      "name": "光速云",
+      "goPath": "/go/guangsuyun"
+    },
+    {
+      "rank": 9,
+      "slug": "muguang",
+      "name": "暮光加速",
+      "goPath": "/go/muguang"
+    },
+    {
+      "rank": 10,
+      "slug": "feiv",
+      "name": "飞V",
+      "goPath": "/go/feiv"
+    },
+    {
+      "rank": 11,
+      "slug": "shunyun",
+      "name": "瞬云",
+      "goPath": "/go/shunyun"
+    },
+    {
+      "rank": 12,
+      "slug": "lingdongyun",
+      "name": "灵动云",
+      "goPath": "/go/lingdongyun"
+    },
+    {
+      "rank": 13,
+      "slug": "xingdaomeng",
+      "name": "星岛梦",
+      "goPath": "/go/xingdaomeng"
+    },
+    {
+      "rank": 14,
+      "slug": "guangnianti",
+      "name": "光年梯",
+      "goPath": "/go/guangnianti"
+    },
+    {
+      "rank": 15,
+      "slug": "sujie",
+      "name": "速界",
+      "goPath": "/go/sujie"
+    },
+    {
+      "rank": 16,
+      "slug": "ermaoyun",
+      "name": "二猫云",
+      "goPath": "/go/ermaoyun"
+    },
+    {
+      "rank": 17,
+      "slug": "langwang",
+      "name": "浪网",
+      "goPath": "/go/langwang"
+    },
+    {
+      "rank": 18,
+      "slug": "tiziyun",
+      "name": "梯子云",
+      "goPath": "/go/tiziyun"
+    },
+    {
+      "rank": 19,
+      "slug": "kunpeng",
+      "name": "鲲鹏加速",
+      "goPath": "/go/kunpeng"
+    },
+    {
+      "rank": 20,
+      "slug": "yinxingren",
+      "name": "隐形人",
+      "goPath": "/go/yinxingren"
+    },
+    {
+      "rank": 21,
+      "slug": "shanyue",
+      "name": "闪跃",
+      "goPath": "/go/shanyue"
+    },
+    {
+      "rank": 22,
+      "slug": "bianyuan",
+      "name": "边缘节点",
+      "goPath": "/go/bianyuan"
+    },
+    {
+      "rank": 23,
+      "slug": "yuntu",
+      "name": "云图",
+      "goPath": "/go/yuntu"
+    }
+  ]
+}

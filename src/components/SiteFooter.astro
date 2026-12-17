@@ -1,0 +1,81 @@
+---
+import BrandLogo from '@components/BrandLogo.astro';
+import { getSiteInfo, getSiteMetrics } from '@lib/data';
+
+const site = getSiteInfo();
+const metrics = getSiteMetrics();
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer-wrap" aria-label="全站页脚导航与声明">
+  <div class="footer-grid">
+    <div class="footer-col footer-brand-col">
+      <div class="footer-brand-head">
+        <BrandLogo idPrefix="footer" variant="dark" showTagline={false} size={36} />
+        <span class="footer-brand-en-sub mono">{site.brandEn}</span>
+      </div>
+      <p class="footer-desc">
+        机场 Scope 专注于机场服务档案、网络线路架构、IEPL/IPLC 专线技术、VLESS/Reality 协议解析及跨平台客户端使用指南。
+      </p>
+      <div class="footer-site-box">
+        <span class="footer-site-label">官方网站：</span>
+        <a href={site.domain} rel="noopener noreferrer">{site.domain}</a>
+      </div>
+      <div class="footer-meta-pill mono">
+        {metrics.totalServices} 家固定档案 · {metrics.articleCount} 篇索引文库
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">核心频道</h2>
+      <ul class="footer-links">
+        <li><a href="/">网站首页</a></li>
+        <li><a href="/recommend">机场推荐</a></li>
+        <li><a href="/services">23家机场档案</a></li>
+        <li><a href="/reviews">机场测评</a></li>
+        <li><a href="/pricing">机场价格对比</a></li>
+        <li><a href="/buying-guide">机场购买指南</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">技术专题</h2>
+      <ul class="footer-links">
+        <li><a href="/tech/iepl">IEPL 专线技术</a></li>
+        <li><a href="/tech/iplc">IPLC 专线技术</a></li>
+        <li><a href="/tech/vless-reality">VLESS 与 Reality</a></li>
+        <li><a href="/tech/speed-stability">线路速度与稳定性</a></li>
+        <li><a href="/knowledge">网络知识</a></li>
+        <li><a href="/troubleshooting">网络故障排查</a></li>
+        <li><a href="/ai-tools">AI 工具大全</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">教程与规范</h2>
+      <ul class="footer-links footer-links-split">
+        <li><a href="/tutorials">全平台软件教程</a></li>
+        <li><a href="/tutorials/windows">Windows 教程</a></li>
+        <li><a href="/tutorials/macos">macOS 教程</a></li>
+        <li><a href="/tutorials/linux">Linux 教程</a></li>
+        <li><a href="/tutorials/ios">iOS 教程</a></li>
+        <li><a href="/tutorials/android">Android 教程</a></li>
+        <li><a href="/tutorials/ipados">iPadOS 教程</a></li>
+        <li><a href="/about">关于本站</a></li>
+        <li><a href="/review-policy">评测标准</a></li>
+        <li><a href="/affiliate-disclosure">商业推广声明</a></li>
+        <li><a href="/privacy">隐私政策</a></li>
+        <li><a href="/disclaimer">免责声明</a></li>
+        <li><a href="/contact">联系方式</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>
+      &copy; {currentYear} <strong>{site.brandCn}</strong> ({site.brandEn}) ·{' '}
+      <a href={site.domain} rel="noopener noreferrer">{site.domain}</a>
+    </span>
+    <span>保留所有权利 · 本站不提供代理服务端点，仅作网络技术与公开信息观察归档。</span>
+  </div>
+</footer>

@@ -1,0 +1,547 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import NavIcon from '@components/NavIcon.astro';
+import {
+  getAllAiTools,
+  getAiPricingDisclaimer,
+  type AiTool,
+} from '@lib/ai-tools';
+import { getArticles, getTopServices } from '@lib/data';
+
+export async function getStaticPaths() {
+  const tools = getAllAiTools();
+  return tools.map((tool) => ({
+    params: { slug: tool.slug },
+    props: { tool },
+  }));
+}
+
+interface Props {
+  tool: AiTool;
+}
+
+const { tool } = Astro.props;
+const allTools = getAllAiTools();
+const sameCategoryOthers = allTools.filter((t) => t.categoryId === tool.categoryId && t.slug !== tool.slug);
+const pricingDisclaimer = getAiPricingDisclaimer();
+const flagship = getTopServices(1)[0];
+
+const stageOrder: Record<string, number> = { beginner: 1, 'deep-dive': 2, advanced: 3 };
+const allAiArticles = await getCollection('aiArticles');
+const toolArticles = allAiArticles
+  .filter((a) => a.data.toolSlug === tool.slug)
+  .sort((a, b) => (stageOrder[a.data.stage] || 9) - (stageOrder[b.data.stage] || 9));
+
+const sameCategorySlugSet = new Set(sameCategoryOthers.map((t) => t.slug));
+const sameCategoryPeerArticles = allAiArticles
+  .filter((a) => sameCategorySlugSet.has(a.data.toolSlug))
+  .sort((a, b) => (stageOrder[a.data.stage] || 9) - (stageOrder[b.data.stage] || 9))
+  .slice(0, 6);
+
+const comparisonArticleMap = new Map<string, (typeof allAiArticles)[number]>();
+for (const cmp of tool.comparisons) {
+  const candidates = allAiArticles.filter((a) => a.data.toolSlug === cmp.targetSlug);
+  const picked =
+    candidates.find((a) => a.data.stage === 'advanced') ||
+    candidates.find((a) => a.data.stage === 'deep-dive') ||
+    candidates[0];
+  if (picked) comparisonArticleMap.set(cmp.targetSlug, picked);
+}
+const ownAdvancedArticle =
+  toolArticles.find((a) => a.data.stage === 'advanced') || toolArticles[toolArticles.length - 1];
+
+const platformText = `${tool.platforms.join(' ')} ${tool.systemRequirements}`.toLowerCase();
+const clientTutorialCandidates: Array<{ href: string; title: string; os: string }> = [];
+if (platformText.includes('windows') || platformText.includes('web') || platformText.includes('desktop') || platformText.includes('ide') || platformText.includes('api')) {
+  clientTutorialCandidates.push({ href: '/tutorials/clients/clash-verge-rev-windows', title: 'Clash Verge Rev Windows 配置与规则分流指南', os: 'Windows' });
+}
+if (platformText.includes('macos') || platformText.includes('mac') || platformText.includes('web') || platformText.includes('ide') || platformText.includes('api')) {
+  clientTutorialCandidates.push({ href: '/tutorials/clients/clash-verge-rev-macos', title: 'Clash Verge Rev macOS TUN 与分流实战', os: 'macOS' });
+}
+if (platformText.includes('linux') || platformText.includes('docker') || platformText.includes('cli') || platformText.includes('api')) {
+  clientTutorialCandidates.push({ href: '/tutorials/clients/sing-box-linux', title: 'sing-box Linux CLI 规则路由配置教程', os: 'Linux' });
+}
+if (platformText.includes('ios')) {
+  clientTutorialCandidates.push({ href: '/tutorials/clients/shadowrocket-ios', title: 'Shadowrocket iOS 按需分流与节点固定教程', os: 'iOS' });
+}
+if (platformText.includes('android')) {
+  clientTutorialCandidates.push({ href: '/tutorials/clients/clash-meta-android', title: 'Clash Meta Android 多策略组接入教程', os: 'Android' });
+}
+if (clientTutorialCandidates.length < 2) {
+  for (const fallback of [
+    { href: '/tutorials/clients/clash-verge-rev-windows', title: 'Clash Verge Rev Windows 配置与规则分流指南', os: 'Windows' },
+    { href: '/tutorials/clients/clash-verge-rev-macos', title: 'Clash Verge Rev macOS TUN 与分流实战', os: 'macOS' },
+  ]) {
+    if (!clientTutorialCandidates.some((c) => c.href === fallback.href)) {
+      clientTutorialCandidates.push(fallback);
+    }
+  }
+}
+const clientTutorials = clientTutorialCandidates.slice(0, 4);
+
+const articleMap = new Map(getArticles().map((a) => [a.href, a]));
+const relatedArticles = tool.relatedArticleHrefs
+  .map((href) => {
+    const found = articleMap.get(href);
+    if (found) return found;
+    if (href === '/services/shandianshu') {
+      return { href, title: '闪电鼠 (#01) 完整技术档案', category: '机场档案', summary: '8元/月 IEPL + 内网专线与 VLESS 协议架构参考。' };
+    }
+    if (href === '/buying-guide') {
+      return { href, title: '机场购买指南与选型核对清单', category: '核心指南', summary: '对比专线结构、预算门槛与跨系统配置流程。' };
+    }
+    return null;
+  })
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const toc = [
+  { id: 'positioning-bg', label: '产品定位与发展背景' },
+  { id: 'core-features', label: '核心功能介绍' },
+  { id: 'use-cases', label: '主要使用场景' },
+  { id: 'registration-install', label: '注册与安装方法' },
+  { id: 'beginner-tutorial', label: '新手操作教程' },
+  { id: 'advanced-features', label: '进阶功能使用' },
+  { id: 'workflow-guide', label: '实际工作流程' },
+  { id: 'pricing-compare', label: '免费与付费方案对比' },
+  { id: 'platform-requirements', label: '支持平台与使用条件' },
+  { id: 'pros-cons-limits', label: '优缺点与使用限制' },
+  { id: 'tool-faq', label: '常见问题 FAQ' },
+  { id: 'tool-comparisons', label: '同类产品对比' },
+  { id: 'official-sources', label: '官方资料与参考来源' },
+  { id: 'related-articles', label: '相关文章推荐' },
+];
+if (toolArticles.length > 0) {
+  toc.unshift({ id: 'dedicated-tutorials', label: `${tool.name} 独立深度教程（${toolArticles.length} 篇）` });
+}
+---
+
+<BaseLayout
+  title={tool.seo.title}
+  description={tool.seo.description}
+  currentPath={tool.href}
+  breadcrumbs={[
+    { name: '网站首页', href: '/' },
+    { name: 'AI 工具大全', href: '/ai-tools' },
+    { name: tool.categoryName, href: `/ai-tools/category/${tool.categoryId}` },
+    { name: tool.name, href: tool.href },
+  ]}
+  articleSchema={{
+    type: 'TechArticle',
+    headline: `${tool.name}（${tool.brand}）完整指南与官方方案解析`,
+    description: tool.seo.description,
+    datePublished: '2026-12-17',
+    dateModified: '2026-12-17',
+    section: tool.categoryName,
+    keywords: tool.seo.keywords,
+  }}
+  faqSchema={tool.faqs}
+  toc={toc}
+>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <a href="/ai-tools">AI 工具大全</a>
+      <span>/</span>
+      <a href={`/ai-tools/category/${tool.categoryId}`}>{tool.categoryName}</a>
+      <span>/</span>
+      <span>{tool.name}</span>
+    </nav>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="badge badge-rank-top">{tool.categoryName}</span>
+        <span class="badge badge-muted">{tool.brand}</span>
+        <h1>{tool.name}：产品档案、操作教程与方案对比</h1>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href={`/ai-tools/category/${tool.categoryId}`} class="btn btn-secondary btn-sm">所属分类专栏</a>
+        <a href={tool.officialUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          访问 {tool.name} 官网
+          <NavIcon name="external" size={12} />
+        </a>
+      </div>
+    </div>
+    <p class="page-lead">{tool.positioning}</p>
+    <div class="badge-row">
+      {tool.platforms.map((p) => (
+        <span class="badge badge-vless">{p}</span>
+      ))}
+    </div>
+  </header>
+
+  {toolArticles.length > 0 && (
+    <section class="scope-card tech-topic-card" id="dedicated-tutorials">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">{tool.name} 独立系列原创教程（{toolArticles.length} 篇深度长文）</h2>
+          <p class="section-sub">每篇独立成文，含完整步骤、案例、排障与专属 FAQ，点击进入独立 URL 阅读。</p>
+        </div>
+        <span class="badge badge-rank-top">原创专题系列</span>
+      </div>
+      <div class="home-grid-3">
+        {toolArticles.map((art) => (
+          <a href={`/ai-tools/articles/${art.data.slug}`} class="article-compact-card" style="background:var(--surface-card);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="badge badge-iepl">{art.data.stageLabel}</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">{art.data.publishedAt}</span>
+            </div>
+            <strong style="font-size:0.95rem;color:var(--brand-cobalt);line-height:1.4;">{art.data.title} →</strong>
+            <span class="line-clamp-2" style="font-size:0.81rem;color:var(--text-secondary);">{art.data.metaDescription}</span>
+          </a>
+        ))}
+      </div>
+      {sameCategoryPeerArticles.length > 0 && (
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-hairline);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <strong style="font-size:0.92rem;color:var(--text-primary);">同分类其他工具推荐教程（{tool.categoryName}）</strong>
+            <a href={`/ai-tools/category/${tool.categoryId}`} style="font-size:0.8rem;">查看本类全部工具 →</a>
+          </div>
+          <div class="home-grid-3">
+            {sameCategoryPeerArticles.map((peer) => (
+              <a href={`/ai-tools/articles/${peer.data.slug}`} class="article-compact-card" style="background:var(--surface-subtle);">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="badge badge-vless">{peer.data.toolName}</span>
+                  <span class="badge badge-muted">{peer.data.stageLabel}</span>
+                </div>
+                <strong style="font-size:0.87rem;color:var(--text-primary);line-height:1.4;">{peer.data.title}</strong>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  )}
+
+  <!-- 1. 产品定位与发展背景 -->
+  <section class="scope-card scope-prose" id="positioning-bg">
+    <h2>一、产品定位与发展背景</h2>
+    <p><strong>核心定位：</strong>{tool.positioning}</p>
+    <p><strong>演进背景：</strong>{tool.background}</p>
+  </section>
+
+  <!-- 2. 核心功能介绍 -->
+  <section class="scope-card" id="core-features">
+    <div class="section-head">
+      <h2 class="section-title">二、{tool.name} 核心功能介绍</h2>
+      <span class="badge badge-iepl">{tool.coreFeatures.length} 项主力能力</span>
+    </div>
+    <div class="home-grid-2">
+      {tool.coreFeatures.map((feat, idx) => (
+        <div class="scope-card scope-card-compact" style="background:var(--surface-subtle);">
+          <strong style="display:block;margin-bottom:6px;color:var(--brand-cobalt);">
+            {idx + 1}. {feat.title}
+          </strong>
+          <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">{feat.detail}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 3. 主要使用场景 -->
+  <section class="scope-card" id="use-cases">
+    <div class="section-head">
+      <h2 class="section-title">三、主要使用场景</h2>
+      <span class="badge badge-muted">{tool.useCases.length} 类高频落地场景</span>
+    </div>
+    <div class="home-grid-2">
+      {tool.useCases.map((uc) => (
+        <div class="scope-card scope-card-compact">
+          <strong style="display:block;margin-bottom:6px;color:var(--surface-dark);">{uc.scenario}</strong>
+          <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">{uc.detail}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4 & 5. 注册与安装方法 + 新手操作教程 -->
+  <section class="scope-card scope-prose" id="registration-install">
+    <h2>四、注册与安装方法</h2>
+    <ol>
+      {tool.registrationSteps.map((step) => (
+        <li>{step}</li>
+      ))}
+    </ol>
+
+    <h2 id="beginner-tutorial">五、新手操作教程</h2>
+    <div class="home-grid-2" style="margin-top:12px;">
+      {tool.beginnerTutorial.map((tut) => (
+        <div class="scope-card scope-card-compact" style="background:var(--surface-subtle);">
+          <strong style="display:block;margin-bottom:5px;color:var(--brand-cobalt);">{tut.step}</strong>
+          <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">{tut.detail}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 6 & 7. 进阶功能使用 + 实际工作流程 -->
+  <section class="scope-card scope-prose" id="advanced-features">
+    <h2>六、进阶功能使用</h2>
+    <div class="home-grid-2" style="margin-top:10px;">
+      {tool.advancedFeatures.map((adv) => (
+        <div class="scope-card scope-card-compact">
+          <strong style="display:block;margin-bottom:5px;color:var(--surface-dark);">{adv.title}</strong>
+          <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">{adv.detail}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2 id="workflow-guide">七、实际工作流程示范</h2>
+    <div class="scope-table-wrap" style="margin-top:10px;">
+      <table class="scope-table">
+        <thead>
+          <tr>
+            <th style="width:180px;">流程阶段</th>
+            <th>执行动作与输出规范</th>
+          </tr>
+        </thead>
+        <tbody>
+          {tool.workflow.map((wf) => (
+            <tr>
+              <td><strong>{wf.stage}</strong></td>
+              <td>{wf.action}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 8. 免费与付费方案对比 -->
+  <section class="scope-card" id="pricing-compare">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">八、免费与付费方案对比（以官方实时页面为准）</h2>
+        <p class="section-sub">{tool.pricing.pricingNote}</p>
+      </div>
+      <a href={tool.pricing.pricingUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+        官方定价页
+        <NavIcon name="external" size={12} />
+      </a>
+    </div>
+    <div class="scope-table-wrap">
+      <table class="scope-table">
+        <thead>
+          <tr>
+            <th style="width:180px;">方案名称</th>
+            <th style="width:180px;">参考定价</th>
+            <th>核心权益与配额说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>免费方案 (Free)</strong></td>
+            <td class="mono">$0</td>
+            <td>{tool.pricing.freeTier}</td>
+          </tr>
+          {tool.pricing.paidPlans.map((plan) => (
+            <tr>
+              <td><strong>{plan.plan}</strong></td>
+              <td class="price-cell">{plan.price}</td>
+              <td>{plan.highlights}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:10px;">{pricingDisclaimer}</p>
+  </section>
+
+  <!-- 9. 支持平台、系统要求与使用条件 -->
+  <section class="scope-card" id="platform-requirements">
+    <h2 class="section-title" style="margin-bottom:12px;">九、支持平台、系统要求与使用条件</h2>
+    <div class="scope-table-wrap">
+      <table class="scope-table">
+        <tbody>
+          <tr>
+            <th style="width:170px;background:var(--surface-subtle);">所属品牌与分类</th>
+            <td>{tool.brand} · <a href={`/ai-tools/category/${tool.categoryId}`}>{tool.categoryName}</a></td>
+          </tr>
+          <tr>
+            <th style="background:var(--surface-subtle);">支持平台</th>
+            <td>
+              <div class="badge-row">
+                {tool.platforms.map((p) => (
+                  <span class="badge badge-vless">{p}</span>
+                ))}
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th style="background:var(--surface-subtle);">系统与环境要求</th>
+            <td>{tool.systemRequirements}</td>
+          </tr>
+          <tr>
+            <th style="background:var(--surface-subtle);">前置使用条件</th>
+            <td>
+              <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;">
+                {tool.requirements.map((req) => (
+                  <li>{req}</li>
+                ))}
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 10. 优缺点与使用限制 -->
+  <section class="scope-card" id="pros-cons-limits">
+    <h2 class="section-title" style="margin-bottom:12px;">十、优缺点评估与使用限制</h2>
+    <div class="home-grid-2">
+      <div class="scope-card scope-card-compact" style="background:var(--surface-subtle);">
+        <strong style="display:block;margin-bottom:8px;color:var(--brand-primary);">核心优势</strong>
+        <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:0.87rem;">
+          {tool.pros.map((p) => (
+            <li>{p}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="scope-card scope-card-compact" style="background:var(--surface-subtle);">
+        <strong style="display:block;margin-bottom:8px;color:var(--brand-copper);">不足与局限</strong>
+        <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:0.87rem;">
+          {tool.cons.map((c) => (
+            <li>{c}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="disclosure-box" style="margin-top:14px;">
+      <strong>使用限制与网络合规提示</strong>
+      <ul style="margin:4px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;">
+        {tool.limitations.map((lim) => (
+          <li>{lim}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 11. 常见问题 -->
+  <section class="scope-card" id="tool-faq">
+    <h2 class="section-title" style="margin-bottom:12px;">十一、{tool.name} 常见问题 FAQ</h2>
+    <div class="faq-grid">
+      {tool.faqs.map((faq, idx) => (
+        <article class="faq-item">
+          <h3>{idx + 1}. {faq.question}</h3>
+          <p>{faq.answer}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 12. 同类产品对比 -->
+  <section class="scope-card" id="tool-comparisons">
+    <h2 class="section-title" style="margin-bottom:12px;">十二、同类产品横向对比</h2>
+    <div class="home-grid-2">
+      {tool.comparisons.map((cmp) => {
+        const compArt = comparisonArticleMap.get(cmp.targetSlug);
+        return (
+          <article class="scope-card scope-card-compact" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:var(--surface-subtle);">
+            <div>
+              <strong style="display:block;margin-bottom:6px;color:var(--text-primary);">
+                {tool.name} vs {cmp.targetName}
+              </strong>
+              <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">{cmp.summary}</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <a href={`/ai-tools/${cmp.targetSlug}`} class="btn btn-secondary btn-sm">
+                查看 {cmp.targetName} 详情页 →
+              </a>
+              {compArt && (
+                <a href={`/ai-tools/articles/${compArt.data.slug}`} class="btn btn-secondary btn-sm">
+                  {cmp.targetName} {compArt.data.stageLabel}文章
+                </a>
+              )}
+              {ownAdvancedArticle && (
+                <a href={`/ai-tools/articles/${ownAdvancedArticle.data.slug}`} class="btn btn-secondary btn-sm">
+                  {tool.name} 对比/进阶文
+                </a>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+    {sameCategoryOthers.length > 0 && (
+      <div style="margin-top:14px;">
+        <strong style="display:block;font-size:0.88rem;color:var(--text-primary);margin-bottom:8px;">同分类（{tool.categoryName}）其他 AI 工具直达</strong>
+        <div class="home-grid-2">
+          {sameCategoryOthers.map((other) => (
+            <a href={other.href} class="article-compact-card" style="background:var(--surface-card);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <strong style="color:var(--brand-cobalt);font-size:0.93rem;">{other.name} →</strong>
+                <span class="badge badge-muted">{other.brand}</span>
+              </div>
+              <span class="line-clamp-2" style="font-size:0.81rem;color:var(--text-secondary);">{other.positioning}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+  </section>
+
+  <!-- 13. 官方资料及参考来源 -->
+  <section class="scope-card" id="official-sources">
+    <h2 class="section-title" style="margin-bottom:10px;">十三、官方资料与参考来源</h2>
+    <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:0.88rem;">
+      {tool.officialSources.map((src) => (
+        <li>
+          <a href={src.url} target="_blank" rel="noopener noreferrer">{src.label}</a>
+          <span class="mono" style="margin-left:8px;font-size:0.78rem;color:var(--text-muted);">{src.url}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 14. 相关文章推荐与接入参考 -->
+  <section class="scope-card tech-topic-card" id="related-articles">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">十四、相关文章推荐与稳定网络接入参考</h2>
+        <p class="section-sub">掌握 DNS 防泄漏、规则集固定落地与专线节点选型，保障 {tool.name} 长会话可用性。</p>
+      </div>
+      <a href="/ai-tools" class="btn btn-secondary btn-sm">全部 AI 工具</a>
+    </div>
+    <div class="home-grid-3">
+      {relatedArticles.map((art) => (
+        <a href={art.href} class="article-compact-card" style="background:var(--surface-card);">
+          <span class="badge badge-iepl" style="width:fit-content;">{art.category}</span>
+          <strong style="color:var(--brand-cobalt);font-size:0.93rem;">{art.title}</strong>
+          <span style="font-size:0.81rem;color:var(--text-secondary);">{art.summary}</span>
+        </a>
+      ))}
+    </div>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border-hairline);">
+      <strong style="display:block;font-size:0.88rem;color:var(--text-primary);margin-bottom:8px;">AI 网络连接与客户端配置知识</strong>
+      <div class="home-grid-2">
+        {clientTutorials.map((ct) => (
+          <a href={ct.href} class="article-compact-card" style="background:var(--surface-card);">
+            <span class="badge badge-vless" style="width:fit-content;">{ct.os} 客户端</span>
+            <strong style="font-size:0.88rem;color:var(--text-primary);">{ct.title} →</strong>
+          </a>
+        ))}
+        <a href="/tech/vless-reality" class="article-compact-card" style="background:var(--surface-card);">
+          <span class="badge badge-iepl" style="width:fit-content;">传输协议</span>
+          <strong style="font-size:0.88rem;color:var(--text-primary);">VLESS 与 Reality 抗干扰连接机制解析 →</strong>
+        </a>
+        <a href="/troubleshooting" class="article-compact-card" style="background:var(--surface-card);">
+          <span class="badge badge-muted" style="width:fit-content;">排障指南</span>
+          <strong style="font-size:0.88rem;color:var(--text-primary);">AI 工具连接超时、断流与 DNS 故障排查手册 →</strong>
+        </a>
+      </div>
+    </div>
+    {flagship && (
+      <div class="callout" style="margin-top:14px;border-left:4px solid #b77a4d;">
+        <strong>商业推广参考 · 第三方独立网络服务（#{String(flagship.rank).padStart(2, '0')} {flagship.name}）</strong>
+        <span>
+          在具备本地客户端分流规则的前提下，如需为 {tool.name} 配置稳定的跨境网络出口，可参考
+          <a href={flagship.detailPath}>{flagship.name}品牌档案</a>（{flagship.startingPriceText} · {flagship.lineType} · {flagship.protocol}），或通过本站内部通道
+          <a href={flagship.goPath} target="_blank" rel="sponsored nofollow noopener noreferrer">前往第三方服务官网（302）</a>
+          核验详情。说明：{flagship.name}为独立第三方网络传输服务，并非 {tool.name} 官方合作伙伴或官方服务，此入口包含商业推广合作关系，详情请参阅
+          <a href="/affiliate-disclosure">商业推广声明</a>。
+        </span>
+      </div>
+    )}
+  </section>
+</BaseLayout>

@@ -1,0 +1,334 @@
+---
+import {
+  getAllServices,
+  getArticles,
+  getBudgetServices,
+  getServiceBySlug,
+  getServicesByLineKeyword,
+  getServicesWithCoupon,
+  getSiteMetrics,
+  getTopServices,
+} from '@lib/data';
+
+export interface TocItem {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  context?: 'home' | 'default' | 'service' | 'iepl' | 'iplc' | 'pricing' | 'budget';
+  activeSlug?: string;
+  toc?: TocItem[];
+}
+
+const { context = 'default', activeSlug, toc = [] } = Astro.props;
+const metrics = getSiteMetrics();
+const allServices = getAllServices();
+const activeService = activeSlug ? getServiceBySlug(activeSlug) : undefined;
+const flagshipLead = getServiceBySlug('shandianshu');
+const topServices = getTopServices(context === 'home' ? 6 : 5);
+const couponServices = getServicesWithCoupon().slice(0, 6);
+
+const allArticles = getArticles();
+const featuredTech = allArticles.filter((a: any) => a.type === 'tech').slice(0, context === 'home' ? 3 : 4);
+const featuredTutorials = allArticles.filter((a: any) => a.type === 'tutorial').slice(0, context === 'home' ? 2 : 4);
+const budgetArticles = allArticles.filter((a: any) => a.type === 'budget-topic');
+const techCount = allArticles.filter((a: any) => a.type === 'tech').length;
+const tutorialCount = allArticles.filter((a: any) => a.type === 'tutorial').length;
+const aiArticleCount = allArticles.filter((a: any) => a.type === 'ai-article').length;
+const budgetCount = budgetArticles.length;
+const hotSearchPicks = [
+  { title: '免费机场怎么选？2027 安全与限制排查', href: '/free-airport-guide-2027', tag: '免费机场' },
+  { title: '一元机场真的靠谱吗？续费与线路核查', href: '/one-yuan-airport-guide', tag: '一元机场' },
+  { title: '一分机场是什么？超低价机制与防坑清单', href: '/one-cent-airport-guide', tag: '一分机场' },
+  { title: '便宜机场怎么挑选？8–15 元专线指南', href: '/cheap-airport-guide-2027', tag: '便宜机场' },
+  { title: 'IEPL 与 IPLC 专线底层架构差异对照', href: '/tech/articles/iepl-vs-iplc-differences', tag: '专线对比' },
+];
+
+const contextServices =
+  context === 'iepl'
+    ? getServicesByLineKeyword('IEPL').slice(0, 6)
+    : context === 'iplc'
+      ? getServicesByLineKeyword('IPLC').slice(0, 6)
+      : context === 'pricing'
+        ? getBudgetServices(15).slice(0, 6)
+        : topServices;
+
+const contextTitle =
+  context === 'iepl'
+    ? 'IEPL 专线服务索引'
+    : context === 'iplc'
+      ? 'IPLC 专线服务索引'
+      : context === 'pricing'
+        ? '15元内性价比通道'
+        : '固定排名 Top 5 观测';
+
+const neighboringServices = activeService
+  ? allServices.filter(
+      (s) => s.slug !== activeService.slug && Math.abs(s.rank - activeService.rank) <= 2
+    )
+  : [];
+---
+
+<aside class="right-rail" aria-label="右侧动态关联内容">
+  {toc.length > 0 && (
+    <section class="rail-widget">
+      <div class="rail-widget-title">
+        <span>本页结构目录</span>
+        <span class="badge badge-muted mono">TOC</span>
+      </div>
+      <ul class="rail-list">
+        {toc.map((item) => (
+          <li>
+            <a class="rail-toc-link" href={`#${item.id}`}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {activeService ? (
+    <section class="rail-widget">
+      <div class="rail-widget-title">
+        <span>直达档案与测评</span>
+        <span class="badge badge-rank-top mono">#{String(activeService.rank).padStart(2, '0')}</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:0.84rem;">
+        <div><strong>{activeService.name}</strong> · {activeService.startingPriceText}</div>
+        <div style="color:var(--text-muted);">线路：{activeService.lineType} · {activeService.protocol}</div>
+        <div>
+          优惠码：
+          {activeService.couponStatus === 'available' && activeService.couponCode ? (
+            <button
+              type="button"
+              class="btn-copy"
+              data-copy-code={activeService.couponCode}
+              title="点击复制优惠码"
+            >
+              {activeService.couponCode}
+            </button>
+          ) : (
+            <span class="badge badge-muted">{activeService.couponLabel}</span>
+          )}
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
+          <a
+            href={activeService.goPath}
+            target="_blank"
+            rel="sponsored nofollow noopener noreferrer"
+            class="btn btn-primary btn-sm"
+            aria-label={`查看 ${activeService.name} 官网`}
+          >
+            查看官网
+          </a>
+          <a href={activeService.detailPath} class="btn btn-secondary btn-sm">档案</a>
+          <a href={`/reviews/${activeService.slug}`} class="btn btn-secondary btn-sm">测评</a>
+        </div>
+        <div style="font-size:0.73rem;color:var(--text-muted);">
+          商业推广入口（302 直达）· 见 <a href="/affiliate-disclosure">商业推广声明</a>
+        </div>
+      </div>
+    </section>
+  ) : (
+    flagshipLead && (
+      <section class="rail-widget" style="border-color:#dfc6ae;border-top:3px solid #b77a4d;background:linear-gradient(180deg,#faf6ee 0%,#fffefa 100%);">
+        <div class="rail-widget-title">
+          <span>主推观测对象</span>
+          <span class="badge badge-rank-top mono">#01</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:7px;font-size:0.83rem;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <strong>{flagshipLead.name}</strong>
+            <span class="mono" style="font-weight:700;">{flagshipLead.startingPriceText}</span>
+          </div>
+          <div style="color:var(--text-secondary);">
+            {flagshipLead.lineType} · {flagshipLead.protocol}
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <span style="color:var(--text-muted);">优惠码</span>
+            <button type="button" class="btn-copy" data-copy-code={flagshipLead.couponCode || 'sd88'}>
+              {flagshipLead.couponCode}
+            </button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
+            <a href={flagshipLead.goPath} target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-primary btn-sm" aria-label={`立即体验 ${flagshipLead.name}`}>立即体验</a>
+            <a href={flagshipLead.detailPath} class="btn btn-secondary btn-sm">档案</a>
+            <a href={`/reviews/${flagshipLead.slug}`} class="btn btn-secondary btn-sm">测评</a>
+          </div>
+          <div style="font-size:0.73rem;color:var(--text-muted);">
+            商业推广入口（302 直达）· 见 <a href="/affiliate-disclosure">商业推广声明</a>
+          </div>
+        </div>
+      </section>
+    )
+  )}
+
+  {activeService && neighboringServices.length > 0 ? (
+    <section class="rail-widget">
+      <div class="rail-widget-title">
+        <span>邻近固定排名品牌</span>
+        <a href="/services" style="font-size:0.75rem;">榜单</a>
+      </div>
+      <ul class="rail-list">
+        {neighboringServices.map((svc) => (
+          <li class="rail-service-row">
+            <div class="rail-service-left">
+              <span class="badge badge-rank">#{String(svc.rank).padStart(2, '0')}</span>
+              <a href={svc.detailPath} class="rail-service-name">{svc.name}</a>
+            </div>
+            <div style="display:flex;gap:5px;align-items:center;">
+              <span class="mono" style="font-size:0.75rem;color:var(--text-muted);">{svc.startingPriceText}</span>
+              <a href={`/reviews/${svc.slug}`} style="font-size:0.74rem;">测评</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ) : (
+    <section class="rail-widget">
+      <div class="rail-widget-title">
+        <span>{contextTitle}</span>
+        <a href="/services" style="font-size:0.75rem;">全部 23 家</a>
+      </div>
+      <ul class="rail-list">
+        {contextServices.map((svc) => (
+          <li class="rail-service-row">
+            <div class="rail-service-left">
+              <span class={`badge ${svc.rank <= 2 ? 'badge-rank-top' : 'badge-rank'}`}>
+                #{String(svc.rank).padStart(2, '0')}
+              </span>
+              <a href={svc.detailPath} class="rail-service-name">{svc.name}</a>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              <span class="mono" style="font-size:0.75rem;color:var(--text-muted);">
+                {svc.startingPriceText}
+              </span>
+              <a
+                href={svc.goPath}
+                target="_blank"
+                rel="sponsored nofollow noopener noreferrer"
+                class="btn btn-secondary btn-sm"
+                style="padding:2px 7px;font-size:0.72rem;"
+                aria-label={`查看 ${svc.name} 官网`}
+              >
+                查看官网
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {(context === 'budget' || context === 'pricing') && budgetArticles.length > 0 && (
+    <section class="rail-widget">
+      <div class="rail-widget-title">
+        <span>相关免费与低价专题</span>
+        <a href="/pricing#budget-topics-hub" style="font-size:0.75rem;">4 大专题</a>
+      </div>
+      <ul class="rail-list">
+        {budgetArticles.map((art: any) => (
+          <li>
+            <a href={art.href} class="rail-toc-link" style="font-weight:500;">
+              <span style="color:var(--brand-primary);font-size:0.76rem;">[{art.category}]</span> {art.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {(context === 'budget' || context === 'pricing' || context === 'default') && (
+    <section class="rail-widget">
+      <div class="rail-widget-title">
+        <span>热门搜索文章入口</span>
+        <a href="/hot-search" style="font-size:0.75rem;">站内检索</a>
+      </div>
+      <ul class="rail-list">
+        {hotSearchPicks.map((item) => (
+          <li>
+            <a href={item.href} class="rail-toc-link" style="font-weight:500;">
+              <span class="badge badge-muted" style="margin-right:5px;padding:1px 6px;font-size:0.7rem;">{item.tag}</span>
+              {item.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {featuredTech.length > 0 && (
+    <section class="rail-widget">
+      <div class="rail-widget-title">
+        <span>核心技术深度文库</span>
+        <a href="/articles" style="font-size:0.75rem;">全部</a>
+      </div>
+      <ul class="rail-list">
+        {featuredTech.map((art: any) => (
+          <li>
+            <a href={art.href} class="rail-toc-link" style="font-weight:500;">{art.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {featuredTutorials.length > 0 && (
+    <section class="rail-widget">
+      <div class="rail-widget-title">
+        <span>客户端实操教程</span>
+        <a href="/tutorials" style="font-size:0.75rem;">6 大系统</a>
+      </div>
+      <ul class="rail-list">
+        {featuredTutorials.map((tut: any) => (
+          <li>
+            <a href={tut.href} class="rail-toc-link" style="font-weight:500;">{tut.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {context !== 'home' && (
+    <section class="rail-widget">
+      <div class="rail-widget-title">
+        <span>可用优惠码速查</span>
+        <span class="badge badge-iepl mono">{metrics.couponAvailableCount} 家</span>
+      </div>
+      <ul class="rail-list">
+        {couponServices.map((svc) => (
+          <li class="rail-service-row">
+            <a href={svc.detailPath} class="rail-service-name" style="font-size:0.81rem;">
+              #{String(svc.rank).padStart(2, '0')} {svc.name}
+            </a>
+            <button
+              type="button"
+              class="btn-copy"
+              data-copy-code={svc.couponCode}
+              title={`复制 ${svc.name} 优惠码`}
+            >
+              {svc.couponCode}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="rail-widget">
+    <div class="rail-widget-title">
+      <span>本地内容索引状态</span>
+      <span class="badge badge-iplc mono">SYNCED</span>
+    </div>
+    <div style="font-size:0.79rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:5px;">
+      <div>品牌档案：<strong class="mono">{metrics.totalServices}</strong> 家 · 独立测评：<strong class="mono">{metrics.totalServices}</strong> 篇</div>
+      <div>技术长文：<strong class="mono">{techCount}</strong> 篇 · 客户端教程：<strong class="mono">{tutorialCount}</strong> 篇</div>
+      <div>AI 工具文库：<strong class="mono">{aiArticleCount}</strong> 篇 · 低价专题：<strong class="mono">{budgetCount}</strong> 篇</div>
+      <div>索引文章总计：<strong class="mono">{metrics.articleCount}</strong> 篇 · 起步：<strong class="mono">{metrics.minPrice}元</strong></div>
+      <div style="margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="/hot-search" class="btn btn-secondary btn-sm">站内检索</a>
+        <a href="/articles" class="btn btn-secondary btn-sm">文库目录</a>
+      </div>
+    </div>
+  </section>
+</aside>

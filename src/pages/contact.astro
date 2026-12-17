@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="联系方式"
+  description="联系机场 Scope 团队：用于资料勘误、优惠码失效反馈、技术文章建议及商业合规沟通。"
+  currentPath="/contact"
+>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <span>联系方式</span>
+    </nav>
+    <h1>联系方式与勘误反馈</h1>
+    <p class="page-lead">
+      若您发现 23 家机场档案中的价格、优惠码或官方入口存在变更，或对技术专题与客户端教程有修订建议，欢迎通过以下渠道联系。
+    </p>
+  </header>
+
+  <section class="scope-card scope-prose">
+    <h2>官方联系渠道</h2>
+    <ul>
+      <li><strong>官方网站</strong>：<a href="https://jichangscope.homes">https://jichangscope.homes</a></li>
+      <li><strong>联系邮箱</strong>：<code>contact@jichangscope.homes</code></li>
+      <li><strong>适用沟通事项</strong>：品牌资料更新勘误、<code>/go/</code> 跳转异常报告、技术文档引用纠错、商业推广规范问询。</li>
+    </ul>
+    <h2>提交勘误前建议核对</h2>
+    <p>
+      为提高核查效率，来信反馈品牌资料变更时，请尽量附带对应档案页面路径（如 <code>/services/&lt;slug&gt;</code>）、变动字段说明及可公开验证的变更截图或官方公告说明。涉及未提供项补充时，本站仅收录可核验的客观事实字段。
+    </p>
+  </section>
+</BaseLayout>

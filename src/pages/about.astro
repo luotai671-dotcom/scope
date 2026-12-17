@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getSiteInfo, getSiteMetrics } from '@lib/data';
+
+const site = getSiteInfo();
+const metrics = getSiteMetrics();
+---
+
+<BaseLayout
+  title="关于本站"
+  description="了解机场 Scope（Jichang Scope）的创立定位、统一数据源架构、23家机场固定排序规则与零虚构编辑准则。"
+  currentPath="/about"
+>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <span>关于本站</span>
+    </nav>
+    <h1>关于 {site.brandCn}（{site.brandEn}）</h1>
+    <p class="page-lead">
+      机场 Scope（<code>{site.domain}</code>）是一个专注于跨境传输线路架构观察、机场公开资料归档、VLESS 协议解析及全平台客户端工程配置教程的独立信息站。
+    </p>
+  </header>
+
+  <section class="scope-card scope-prose">
+    <h2>网站定位与核心理念</h2>
+    <p>
+      面对市场上大量参数模糊、模板化吹捧与缺少技术边界说明的导航站点，机场 Scope 选择以“可核验基线数据 + 原创底层技术解释”作为核心框架。站内所有品牌价格、线路标注、协议、优惠码与官方直达入口统一由单一数据源维护，杜绝同一品牌在不同页面出现互相矛盾的数字。
+    </p>
+    <h2>核心栏目结构</h2>
+    <ul>
+      <li><strong>23 家独立品牌档案与独立测评</strong>：按永久固定排名整理 {metrics.totalServices} 家品牌公开参数，并分别撰写档案说明与独立测评分析。</li>
+      <li><strong>16 篇深度技术专题</strong>：涵盖 IEPL、IPLC、VLESS、Reality、XTLS-Vision、Mihomo/Xray-core/sing-box 内核、TCP BBR、RTT 延迟、DNS 分流及排障 SOP。</li>
+      <li><strong>12 篇全平台客户端教程</strong>：按 Windows、macOS、Linux、iOS、Android 与 iPadOS 的系统网络架构差异独立编写，如实区分桌面 TUN 与移动端系统扩展机制。</li>
+    </ul>
+    <h2>关联页面入口</h2>
+    <p>
+      欢迎进一步查阅本站的 <a href="/review-policy">评测标准</a>、<a href="/affiliate-disclosure">商业推广声明</a>、<a href="/services">23 家机场档案</a> 与 <a href="/tutorials">全平台软件教程</a>。
+    </p>
+  </section>
+</BaseLayout>

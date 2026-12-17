@@ -1,0 +1,137 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ServiceTable from '@components/ServiceTable.astro';
+import { getAllServices, getSiteMetrics } from '@lib/data';
+
+const allServices = getAllServices();
+const metrics = getSiteMetrics();
+
+const tier10 = allServices.filter((s) => s.startingPrice <= 10);
+const tier15_18 = allServices.filter((s) => s.startingPrice >= 15 && s.startingPrice <= 18);
+const tier20_24 = allServices.filter((s) => s.startingPrice >= 20 && s.startingPrice <= 24);
+const tier25Plus = allServices.filter((s) => s.startingPrice >= 25);
+
+const budgetDocs = await getCollection('budgetTopics');
+const topicGroups = [
+  { id: 'free', name: '一、免费机场专题', docs: budgetDocs.filter((d) => d.data.topicId === 'free').sort((a, b) => a.data.articleOrder - b.data.articleOrder) },
+  { id: 'one-yuan', name: '二、一元机场专题', docs: budgetDocs.filter((d) => d.data.topicId === 'one-yuan').sort((a, b) => a.data.articleOrder - b.data.articleOrder) },
+  { id: 'one-cent', name: '三、一分机场专题', docs: budgetDocs.filter((d) => d.data.topicId === 'one-cent').sort((a, b) => a.data.articleOrder - b.data.articleOrder) },
+  { id: 'cheap', name: '四、便宜机场专题', docs: budgetDocs.filter((d) => d.data.topicId === 'cheap').sort((a, b) => a.data.articleOrder - b.data.articleOrder) },
+];
+
+const toc = [
+  { id: 'price-tiers', label: '月付起步价格梯度' },
+  { id: 'price-matrix', label: '23 家价格与优惠码矩阵' },
+  { id: 'budget-topics-hub', label: `低价与免费专题（${budgetDocs.length} 篇）` },
+];
+---
+
+<BaseLayout
+  title="机场价格对比"
+  description="23 家机场月付起步价格与优惠码对比矩阵，涵盖 8 元至 30 元档位，实时读取统一数据源。"
+  currentPath="/pricing"
+  railContext="pricing"
+  toc={toc}
+>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <span>机场价格对比</span>
+    </nav>
+    <h1>机场价格与优惠码对比</h1>
+    <p class="page-lead">
+      所有 23 家机场月付起步价格区间为 <strong>{metrics.minPrice} 元/月 — {metrics.maxPrice} 元/月</strong>，其中 {metrics.couponAvailableCount} 家提供可用优惠码。
+    </p>
+  </header>
+
+  <section class="metrics-grid" id="price-tiers">
+    <div class="metric-tile">
+      <span class="metric-label">8 - 10 元入门档</span>
+      <span class="metric-value">{tier10.length} 家</span>
+      <span class="metric-note">含 4 家 8元档 + 1 家 10元档</span>
+    </div>
+    <div class="metric-tile">
+      <span class="metric-label">15 - 18 元中端档</span>
+      <span class="metric-value">{tier15_18.length} 家</span>
+      <span class="metric-note">IEPL 与 IPLC 均覆盖</span>
+    </div>
+    <div class="metric-tile">
+      <span class="metric-label">20 - 24 元进阶档</span>
+      <span class="metric-value">{tier20_24.length} 家</span>
+      <span class="metric-note">以 IPLC 专线与 IEPL 为主</span>
+    </div>
+    <div class="metric-tile">
+      <span class="metric-label">25 - 30 元高阶档</span>
+      <span class="metric-value">{tier25Plus.length} 家</span>
+      <span class="metric-note">最高起步 30 元/月</span>
+    </div>
+  </section>
+
+  <section class="scope-card" id="price-matrix">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">23 家价格对比矩阵</h2>
+        <p class="section-sub">默认按永久固定排名展示；可切换按价格升序/降序重排，同时保留原始固定排名徽章。</p>
+      </div>
+      <div class="filter-chips" id="price-sort-chips">
+        <button type="button" class="filter-chip is-active" data-sort="rank">固定排名顺序</button>
+        <button type="button" class="filter-chip" data-sort="asc">价格从低到高</button>
+        <button type="button" class="filter-chip" data-sort="desc">价格从高到低</button>
+      </div>
+    </div>
+
+    <ServiceTable services={allServices} tableId="pricing-table" />
+  </section>
+
+  <section class="scope-card tech-topic-card" id="budget-topics-hub">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">免费机场、一元机场、一分机场与便宜机场四大专题（{budgetDocs.length} 篇）</h2>
+        <p class="section-sub">针对预算敏感场景的系统研究：每篇均有独立英文语义 URL、成本案例与 3 组独立 FAQ。</p>
+      </div>
+      <a href="/buying-guide" class="btn btn-secondary btn-sm">完整购买指南 →</a>
+    </div>
+    <div class="home-grid-2">
+      {topicGroups.map((grp) => (
+        <article class="scope-card scope-card-compact" style="background:var(--surface-card);display:flex;flex-direction:column;gap:10px;">
+          <strong style="font-size:1rem;color:var(--brand-primary);">{grp.name}</strong>
+          {grp.docs.map((doc) => (
+            <a href={`/${doc.data.slug}`} class="article-compact-card" style="background:var(--surface-subtle);">
+              <strong style="font-size:0.9rem;color:var(--text-primary);line-height:1.4;">{doc.data.title} →</strong>
+              <span class="line-clamp-2" style="font-size:0.8rem;color:var(--text-secondary);">{doc.data.metaDescription}</span>
+            </a>
+          ))}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const chips = document.querySelectorAll('#price-sort-chips .filter-chip');
+      const tbody = document.querySelector('#pricing-table tbody');
+      if (!tbody) return;
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) { c.classList.remove('is-active'); });
+          chip.classList.add('is-active');
+          const mode = chip.getAttribute('data-sort') || 'rank';
+          const rows = Array.from(tbody.querySelectorAll('tr'));
+          rows.sort(function (a, b) {
+            const ra = Number(a.getAttribute('data-rank'));
+            const rb = Number(b.getAttribute('data-rank'));
+            const pa = Number(a.getAttribute('data-price'));
+            const pb = Number(b.getAttribute('data-price'));
+            if (mode === 'asc') return pa - pb || ra - rb;
+            if (mode === 'desc') return pb - pa || ra - rb;
+            return ra - rb;
+          });
+          rows.forEach(function (r) { tbody.appendChild(r); });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

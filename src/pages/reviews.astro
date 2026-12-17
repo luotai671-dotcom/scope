@@ -1,0 +1,125 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import NavIcon from '@components/NavIcon.astro';
+import { getAllServices, getLineBadgeClass, getSiteMetrics } from '@lib/data';
+
+const allServices = getAllServices();
+const metrics = getSiteMetrics();
+const reviews = await getCollection('reviews');
+const reviewMap = new Map(reviews.map((r) => [r.data.serviceId, r]));
+
+const toc = [
+  { id: 'disclosure-policy', label: '商业关系与客观性声明' },
+  { id: 'framework', label: '七维核查测评框架' },
+  { id: 'reviews-directory', label: '23 家机场独立测评索引' },
+];
+---
+
+<BaseLayout
+  title="机场测评"
+  description="机场 Scope 23 家机场独立测评栏目：每家均配备独立标题、摘要、URL、价格与线路分析及商业披露。"
+  currentPath="/reviews"
+  toc={toc}
+>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <span>机场测评</span>
+    </nav>
+    <h1>机场测评栏目（23 家独立测评全文）</h1>
+    <p class="page-lead">
+      全部 {metrics.totalServices} 家机场均已建立独立测评文章（URL 为 <code>/reviews/&lt;slug&gt;</code>），按永久固定顺位排列，结合原始价格、线路、VLESS 协议、客户端兼容与买前核查要点逐一剖析。
+    </p>
+  </header>
+
+  <section class="disclosure-box" id="disclosure-policy">
+    <strong>商业合作与反虚构原则披露</strong>
+    <span>
+      本站所有 <code>/go/&lt;slug&gt;</code> 跳转入口均由服务端私有配置托管商业推广归属，用户通过本站入口注册或购买时，本站可能获得服务商返佣收益。但这不会改变 23 家机场的永久固定排名顺序，亦不会使我们编造任何实测速度、延迟数值、节点数量或虚假第三方评价——未提供参数一律明确标注“未提供”或“待核实”。
+    </span>
+  </section>
+
+  <section class="scope-card" id="framework">
+    <h2 class="section-title" style="margin-bottom:12px;">七维独立核查测评框架</h2>
+    <div class="home-grid-3">
+      <div class="scope-card scope-card-compact">
+        <strong style="display:block;margin-bottom:6px;color:var(--brand-cobalt);">1. 计费与门槛核查</strong>
+        <p style="font-size:0.84rem;color:var(--text-secondary);">对比 8–30 元月付起步价、优惠码折扣边界及未提供周期说明的风险控制。</p>
+      </div>
+      <div class="scope-card scope-card-compact">
+        <strong style="display:block;margin-bottom:6px;color:var(--brand-cyan);">2. 线路、VLESS 与客户端</strong>
+        <p style="font-size:0.84rem;color:var(--text-secondary);">区分 IEPL、IPLC 专线与待核实线路，核对跨系统 VLESS 客户端接入方式。</p>
+      </div>
+      <div class="scope-card scope-card-compact">
+        <strong style="display:block;margin-bottom:6px;color:var(--brand-teal);">3. 资料可信边界</strong>
+        <p style="font-size:0.84rem;color:var(--text-secondary);">明确区分已核验录入字段与尚待下单实测核查的扩展指标，保持信息透明。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scope-card" id="reviews-directory">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">23 家机场独立测评目录</h2>
+        <p class="section-sub">点击每篇测评标题阅读完整长文，也可同步对比品牌档案或直达官网。</p>
+      </div>
+      <a href="/services" class="btn btn-secondary btn-sm">切换档案总表</a>
+    </div>
+
+    <div class="cards-grid">
+      {allServices.map((svc) => {
+        const rev = reviewMap.get(svc.id);
+        return (
+          <article class="service-card">
+            <div class="service-card-top">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                <span class={`badge ${svc.rank <= 2 ? 'badge-rank-top' : 'badge-rank'}`}>
+                  #{String(svc.rank).padStart(2, '0')}
+                </span>
+                <strong style="font-size:1rem;">{svc.name}</strong>
+              </div>
+              <span class="price-cell">{svc.startingPriceText}</span>
+            </div>
+
+            <h3 style="font-size:0.96rem;line-height:1.4;">
+              <a href={`/reviews/${svc.slug}`} style="color:var(--text-primary);">
+                {rev?.data.title || `${svc.name} 独立测评`}
+              </a>
+            </h3>
+
+            <p style="font-size:0.83rem;color:var(--text-secondary);line-height:1.55;">
+              {rev?.data.summary}
+            </p>
+
+            <div class="badge-row">
+              {svc.lineTags.map((tag) => (
+                <span class={`badge ${getLineBadgeClass(tag)}`}>{tag}</span>
+              ))}
+              <span class="badge badge-vless">{svc.protocol}</span>
+              {rev?.data.verdictTag && <span class="badge badge-muted">{rev.data.verdictTag}</span>}
+            </div>
+
+            <div class="service-card-actions">
+              <div style="display:flex;gap:6px;">
+                <a href={`/reviews/${svc.slug}`} class="btn btn-cyan btn-sm">读测评</a>
+                <a href={svc.detailPath} class="btn btn-secondary btn-sm">看档案</a>
+              </div>
+              <a
+                href={svc.goPath}
+                target="_blank"
+                rel="sponsored nofollow noopener noreferrer"
+                class="btn btn-primary btn-sm"
+                aria-label={`查看 ${svc.name} 官网`}
+              >
+                查看官网
+                <NavIcon name="external" size={12} />
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

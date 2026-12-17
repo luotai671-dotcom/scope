@@ -1,0 +1,144 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import NavIcon from '@components/NavIcon.astro';
+import { getAllServices, getLineBadgeClass, type ServiceItem } from '@lib/data';
+
+export async function getStaticPaths() {
+  const reviews = await getCollection('reviews');
+  const services = getAllServices();
+  const serviceMap = new Map(services.map((s) => [s.id, s]));
+
+  return reviews
+    .map((entry) => {
+      const service = serviceMap.get(entry.data.serviceId);
+      if (!service) return null;
+      return {
+        params: { slug: entry.data.slug },
+        props: { entry, service },
+      };
+    })
+    .filter(Boolean);
+}
+
+interface Props {
+  entry: Awaited<ReturnType<typeof getCollection<'reviews'>>>[number];
+  service: ServiceItem;
+}
+
+const { entry, service } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const allServices = getAllServices();
+const prevService = allServices.find((s) => s.rank === service.rank - 1);
+const nextService = allServices.find((s) => s.rank === service.rank + 1);
+
+const toc = [
+  { id: 'disclosure', label: '商业合作与资料边界披露' },
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, label: h.text })),
+];
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.summary}
+  currentPath={`/reviews/${entry.data.slug}`}
+  railContext="service"
+  activeSlug={service.slug}
+  toc={toc}
+  breadcrumbs={[
+    { name: '网站首页', href: '/' },
+    { name: '机场测评', href: '/reviews' },
+    { name: `${service.name} 测评`, href: `/reviews/${entry.data.slug}` },
+  ]}
+  articleSchema={{
+    type: 'Article',
+    headline: entry.data.title,
+    description: entry.data.summary,
+    datePublished: entry.data.publishedAt,
+    dateModified: entry.data.publishedAt,
+    section: '机场测评',
+    keywords: [service.name, service.lineType, service.protocol, entry.data.verdictTag],
+  }}
+>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <a href="/reviews">机场测评</a>
+      <span>/</span>
+      <span>{service.name} 测评</span>
+    </nav>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class={`badge ${service.rank <= 2 ? 'badge-rank-top' : 'badge-rank'}`}>
+          #{String(service.rank).padStart(2, '0')}
+        </span>
+        <span class="badge badge-iepl">{entry.data.verdictTag}</span>
+        <span class="mono" style="font-size:0.78rem;color:var(--text-muted);">{entry.data.publishedAt}</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href={service.detailPath} class="btn btn-secondary btn-sm">查看品牌档案</a>
+        <a
+          href={service.goPath}
+          target="_blank"
+          rel="sponsored nofollow noopener noreferrer"
+          class="btn btn-primary btn-sm"
+          aria-label={`查看 ${service.name} 官网`}
+        >
+          查看官网
+          <NavIcon name="external" size={12} />
+        </a>
+      </div>
+    </div>
+    <h1>{entry.data.title}</h1>
+    <p class="page-lead">{entry.data.summary}</p>
+    <div class="badge-row" style="margin-top:4px;">
+      <span class="badge badge-muted">起步价：{service.startingPriceText}</span>
+      {service.lineTags.map((tag) => (
+        <span class={`badge ${getLineBadgeClass(tag)}`}>{tag}</span>
+      ))}
+      <span class="badge badge-vless">{service.protocol}</span>
+      {service.couponStatus === 'available' && service.couponCode ? (
+        <button type="button" class="btn-copy" data-copy-code={service.couponCode}>
+          优惠码：{service.couponCode}
+        </button>
+      ) : (
+        <span class="badge badge-muted">优惠码：{service.couponLabel}</span>
+      )}
+    </div>
+  </header>
+
+  <section class="disclosure-box" id="disclosure">
+    <strong>商业合作与真实性披露（{service.name}）</strong>
+    <span>{entry.data.commercialDisclosure}</span>
+    <span style="font-size:0.82rem;">
+      分析切入角度：{entry.data.focusAngle}。本文严禁伪造测速截图、虚构延迟数值或编造用户评价，所有未披露工程参数均标明“待核实”。
+    </span>
+  </section>
+
+  <article class="scope-card scope-prose">
+    <Content />
+  </article>
+
+  <nav class="scope-card" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;" aria-label="相邻品牌测评导航">
+    <div>
+      {prevService ? (
+        <a href={`/reviews/${prevService.slug}`} class="btn btn-secondary btn-sm">
+          ← 上一篇测评：#{String(prevService.rank).padStart(2, '0')} {prevService.name}
+        </a>
+      ) : (
+        <a href="/reviews" class="btn btn-secondary btn-sm">← 返回测评总览</a>
+      )}
+    </div>
+    <div>
+      {nextService ? (
+        <a href={`/reviews/${nextService.slug}`} class="btn btn-secondary btn-sm">
+          下一篇测评：#{String(nextService.rank).padStart(2, '0')} {nextService.name} →
+        </a>
+      ) : (
+        <a href="/reviews" class="btn btn-secondary btn-sm">返回测评总览 →</a>
+      )}
+    </div>
+  </nav>
+</BaseLayout>

@@ -1,0 +1,250 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import siteIndexData from '@data/site-index.json';
+import { getSiteMetrics } from '@lib/data';
+
+const metrics = getSiteMetrics();
+const quickTags = ['闪电鼠', '大佬云', 'IEPL', 'IPLC', '免费机场', '一元机场', '一分机场', '便宜机场', 'ChatGPT', 'Claude', 'Cursor', 'VLESS', 'sd88'];
+const fallbackIndexJson = JSON.stringify({
+  services: siteIndexData.services.map((s) => ({
+    rank: s.rank,
+    name: s.name,
+    slug: s.slug,
+    lineType: s.lineType,
+    startingPriceText: s.startingPriceText,
+    couponCode: s.couponCode,
+    couponLabel: s.couponLabel,
+    protocol: s.protocol,
+    goPath: s.goPath,
+    detailPath: s.detailPath,
+  })),
+  navigation: siteIndexData.navigation.flatMap((g) => g.items),
+  articles: siteIndexData.articles,
+  aiCategories: siteIndexData.aiCategories || [],
+  aiTools: siteIndexData.aiTools || [],
+});
+---
+
+<BaseLayout
+  title="热门搜索"
+  description="机场 Scope 站内实时索引检索：快速查找 23 家机场档案、优惠码、专线类型、技术频道与软件教程。"
+  currentPath="/hot-search"
+>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <span>热门搜索</span>
+    </nav>
+    <h1>站内热门搜索与索引查询</h1>
+    <p class="page-lead">
+      直接检索本地同步索引 <code>/data/index.json</code>，覆盖全部 {metrics.totalServices} 家机场、{metrics.navigationCount} 个频道与 {metrics.articleCount} 篇索引文章。
+    </p>
+  </header>
+
+  <section class="scope-card">
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <input
+        type="search"
+        id="hot-search-input"
+        class="search-input"
+        style="width:100%;padding:11px 14px;font-size:0.95rem;"
+        placeholder="输入品牌名（如 闪电鼠）、优惠码（如 sd88）、线路（IEPL / IPLC）或教程关键字..."
+        aria-label="站内全局检索"
+      />
+      <div class="filter-chips" id="hot-search-tags">
+        {quickTags.map((tag) => (
+          <button type="button" class="filter-chip" data-tag={tag}>{tag}</button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="scope-card">
+    <div class="section-head">
+      <h2 class="section-title">检索结果</h2>
+      <span id="hot-search-count" class="badge badge-iepl mono">加载索引中...</span>
+    </div>
+    <div id="hot-search-results" style="display:flex;flex-direction:column;gap:10px;"></div>
+  </section>
+
+  <script type="application/json" id="scope-inline-index" set:html={fallbackIndexJson} />
+
+  <script is:inline>
+    (function () {
+      const input = document.getElementById('hot-search-input');
+      const countEl = document.getElementById('hot-search-count');
+      const resultsEl = document.getElementById('hot-search-results');
+      const tagButtons = document.querySelectorAll('#hot-search-tags .filter-chip');
+      let indexData = null;
+
+      function createEl(tag, attrs, text) {
+        const el = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+        }
+        if (text !== undefined) el.textContent = text;
+        return el;
+      }
+
+      function render(query) {
+        if (!indexData || !resultsEl || !countEl) return;
+        const q = (query || '').trim().toLowerCase();
+        resultsEl.innerHTML = '';
+
+        const matchedServices = indexData.services.filter(function (s) {
+          if (!q) return true;
+          return (
+            s.name.toLowerCase().includes(q) ||
+            s.slug.includes(q) ||
+            s.lineType.toLowerCase().includes(q) ||
+            s.startingPriceText.toLowerCase().includes(q) ||
+            (s.couponCode && s.couponCode.toLowerCase().includes(q)) ||
+            s.protocol.toLowerCase().includes(q)
+          );
+        });
+
+        const matchedNav = indexData.navigation.filter(function (n) {
+          if (!q) return false;
+          return n.label.toLowerCase().includes(q) || n.href.toLowerCase().includes(q);
+        });
+
+        const matchedArticles = indexData.articles.filter(function (a) {
+          if (!q) return true;
+          return (
+            a.title.toLowerCase().includes(q) ||
+            a.summary.toLowerCase().includes(q) ||
+            a.category.toLowerCase().includes(q)
+          );
+        });
+
+        const matchedAiTools = (indexData.aiTools || []).filter(function (t) {
+          if (!q) return true;
+          return (
+            t.name.toLowerCase().includes(q) ||
+            t.brand.toLowerCase().includes(q) ||
+            t.categoryName.toLowerCase().includes(q) ||
+            t.positioning.toLowerCase().includes(q)
+          );
+        });
+
+        const matchedAiCats = (indexData.aiCategories || []).filter(function (c) {
+          if (!q) return false;
+          return c.name.toLowerCase().includes(q) || c.summary.toLowerCase().includes(q);
+        });
+
+        const total = matchedServices.length + matchedNav.length + matchedArticles.length + matchedAiTools.length + matchedAiCats.length;
+        countEl.textContent = q ? '匹配 ' + total + ' 条' : '默认展示全部索引 (' + total + ')';
+
+        if (total === 0) {
+          resultsEl.appendChild(createEl('p', { style: 'color:var(--text-muted);font-size:0.9rem;' }, '未找到匹配的机场、AI 工具、频道或文章，请尝试更换关键词。'));
+          return;
+        }
+
+        matchedAiCats.forEach(function (c) {
+          const row = createEl('a', {
+            href: c.href,
+            style: 'display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:10px 13px;border:1px solid var(--border-hairline);border-radius:var(--radius-sm);color:var(--text-primary);background:var(--surface-subtle);'
+          });
+          row.appendChild(createEl('span', { style: 'font-weight:700;' }, 'AI 分类：' + c.name));
+          row.appendChild(createEl('span', { class: 'badge badge-iepl' }, (c.toolCount || 0) + ' 款工具'));
+          resultsEl.appendChild(row);
+        });
+
+        matchedAiTools.forEach(function (t) {
+          const row = createEl('a', {
+            href: t.href,
+            style: 'display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:10px 13px;border:1px solid var(--border-hairline);border-radius:var(--radius-sm);color:var(--text-primary);'
+          });
+          row.appendChild(createEl('span', { style: 'font-weight:600;' }, t.name + '（' + t.brand + '）'));
+          row.appendChild(createEl('span', { class: 'badge badge-vless' }, 'AI 工具 · ' + t.categoryName));
+          resultsEl.appendChild(row);
+        });
+
+        matchedServices.forEach(function (s) {
+          const row = createEl('div', {
+            style: 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border:1px solid var(--border-hairline);border-radius:var(--radius-sm);background:var(--surface-subtle);'
+          });
+          const left = createEl('div', { style: 'display:flex;flex-wrap:wrap;align-items:center;gap:8px;' });
+          left.appendChild(createEl('span', { class: 'badge badge-rank' }, '#' + String(s.rank).padStart(2, '0')));
+          left.appendChild(createEl('a', { href: s.detailPath, style: 'font-weight:700;color:var(--text-primary);' }, s.name));
+          left.appendChild(createEl('span', { class: 'badge badge-muted' }, s.startingPriceText));
+          left.appendChild(createEl('span', { class: 'badge badge-iepl' }, s.lineType));
+          left.appendChild(createEl('span', { class: 'badge badge-vless' }, '优惠码: ' + s.couponLabel));
+
+          const right = createEl('div', { style: 'display:flex;gap:6px;' });
+          right.appendChild(createEl('a', { href: s.detailPath, class: 'btn btn-secondary btn-sm' }, '档案'));
+          right.appendChild(createEl('a', { href: s.goPath, target: '_blank', rel: 'sponsored nofollow noopener noreferrer', class: 'btn btn-primary btn-sm' }, '查看官网'));
+          row.appendChild(left);
+          row.appendChild(right);
+          resultsEl.appendChild(row);
+        });
+
+        matchedNav.forEach(function (n) {
+          const row = createEl('a', {
+            href: n.href,
+            style: 'display:flex;justify-content:space-between;padding:10px 13px;border:1px solid var(--border-hairline);border-radius:var(--radius-sm);color:var(--text-primary);'
+          });
+          row.appendChild(createEl('span', { style: 'font-weight:600;' }, '频道：' + n.label));
+          row.appendChild(createEl('span', { class: 'mono', style: 'font-size:0.8rem;color:var(--brand-cyan);' }, n.href));
+          resultsEl.appendChild(row);
+        });
+
+        matchedArticles.forEach(function (a) {
+          const row = createEl('a', {
+            href: a.href,
+            style: 'display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:10px 13px;border:1px solid var(--border-hairline);border-radius:var(--radius-sm);color:var(--text-primary);'
+          });
+          row.appendChild(createEl('span', { style: 'font-weight:600;' }, a.title));
+          row.appendChild(createEl('span', { class: 'badge badge-muted' }, a.category));
+          resultsEl.appendChild(row);
+        });
+      }
+
+      function bootWithData(data) {
+        indexData = data;
+        const params = new URLSearchParams(window.location.search);
+        const initialQ = (params.get('q') || '').trim();
+        if (initialQ && input) input.value = initialQ;
+        render(initialQ);
+      }
+
+      if (window.location.protocol === 'file:') {
+        const inlineEl = document.getElementById('scope-inline-index');
+        if (inlineEl && inlineEl.textContent) {
+          try {
+            bootWithData(JSON.parse(inlineEl.textContent));
+          } catch (_) {}
+        }
+      } else {
+        fetch('/data/index.json')
+          .then(function (r) { return r.json(); })
+          .then(bootWithData)
+          .catch(function () {
+            const inlineEl = document.getElementById('scope-inline-index');
+            if (inlineEl && inlineEl.textContent) {
+              try {
+                bootWithData(JSON.parse(inlineEl.textContent));
+                return;
+              } catch (_) {}
+            }
+            if (countEl) countEl.textContent = '索引读取失败';
+          });
+      }
+
+      if (input) {
+        input.addEventListener('input', function () {
+          render(input.value);
+        });
+      }
+
+      tagButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const tag = btn.getAttribute('data-tag') || '';
+          if (input) input.value = tag;
+          render(tag);
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

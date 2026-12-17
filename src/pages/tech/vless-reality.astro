@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import ChannelTemplate from '@components/ChannelTemplate.astro';
+import { getTopServices } from '@lib/data';
+
+const topServices = getTopServices(7);
+const techArticles = (await getCollection('tech'))
+  .filter((t) => t.data.topicChannel === '/tech/vless-reality')
+  .sort((a, b) => a.data.readingOrder - b.data.readingOrder)
+  .map((t) => ({
+    href: `/tech/articles/${t.data.slug}`,
+    title: t.data.title,
+    summary: t.data.summary,
+    badge: t.data.category,
+  }));
+---
+
+<ChannelTemplate
+  title="VLESS 与 Reality"
+  description="VLESS 轻量级传输协议、Reality TLS 指纹伪装及 XTLS-Vision 流控机制深度专题。"
+  currentPath="/tech/vless-reality"
+  breadcrumbGroup="专线与网络技术"
+  breadcrumbGroupHref="/tech/iepl"
+  lead="VLESS 是 Xray-core 体系中的无状态轻量级代理传输协议，搭配 Reality 握手机制与 XTLS-Vision 流控后，可在保持高性能转发的同时增强抗探测能力。"
+  featuredArticles={techArticles}
+  featuredArticlesTitle="VLESS / Reality / XTLS-Vision 深度解析"
+  sections={[
+    {
+      id: 'vless-design',
+      heading: 'VLESS 协议的轻量帧结构',
+      paragraphs: [
+        '与依赖本地系统时间戳及重复加密层的传统协议不同，VLESS 本身不强制内嵌二次对称加密，而是把传输安全性交由底层 TLS 或专线通道承担，从而降低了客户端与边缘节点的 CPU 占用。',
+      ],
+      bullets: [
+        '协议头开销极低，利于移动设备省电与高带宽吞吐。',
+        '目前机场 Scope 收录的 23 家机场档案均标注支持 VLESS 协议。',
+      ],
+    },
+    {
+      id: 'reality-mechanism',
+      heading: 'Reality 握手与 XTLS-Vision 流控协同',
+      paragraphs: [
+        'Reality 通过把未授权探测流量透明回落到高信誉目标站点的真实 TLS 证书链，避免传统自签证书暴露特征；而 XTLS-Vision 通过对内层 TLS 握手阶段进行流控与随机长度填充，缓解 TLS-in-TLS 长度特征问题。',
+      ],
+    },
+  ]}
+  relatedServices={topServices}
+  relatedTitle="支持 VLESS 的核心机场代表（23/23 全覆盖）"
+/>

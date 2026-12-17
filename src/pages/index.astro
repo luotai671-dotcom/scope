@@ -1,0 +1,887 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandLogo from '@components/BrandLogo.astro';
+import NavIcon from '@components/NavIcon.astro';
+import ServiceCard from '@components/ServiceCard.astro';
+import ServiceTable from '@components/ServiceTable.astro';
+import siteIndexData from '@data/site-index.json';
+import { getAllAiCategories, getAllAiTools } from '@lib/ai-tools';
+import {
+  getAllServices,
+  getBudgetServices,
+  getOsDisplayName,
+  getRankingPolicy,
+  getServiceBySlug,
+  getSiteInfo,
+  getSiteMetrics,
+  getTopServices,
+} from '@lib/data';
+
+const site = getSiteInfo();
+const rankingPolicy = getRankingPolicy();
+const metrics = getSiteMetrics();
+const allServices = getAllServices();
+const top4 = getTopServices(4);
+const shandianshu = getServiceBySlug('shandianshu')!;
+const budgetPicks = getBudgetServices(10);
+const aiCategories = getAllAiCategories();
+const featuredAiTools = getAllAiTools().filter((t) =>
+  ['chatgpt', 'claude', 'gemini', 'perplexity', 'cursor', 'github-copilot', 'midjourney', 'notebooklm'].includes(t.slug)
+);
+
+const allTech = (await getCollection('tech')).sort((a, b) => a.data.readingOrder - b.data.readingOrder);
+const allTutorials = await getCollection('tutorials');
+const allBudgetTopics = await getCollection('budgetTopics');
+const budgetTopicGroups = [
+  {
+    id: 'free',
+    name: '免费机场专题',
+    accent: '#3F735D',
+    badge: '节点安全与流量限制',
+    desc: '拆解免费节点的真实供给来源、带宽并发天花板、HTTPS/DNS 隐私边界以及付费迁移判断依据。',
+    docs: allBudgetTopics.filter((d) => d.data.topicId === 'free').sort((a, b) => a.data.articleOrder - b.data.articleOrder),
+  },
+  {
+    id: 'one-yuan',
+    name: '一元机场专题',
+    accent: '#B77A4D',
+    badge: '首月引流与真实成本',
+    desc: '核算高倍率扣费与次月原价续费对单 GB 真实 TCO 的影响，提供七步购前核验对照。',
+    docs: allBudgetTopics.filter((d) => d.data.topicId === 'one-yuan').sort((a, b) => a.data.articleOrder - b.data.articleOrder),
+  },
+  {
+    id: 'one-cent',
+    name: '一分机场专题',
+    accent: '#9F5D3D',
+    badge: '0.01 元机制与风控',
+    desc: '揭示防刷验真、网关附加费及不退不换政策盲区，核算跨端频繁重配的时间成本损耗。',
+    docs: allBudgetTopics.filter((d) => d.data.topicId === 'one-cent').sort((a, b) => a.data.articleOrder - b.data.articleOrder),
+  },
+  {
+    id: 'cheap',
+    name: '便宜机场专题',
+    accent: '#2D5F53',
+    badge: '8–15 元专线性价比',
+    desc: '对比 8–15 元正规入门专线与 20–30 元高阶方案的实际体感差异，避免盲目高价升舱。',
+    docs: allBudgetTopics.filter((d) => d.data.topicId === 'cheap').sort((a, b) => a.data.articleOrder - b.data.articleOrder),
+  },
+];
+
+const ieplIplcTech = allTech.filter((t) =>
+  ['iepl-dedicated-line', 'iplc-private-circuit', 'iepl-vs-iplc-differences'].includes(t.data.slug)
+);
+const vlessTech = allTech.filter((t) =>
+  ['vless-protocol-architecture', 'reality-tls-handshake', 'xtls-vision-flow-control'].includes(t.data.slug)
+);
+const stabilityTech = allTech.filter((t) =>
+  [
+    'tcp-congestion-control-bbr',
+    'rtt-network-latency-analysis',
+    'network-packet-loss-diagnosis',
+    'route-stability-evaluation',
+  ].includes(t.data.slug)
+);
+const kernelTech = allTech.filter((t) =>
+  ['mihomo-core-architecture', 'xray-core-engine', 'sing-box-universal-platform', 'dns-resolution-split-routing'].includes(
+    t.data.slug
+  )
+);
+const troubleshootTech = allTech.filter((t) =>
+  ['network-troubleshooting-playbook', 'network-packet-loss-diagnosis'].includes(t.data.slug)
+);
+const latestArticles = [...allTech.slice(0, 6)];
+
+const osList: Array<{ key: 'windows' | 'macos' | 'linux' | 'ios' | 'android' | 'ipados'; note: string }> = [
+  { key: 'windows', note: 'Clash Verge Rev / v2rayN' },
+  { key: 'macos', note: 'Clash Verge Rev / Stash' },
+  { key: 'linux', note: 'Mihomo / sing-box systemd' },
+  { key: 'ios', note: 'Shadowrocket / Loon' },
+  { key: 'android', note: 'CMFA / v2rayNG' },
+  { key: 'ipados', note: 'Shadowrocket / Stash iPadOS' },
+];
+
+const hotQuestions = [
+  {
+    q: 'IEPL 专线与 IPLC 专线在实际使用中有何结构差异？',
+    a: 'IEPL 工作在二层以太网透传且常与多线 BGP 入口聚合，IPLC 侧重一层私有物理电路；可在 IEPL vs IPLC 技术对比长文中了解完整工程差异。',
+    href: '/tech/articles/iepl-vs-iplc-differences',
+    label: '查看专线对比',
+  },
+  {
+    q: '8 元/月起步的机场有哪些，哪些提供可用优惠码？',
+    a: '固定榜前 5 名中闪电鼠（sd88）、大佬云（dly88）、榴莲云（ll88）、环球梯（hq66）均为 8 元/月起步，另有光年梯 10 元/月但优惠码未提供。',
+    href: '/pricing',
+    label: '进入价格对比',
+  },
+  {
+    q: '为什么 23 家机场档案中部分线路或测速数据标记为“待核实”？',
+    a: '机场 Scope 坚持零虚构原则：星岛梦与边缘节点原始资料未标注线路，全部品牌的实测延迟与带宽均不伪造跑分，如实标注待核实。',
+    href: '/reviews',
+    label: '查看测评声明',
+  },
+  {
+    q: 'iPhone 与 Android 手机端是否需要配置桌面级 TUN 驱动？',
+    a: '不需要。iOS/iPadOS 通过 NetworkExtension 接管流量，Android 通过 VpnService 实现全局及分应用代理，仅 Windows/macOS/Linux 需要配置 TUN。',
+    href: '/tutorials',
+    label: '查看系统教程',
+  },
+  {
+    q: '为什么直接点击官网直达按钮会先经过 /go/<slug>？',
+    a: '所有官方直达入口均由服务端私有白名单通过 HTTP 302 统一转发，前台页面不暴露真实跳转地址或推广参数，既能保障路由兼容也可规范商业跳转。',
+    href: '/services/shandianshu',
+    label: '查看档案示例',
+  },
+  {
+    q: '如何使用 AI 工具而不触发高频地区风控切换？',
+    a: '建议在 Mihomo 或 sing-box 规则集中将 AI 域名组绑定至固定落地策略组，同时做好 DoH/IPv6 分流防泄漏。',
+    href: '/ai-tools',
+    label: 'AI 路由指南',
+  },
+];
+
+const quickTags = ['闪电鼠', 'IEPL', 'IPLC', '8元/月', '免费机场', '一元机场', '一分机场', '便宜机场', 'sd88', 'VLESS', 'Windows'];
+
+const homeSearchDataJson = JSON.stringify({
+  services: siteIndexData.services.map((s) => ({
+    rank: s.rank,
+    name: s.name,
+    slug: s.slug,
+    lineType: s.lineType,
+    startingPriceText: s.startingPriceText,
+    couponCode: s.couponCode,
+    couponLabel: s.couponLabel,
+    goPath: s.goPath,
+    detailPath: s.detailPath,
+  })),
+  articles: siteIndexData.articles.map((a) => ({
+    title: a.title,
+    category: a.category,
+    href: a.href,
+  })),
+});
+
+const toc = [
+  { id: 'brand-intro', label: '品牌定位与总览' },
+  { id: 'home-quick-search', label: '首页即时检索' },
+  { id: 'recommend-entry', label: '23家机场推荐' },
+  { id: 'shandianshu-spotlight', label: '闪电鼠主推展区' },
+  { id: 'ranking-23', label: '23家固定排行榜' },
+  { id: 'price-compare', label: '技术与套餐对比' },
+  { id: 'budget-topics-showcase', label: '免费与低价专题' },
+  { id: 'iepl-iplc', label: '专线与协议专题' },
+  { id: 'speed-stability', label: '稳定性与排障' },
+  { id: 'tutorials-hub', label: '六大系统教程' },
+  { id: 'ai-tools', label: 'AI 与内核专题' },
+  { id: 'latest-articles', label: '最新原创文章' },
+  { id: 'hot-faq', label: '热门搜索问题' },
+  { id: 'beginner-guide', label: '新手四步指南' },
+];
+---
+
+<BaseLayout
+  title={site.brandCn}
+  description={site.description}
+  currentPath="/"
+  railContext="home"
+  toc={toc}
+>
+  <!-- 1. 紧凑双栏 Hero：左侧品牌介绍与核心入口 + 右侧四项实时数据统计 -->
+  <section class="scope-hero" id="brand-intro">
+    <div class="scope-hero-grid">
+      <div class="hero-left-col">
+        <div class="hero-brand-row">
+          <BrandLogo idPrefix="hero" variant="dark" size={40} showTagline={false} />
+          <span class="hero-eyebrow">
+            <span>FOREST GREEN · EMERALD · CHAMPAGNE GOLD</span>
+          </span>
+        </div>
+        <h1>跨境专线架构观察与服务档案库</h1>
+        <div class="hero-subtitle-en">{site.subtitleEn}</div>
+        <p class="hero-desc">
+          <strong>机场 Scope</strong>（<code>jichangscope.homes</code>）聚焦跨境专线网络架构观察、23 家机场永久固定档案与多平台客户端工程实践。全站围绕 IEPL / IPLC 专线传输、VLESS / REALITY 协议及真实计费门槛建立统一数据源，未披露参数一律标注“未提供”或“待核实”，绝不虚构跑分。
+        </p>
+        <div class="hero-actions">
+          <a href="/services" class="btn btn-primary">23 家机场档案</a>
+          <a href="/recommend" class="btn btn-copper">机场推荐梯度</a>
+          <a href="/tech/iepl" class="btn btn-ghost-light">IEPL/IPLC 技术专题</a>
+          <a href="/reviews" class="btn btn-ghost-light">23 篇独立测评</a>
+        </div>
+      </div>
+
+      <div class="hero-stats-grid" aria-label="核心专题与档案统计">
+        <a href="/services" class="hero-stat-box">
+          <span class="hero-stat-k">23 家机场档案统计</span>
+          <span class="hero-stat-v">{metrics.totalServices} 家固定档案</span>
+          <span class="hero-stat-link">1–23 永久排序 · {metrics.minPrice}元起 →</span>
+        </a>
+        <a href="/articles" class="hero-stat-box">
+          <span class="hero-stat-k">原创技术文章统计</span>
+          <span class="hero-stat-v">{allTech.length} 篇深度长文</span>
+          <span class="hero-stat-link">均 ≥2,370 字 · 零模板重复 →</span>
+        </a>
+        <a href="/tech/iepl" class="hero-stat-box">
+          <span class="hero-stat-k">IEPL / IPLC 技术专题</span>
+          <span class="hero-stat-v">{metrics.ieplCount} / {metrics.iplcCount} 家</span>
+          <span class="hero-stat-link">另有 {metrics.unprovidedLineCount} 家未提供线路 →</span>
+        </a>
+        <a href="/tutorials" class="hero-stat-box">
+          <span class="hero-stat-k">全平台软件教程统计</span>
+          <span class="hero-stat-v">6 系统 · {allTutorials.length} 篇</span>
+          <span class="hero-stat-link">Win / Mac / Linux / 移动端 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 四列基础指标条 -->
+  <section class="metrics-grid" aria-label="全站数据分布指标">
+    <div class="metric-tile">
+      <span class="metric-label">月付起步价格区间</span>
+      <span class="metric-value">{metrics.minPrice}–{metrics.maxPrice} 元</span>
+      <span class="metric-note">5 家 10 元内入门方案</span>
+    </div>
+    <div class="metric-tile">
+      <span class="metric-label">VLESS 协议覆盖</span>
+      <span class="metric-value">23 / 23</span>
+      <span class="metric-note">全部支持桌面与移动客户端</span>
+    </div>
+    <div class="metric-tile">
+      <span class="metric-label">可用优惠码品牌</span>
+      <span class="metric-value">{metrics.couponAvailableCount} 家</span>
+      <span class="metric-note">服务端白名单 302 直达官网</span>
+    </div>
+    <div class="metric-tile">
+      <span class="metric-label">全站独立原创内容</span>
+      <span class="metric-value">{metrics.totalServices + metrics.articleCount} 篇</span>
+      <span class="metric-note">23档案 + 23测评 + 16技术 + 12教程 + 63 AI + 8低价专题</span>
+    </div>
+  </section>
+
+  <!-- 2. 首页即时搜索区域 -->
+  <section class="scope-card" id="home-quick-search">
+    <div class="section-head" style="margin-bottom:10px;">
+      <div>
+        <h2 class="section-title">全站即时搜索</h2>
+        <p class="section-sub">输入品牌名、优惠码（如 sd88）、线路类型（IEPL / IPLC）或技术关键词即时检索 23 家档案与 51 篇文章。</p>
+      </div>
+      <a href="/hot-search" id="home-search-full-link" class="btn btn-secondary btn-sm">进入完整检索页 →</a>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;">
+      <input
+        type="search"
+        id="home-quick-input"
+        class="search-input"
+        style="flex:1 1 240px;min-width:0;"
+        placeholder="搜索闪电鼠、大佬云、IEPL、IPLC、VLESS、Clash Verge..."
+        aria-label="首页全站即时搜索"
+      />
+      <div class="filter-chips" id="home-quick-tags">
+        {quickTags.map((tag) => (
+          <button type="button" class="filter-chip" data-quick-tag={tag}>{tag}</button>
+        ))}
+      </div>
+    </div>
+    <div id="home-quick-results" class="home-search-results" aria-live="polite"></div>
+  </section>
+
+  <!-- 3. 23家机场推荐入口（四列自适应卡片） -->
+  <section class="scope-card" id="recommend-entry">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">23 家机场分级推荐入口</h2>
+        <p class="section-sub">{rankingPolicy.description}</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="/recommend" class="btn btn-primary btn-sm">查看推荐梯度</a>
+        <a href="/services" class="btn btn-secondary btn-sm">全部 23 家档案</a>
+      </div>
+    </div>
+    <div class="cards-grid-4" style="margin-bottom:12px;">
+      {top4.map((svc) => (
+        <ServiceCard service={svc} />
+      ))}
+    </div>
+    <div class="home-grid-3">
+      <a href="/recommend#tier-1" class="topic-link-item">
+        <span><strong>第一梯队固定席位</strong>（#1–#2）</span>
+        <span class="badge badge-rank-top">闪电鼠 / 大佬云</span>
+      </a>
+      <a href="/recommend#tier-2" class="topic-link-item">
+        <span><strong>第二梯队核心精选</strong>（#3–#7）</span>
+        <span class="badge badge-iepl">5 家 IEPL</span>
+      </a>
+      <a href="/recommend#budget-10" class="topic-link-item">
+        <span><strong>10 元内高性价比档</strong>（5 家）</span>
+        <span class="badge badge-iplc">8–10 元/月</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. 主推闪电鼠独立展示区域（浅米白 + 香槟铜装饰） -->
+  <section class="spotlight-card" id="shandianshu-spotlight">
+    <div class="section-head" style="margin-bottom:0;">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="badge badge-rank-top" style="font-size:0.86rem;padding:4px 12px;">主推品牌 #01</span>
+        <h2 class="section-title" style="margin:0;">{shandianshu.name} — IEPL + 内网专线双段架构代表</h2>
+      </div>
+      <span class="badge badge-vless">{shandianshu.protocol} 协议</span>
+    </div>
+
+    <div class="home-grid-2">
+      <div style="display:flex;flex-direction:column;gap:9px;font-size:0.9rem;color:var(--text-secondary);">
+        <p>
+          <strong>{shandianshu.name}</strong> 位居机场 Scope 固定榜第 1 名，公开月付起售价 <strong>{shandianshu.startingPriceText}</strong>，线路标注为 <strong>{shandianshu.lineType}</strong>，采用 <strong>{shandianshu.protocol}</strong> 协议。适合希望以 8 元低门槛核验“国内内网聚合 + IEPL 跨境承载”表现的用户优先按月付试用验证。
+        </p>
+        <div class="badge-row">
+          <span class="badge badge-iepl">IEPL</span>
+          <span class="badge badge-intranet">内网专线</span>
+          <span class="badge badge-vless">VLESS</span>
+          <button type="button" class="btn-copy" data-copy-code={shandianshu.couponCode || 'sd88'}>
+            优惠码：{shandianshu.couponCode}（点击复制）
+          </button>
+        </div>
+        <div style="font-size:0.79rem;color:var(--text-muted);">
+          商业披露：通过 <code class="mono">{shandianshu.goPath}</code> 跳转官网注册会产生推广返佣（真实推广地址与参数由服务端私有配置托管，不在前台暴露）；实测峰值速率、节点列表与在线率当前标注为“待核实”。
+        </div>
+      </div>
+
+      <div class="scope-card scope-card-compact" style="display:flex;flex-direction:column;gap:10px;justify-content:space-between;">
+        <div class="spotlight-meta-grid">
+          <div>
+            <span style="display:block;font-size:0.72rem;color:var(--text-muted);">起步价格</span>
+            <strong class="price-cell">{shandianshu.startingPriceText}</strong>
+          </div>
+          <div>
+            <span style="display:block;font-size:0.72rem;color:var(--text-muted);">可用优惠码</span>
+            <strong class="mono">{shandianshu.couponCode}</strong>
+          </div>
+          <div>
+            <span style="display:block;font-size:0.72rem;color:var(--text-muted);">线路架构</span>
+            <strong>{shandianshu.lineType}</strong>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a
+            href={shandianshu.goPath}
+            target="_blank"
+            rel="sponsored nofollow noopener noreferrer"
+            class="btn btn-primary btn-sm"
+            aria-label={`立即体验 ${shandianshu.name}`}
+          >
+            立即体验
+            <NavIcon name="external" size={12} />
+          </a>
+          <a href={shandianshu.detailPath} class="btn btn-copper btn-sm">查看品牌档案</a>
+          <a href={`/reviews/${shandianshu.slug}`} class="btn btn-secondary btn-sm">阅读独立测评</a>
+          <a href="/buying-guide" class="btn btn-secondary btn-sm">购前核查指南</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 23家机场排行榜 -->
+  <section class="scope-card" id="ranking-23">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">23 家机场永久固定排行榜</h2>
+        <p class="section-sub">全部数据读取自统一数据源 src/data/services.json，每行均可直达档案、测评与 302 官网入口。</p>
+      </div>
+      <span class="badge badge-vless">23/23 支持 VLESS</span>
+    </div>
+
+    <div class="filter-bar" style="margin-bottom:12px;">
+      <div class="filter-chips" id="home-filter-chips">
+        <button type="button" class="filter-chip is-active" data-filter="all">全部 23 家</button>
+        <button type="button" class="filter-chip" data-filter="iepl">IEPL ({metrics.ieplCount})</button>
+        <button type="button" class="filter-chip" data-filter="iplc">IPLC ({metrics.iplcCount})</button>
+        <button type="button" class="filter-chip" data-filter="coupon">有优惠码 ({metrics.couponAvailableCount})</button>
+      </div>
+      <input
+        type="search"
+        id="home-table-search"
+        class="search-input"
+        placeholder="筛选品牌名 / 优惠码 / 线路..."
+        aria-label="筛选 23 家机场"
+      />
+    </div>
+
+    <ServiceTable services={allServices} tableId="home-services-table" showTier={true} />
+  </section>
+
+  <!-- 6. 机场技术对比 & 套餐价格对比 -->
+  <section class="scope-card" id="price-compare">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">机场线路技术对比与入门价格矩阵</h2>
+        <p class="section-sub">月付起步涵盖 8 元至 30 元档位；下表同时呈现专线架构分布与 10 元内低门槛代表。</p>
+      </div>
+      <a href="/pricing" class="btn btn-primary btn-sm">完整 23 家价格对比 →</a>
+    </div>
+    <div class="home-grid-2" style="align-items:start;">
+      <div class="scope-table-wrap">
+        <table class="scope-table">
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th>IEPL 专线</th>
+              <th>IPLC 专线</th>
+              <th>未提供线路</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>收录品牌数</strong></td>
+              <td class="mono">{metrics.ieplCount} 家</td>
+              <td class="mono">{metrics.iplcCount} 家</td>
+              <td class="mono">{metrics.unprovidedLineCount} 家</td>
+            </tr>
+            <tr>
+              <td><strong>最低起步价</strong></td>
+              <td class="price-cell">8元/月</td>
+              <td class="price-cell">15元/月</td>
+              <td class="price-cell">20元/月</td>
+            </tr>
+            <tr>
+              <td><strong>协议支持</strong></td>
+              <td><span class="badge badge-vless">VLESS 全覆盖</span></td>
+              <td><span class="badge badge-vless">VLESS 全覆盖</span></td>
+              <td><span class="badge badge-vless">VLESS 全覆盖</span></td>
+            </tr>
+            <tr>
+              <td><strong>代表档案</strong></td>
+              <td><a href="/services/shandianshu">闪电鼠</a> / <a href="/services/dalaoyun">大佬云</a></td>
+              <td><a href="/services/guangsuyun">光速云</a> / <a href="/services/muguang">暮光加速</a></td>
+              <td><a href="/services/xingdaomeng">星岛梦</a> / <a href="/services/bianyuan">边缘节点</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ServiceTable services={budgetPicks} tableId="home-budget-table" />
+    </div>
+  </section>
+
+  <!-- 6B. 免费机场 / 一元机场 / 一分机场 / 便宜机场 四大专题直达 -->
+  <section class="scope-card" id="budget-topics-showcase">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">免费机场、一元机场、一分机场与便宜机场四大专题（{allBudgetTopics.length} 篇）</h2>
+        <p class="section-sub">从零成本隐私安全审查、0.01–1 元测试机制拆解到 8–15 元正规月付专线选型，每篇均设有独立 URL 与 FAQ。</p>
+      </div>
+      <a href="/pricing#budget-topics-hub" class="btn btn-secondary btn-sm">专题与价格对比 →</a>
+    </div>
+    <div class="home-grid-2">
+      {budgetTopicGroups.map((grp) => (
+        <article class="scope-card scope-card-compact" style={`background:var(--surface-subtle);border-top:3px solid ${grp.accent};`}>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+            <strong style={`font-size:0.98rem;color:${grp.accent};`}>{grp.name}</strong>
+            <span class="badge badge-muted">{grp.badge}</span>
+          </div>
+          <p style="margin:0 0 10px;font-size:0.83rem;color:var(--text-secondary);line-height:1.55;">{grp.desc}</p>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            {grp.docs.map((doc) => (
+              <a href={`/${doc.data.slug}`} class="topic-link-item" style="background:var(--surface-card);">
+                <span style="font-size:0.84rem;color:var(--text-primary);font-weight:600;">{doc.data.title}</span>
+                <span class="badge badge-vless">第 {doc.data.articleOrder} 篇</span>
+              </a>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 7 & 8. IEPL/IPLC 专线专题 + VLESS 与 Reality 专题（两栏深绿+浅灰绿配对） -->
+  <div class="home-grid-2">
+    <section class="scope-card tech-topic-card" id="iepl-iplc">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">IEPL / IPLC 专线技术专题</h2>
+          <p class="section-sub">二层以太网透传与一层私有物理电路深度拆解。</p>
+        </div>
+        <a href="/tech/iepl" class="btn btn-secondary btn-sm">专线频道</a>
+      </div>
+      <ul class="topic-list">
+        {ieplIplcTech.map((t) => (
+          <li>
+            <a href={`/tech/articles/${t.data.slug}`} class="topic-link-item">
+              <span>{t.data.title}</span>
+              <span class="badge badge-iepl">{t.data.category}</span>
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="/tech/iplc" class="topic-link-item">
+            <span>查看全部 {metrics.iplcCount} 家 IPLC 专线机场清单</span>
+            <span class="badge badge-iplc">IPLC 目录</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="scope-card tech-topic-card" id="vless-reality">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">VLESS 与 Reality 技术专题</h2>
+          <p class="section-sub">无冗余加密设计、Reality 回落握手与 XTLS-Vision 流控。</p>
+        </div>
+        <a href="/tech/vless-reality" class="btn btn-secondary btn-sm">协议频道</a>
+      </div>
+      <ul class="topic-list">
+        {vlessTech.map((t) => (
+          <li>
+            <a href={`/tech/articles/${t.data.slug}`} class="topic-link-item">
+              <span>{t.data.title}</span>
+              <span class="badge badge-vless">{t.data.category}</span>
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="/tech/vless-reality" class="topic-link-item">
+            <span>23 家机场 VLESS 协议支持总览</span>
+            <span class="badge badge-rank">23/23 覆盖</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- 9 & 10. 线路速度与稳定性 + 网络知识及故障排查（两栏深绿+浅灰绿配对） -->
+  <div class="home-grid-2">
+    <section class="scope-card tech-topic-card" id="speed-stability">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">线路速度与稳定性分析</h2>
+          <p class="section-sub">TCP BBR 拥塞控制、RTT 组成、丢包诊断与长周期观测方法。</p>
+        </div>
+        <a href="/tech/speed-stability" class="btn btn-secondary btn-sm">稳定性频道</a>
+      </div>
+      <ul class="topic-list">
+        {stabilityTech.map((t) => (
+          <li>
+            <a href={`/tech/articles/${t.data.slug}`} class="topic-link-item">
+              <span>{t.data.title}</span>
+              <span class="badge badge-iplc">{t.data.category}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="scope-card tech-topic-card" id="troubleshooting">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">网络知识与故障排查专题</h2>
+          <p class="section-sub">BGP 入口原理、DNS 映射、PMTU 黑洞与 TLS 握手报错排查。</p>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <a href="/knowledge" class="btn btn-secondary btn-sm">网络知识</a>
+          <a href="/troubleshooting" class="btn btn-secondary btn-sm">故障排查</a>
+        </div>
+      </div>
+      <ul class="topic-list" style="margin-bottom:10px;">
+        {troubleshootTech.map((t) => (
+          <li>
+            <a href={`/tech/articles/${t.data.slug}`} class="topic-link-item">
+              <span>{t.data.title}</span>
+              <span class="badge badge-muted">{t.data.category}</span>
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="/tech/articles/dns-resolution-split-routing" class="topic-link-item">
+            <span>DNS 解析与分流防泄漏工程详解</span>
+            <span class="badge badge-iepl">域名解析</span>
+          </a>
+        </li>
+      </ul>
+      <div style="font-size:0.83rem;color:var(--text-secondary);background:var(--surface-card);padding:9px 12px;border-radius:var(--radius-sm);border:1px solid var(--border-hairline);">
+        <strong>排障要点：</strong> 遇到节点全红超时时，请优先校准系统 UTC 时间偏差，并排查浏览器内置 DoH 或旧代理插件冲突。
+      </div>
+    </section>
+  </div>
+
+  <!-- 11. 六大系统软件教程入口（三列自适应） -->
+  <section class="scope-card" id="tutorials-hub">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">六大系统软件教程入口（12 篇客户端独立手册）</h2>
+        <p class="section-sub">覆盖桌面端 TUN/utun 与移动端 NetworkExtension / VpnService 完整实操指南。</p>
+      </div>
+      <a href="/tutorials" class="btn btn-primary btn-sm">软件教程中心 →</a>
+    </div>
+    <div class="home-grid-3">
+      {osList.map((item) => {
+        const items = allTutorials.filter((t) => t.data.os === item.key);
+        return (
+          <div class="scope-card scope-card-compact" style="display:flex;flex-direction:column;gap:8px;background:var(--surface-subtle);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <a href={`/tutorials/${item.key}`} style="font-weight:700;color:var(--brand-primary);">
+                {getOsDisplayName(item.key)} 教程 →
+              </a>
+              <span class="badge badge-muted">{item.note}</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              {items.map((tut) => (
+                <a href={`/tutorials/clients/${tut.data.slug}`} style="font-size:0.83rem;color:var(--text-secondary);">
+                  • {tut.data.clientName} 完整教程
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- 12. AI 工具及核心网络内核专题 -->
+  <section class="scope-card tech-topic-card" id="ai-tools">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">AI 工具大全与代理核心内核专题</h2>
+        <p class="section-sub">覆盖 10 大独立 AI 分类专栏与 21 款主流工具深度档案，结合 Mihomo、Xray-core、sing-box 与 DNS 分流规则保障长会话稳定接入。</p>
+      </div>
+      <a href="/ai-tools" class="btn btn-copper btn-sm">进入 AI 工具大全 →</a>
+    </div>
+    <div class="badge-row" style="margin-bottom:12px;">
+      {aiCategories.map((c) => (
+        <a href={c.href} class="filter-chip" style="text-decoration:none;">{c.name}</a>
+      ))}
+    </div>
+    <div class="home-grid-4" style="margin-bottom:12px;">
+      {featuredAiTools.map((tool) => (
+        <a href={tool.href} class="article-compact-card" style="background:var(--surface-card);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="badge badge-iepl">{tool.categoryName}</span>
+            <span class="badge badge-muted">{tool.brand}</span>
+          </div>
+          <strong style="font-size:0.95rem;color:var(--text-primary);">{tool.name} 深度档案 →</strong>
+          <span class="line-clamp-2" style="font-size:0.8rem;color:var(--text-secondary);">{tool.positioning}</span>
+        </a>
+      ))}
+    </div>
+    <div class="home-grid-4">
+      {kernelTech.map((t) => (
+        <a href={`/tech/articles/${t.data.slug}`} class="article-compact-card" style="background:var(--surface-card);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="badge badge-vless">{t.data.category}</span>
+            <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">#{String(t.data.readingOrder).padStart(2, '0')}</span>
+          </div>
+          <strong style="font-size:0.9rem;color:var(--text-primary);line-height:1.4;">{t.data.title}</strong>
+          <span class="line-clamp-2" style="font-size:0.8rem;color:var(--text-secondary);">{t.data.summary}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 13. 最新原创技术文章（三列网格） -->
+  <section class="scope-card" id="latest-articles">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">最新原创技术文章</h2>
+        <p class="section-sub">每篇均配备核心问题直接答案、术语速查与官方文档参考，支持检索引用。</p>
+      </div>
+      <a href="/articles" class="btn btn-secondary btn-sm">全部 51 篇文库 →</a>
+    </div>
+    <div class="articles-grid-3">
+      {latestArticles.map((art) => (
+        <a href={`/tech/articles/${art.data.slug}`} class="article-compact-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <span class="badge badge-iepl">{art.data.category}</span>
+            <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">{art.data.publishedAt}</span>
+          </div>
+          <strong style="font-size:0.93rem;color:var(--text-primary);line-height:1.4;">{art.data.title}</strong>
+          <span class="line-clamp-2" style="font-size:0.82rem;color:var(--text-secondary);">{art.data.summary}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 14. 热门搜索问题（三列） + 新手购买配置四步指南（四列） -->
+  <section class="scope-card" id="hot-faq">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">热门搜索问题与高频选型答疑</h2>
+        <p class="section-sub">涵盖专线架构、优惠码、待核实边界、系统权限及 /go/ 302 跳转原理。</p>
+      </div>
+      <a href="/hot-search" class="btn btn-secondary btn-sm">打开站内检索 →</a>
+    </div>
+    <div class="faq-grid">
+      {hotQuestions.map((item) => (
+        <article class="faq-item">
+          <div class="faq-q">{item.q}</div>
+          <p class="faq-a">{item.a}</p>
+          <div style="margin-top:auto;padding-top:4px;">
+            <a href={item.href} style="font-size:0.82rem;font-weight:600;">{item.label} →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="scope-card" id="beginner-guide">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">新手购买与配置四步指南</h2>
+        <p class="section-sub">按“理解线路 → 核查档案与测评 → 领码直达月付验证 → 导入客户端分流”闭环完成部署。</p>
+      </div>
+      <a href="/buying-guide" class="btn btn-primary btn-sm">完整购买指南 →</a>
+    </div>
+    <div class="home-grid-4">
+      <div class="scope-card scope-card-compact" style="background:var(--surface-subtle);">
+        <strong>Step 1 · 区分专线与预算</strong>
+        <p style="font-size:0.83rem;color:var(--text-secondary);margin-top:5px;">
+          在 <a href="/tech/iepl">IEPL</a> 与 <a href="/tech/iplc">IPLC</a> 专题对比架构后，结合 <a href="/pricing">价格对比</a> 选定 8–30 元月付区间。
+        </p>
+      </div>
+      <div class="scope-card scope-card-compact" style="background:var(--surface-subtle);">
+        <strong>Step 2 · 核查档案与测评</strong>
+        <p style="font-size:0.83rem;color:var(--text-secondary);margin-top:5px;">
+          对照 <a href="/services/shandianshu">闪电鼠档案</a> 与 <a href="/reviews/shandianshu">独立测评</a>，确认原始参数与待核实范围。
+        </p>
+      </div>
+      <div class="scope-card scope-card-compact" style="background:var(--surface-subtle);">
+        <strong>Step 3 · 领码 302 试用</strong>
+        <p style="font-size:0.83rem;color:var(--text-secondary);margin-top:5px;">
+          复制优惠码（如 <code class="mono">sd88</code>），点击 <code class="mono">/go/&lt;slug&gt;</code> 由服务端 302 通道进入官网先月付试用。
+        </p>
+      </div>
+      <div class="scope-card scope-card-compact" style="background:var(--surface-subtle);">
+        <strong>Step 4 · 配置端与排障</strong>
+        <p style="font-size:0.83rem;color:var(--text-secondary);margin-top:5px;">
+          前往 <a href="/tutorials">六大系统教程</a> 导入 VLESS 订阅，异常时查阅 <a href="/troubleshooting">网络故障排查</a>。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="home-search-data" set:html={homeSearchDataJson} />
+
+  <script is:inline>
+    (function () {
+      // 1. Home table filter
+      const chips = document.querySelectorAll('#home-filter-chips .filter-chip');
+      const searchInput = document.getElementById('home-table-search');
+      const rows = document.querySelectorAll('#home-services-table tbody tr');
+      let currentFilter = 'all';
+
+      function applyFilter() {
+        const q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+        rows.forEach(function (row) {
+          const line = row.getAttribute('data-line') || '';
+          const coupon = row.getAttribute('data-coupon') || '';
+          const text = (row.textContent || '').toLowerCase();
+
+          let matchFilter = true;
+          if (currentFilter === 'iepl') matchFilter = line.includes('iepl');
+          else if (currentFilter === 'iplc') matchFilter = line.includes('iplc');
+          else if (currentFilter === 'coupon') matchFilter = coupon === 'available';
+
+          const matchQuery = !q || text.includes(q);
+          row.style.display = matchFilter && matchQuery ? '' : 'none';
+        });
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) { c.classList.remove('is-active'); });
+          chip.classList.add('is-active');
+          currentFilter = chip.getAttribute('data-filter') || 'all';
+          applyFilter();
+        });
+      });
+      if (searchInput) searchInput.addEventListener('input', applyFilter);
+
+      // 2. Home quick search
+      const qInput = document.getElementById('home-quick-input');
+      const qResults = document.getElementById('home-quick-results');
+      const qTags = document.querySelectorAll('#home-quick-tags .filter-chip');
+      const qFullLink = document.getElementById('home-search-full-link');
+      const rawEl = document.getElementById('home-search-data');
+      let homeIdx = null;
+      if (rawEl && rawEl.textContent) {
+        try {
+          homeIdx = JSON.parse(rawEl.textContent);
+        } catch (_) {}
+      }
+
+      function el(tag, attrs, text) {
+        const node = document.createElement(tag);
+        if (attrs) Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function renderQuickSearch(val) {
+        if (!homeIdx || !qResults) return;
+        const q = (val || '').trim().toLowerCase();
+        if (qFullLink) {
+          qFullLink.setAttribute('href', q ? '/hot-search?q=' + encodeURIComponent(val.trim()) : '/hot-search');
+        }
+        qResults.innerHTML = '';
+
+        const svcMatches = homeIdx.services.filter(function (s) {
+          if (!q) return s.rank <= 4;
+          return (
+            s.name.toLowerCase().includes(q) ||
+            s.lineType.toLowerCase().includes(q) ||
+            s.startingPriceText.toLowerCase().includes(q) ||
+            (s.couponCode && s.couponCode.toLowerCase().includes(q))
+          );
+        }).slice(0, 6);
+
+        const artMatches = homeIdx.articles.filter(function (a) {
+          if (!q) return false;
+          return a.title.toLowerCase().includes(q) || a.category.toLowerCase().includes(q);
+        }).slice(0, 4);
+
+        if (svcMatches.length === 0 && artMatches.length === 0) {
+          qResults.appendChild(el('div', { style: 'grid-column:1/-1;font-size:0.85rem;color:var(--text-muted);padding:6px 2px;' }, '未找到匹配结果，请尝试其他关键字或进入完整检索页。'));
+          return;
+        }
+
+        svcMatches.forEach(function (s) {
+          const item = el('div', {
+            style: 'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border:1px solid var(--border-hairline);border-radius:var(--radius-sm);background:var(--surface-subtle);font-size:0.83rem;'
+          });
+          const left = el('div', { style: 'display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap;' });
+          left.appendChild(el('span', { class: 'badge badge-rank' }, '#' + String(s.rank).padStart(2, '0')));
+          left.appendChild(el('a', { href: s.detailPath, style: 'font-weight:700;color:var(--text-primary);' }, s.name));
+          left.appendChild(el('span', { class: 'badge badge-muted' }, s.startingPriceText));
+          left.appendChild(el('span', { class: 'badge badge-iepl' }, s.lineType));
+
+          const right = el('div', { style: 'display:flex;gap:5px;flex-shrink:0;' });
+          right.appendChild(el('a', { href: s.detailPath, class: 'btn btn-secondary btn-sm' }, '档案'));
+          right.appendChild(el('a', { href: s.goPath, target: '_blank', rel: 'sponsored nofollow noopener noreferrer', class: 'btn btn-primary btn-sm' }, '查看官网'));
+          item.appendChild(left);
+          item.appendChild(right);
+          qResults.appendChild(item);
+        });
+
+        artMatches.forEach(function (a) {
+          const item = el('a', {
+            href: a.href,
+            style: 'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border:1px solid var(--border-hairline);border-radius:var(--radius-sm);background:var(--surface-subtle);font-size:0.83rem;color:var(--text-primary);'
+          });
+          item.appendChild(el('span', { style: 'font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' }, a.title));
+          item.appendChild(el('span', { class: 'badge badge-vless', style: 'flex-shrink:0;' }, a.category));
+          qResults.appendChild(item);
+        });
+      }
+
+      renderQuickSearch('');
+      if (qInput) {
+        qInput.addEventListener('input', function () {
+          renderQuickSearch(qInput.value);
+        });
+      }
+      qTags.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const tag = btn.getAttribute('data-quick-tag') || '';
+          if (qInput) qInput.value = tag;
+          renderQuickSearch(tag);
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

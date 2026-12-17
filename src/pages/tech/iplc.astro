@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import ChannelTemplate from '@components/ChannelTemplate.astro';
+import { getServicesByLineKeyword } from '@lib/data';
+
+const iplcServices = getServicesByLineKeyword('IPLC');
+const techArticles = (await getCollection('tech'))
+  .filter((t) => t.data.topicChannel === '/tech/iplc' || t.data.slug === 'iepl-vs-iplc-differences')
+  .sort((a, b) => a.data.readingOrder - b.data.readingOrder)
+  .map((t) => ({
+    href: `/tech/articles/${t.data.slug}`,
+    title: t.data.title,
+    summary: t.data.summary,
+    badge: t.data.category,
+  }));
+---
+
+<ChannelTemplate
+  title="IPLC 专线技术"
+  description="IPLC 国际私有租用线路技术特点解析，及机场 Scope 收录的 10 家 IPLC 专线机场档案。"
+  currentPath="/tech/iplc"
+  breadcrumbGroup="专线与网络技术"
+  breadcrumbGroupHref="/tech/iepl"
+  railContext="iplc"
+  lead={`IPLC（International Private Leased Circuit，国际私有租用线路）指跨越边界的点对点物理或时分复用私有电路。目前档案库中共有 ${iplcServices.length} 家机场明确标注使用 IPLC 专线。`}
+  featuredArticles={techArticles}
+  featuredArticlesTitle="IPLC 专线与架构对比专题文章"
+  sections={[
+    {
+      id: 'what-is-iplc',
+      heading: 'IPLC 专线的传输机制与特点',
+      paragraphs: [
+        'IPLC 租用运营商点对点私有链路直达香港、新加坡或日本等海外 POP 点，具备独享物理或逻辑通道特性，通信路径固定且不易受公网路由波动影响。',
+      ],
+      bullets: [
+        '链路路径确定性高，端到端时延抖动小。',
+        '常见起步价位集中在 15 元至 30 元/月，适合对链路稳定性要求较高的长期场景。',
+      ],
+    },
+    {
+      id: 'iplc-vs-iepl',
+      heading: 'IPLC 与 IEPL 如何协同评估',
+      paragraphs: [
+        '在实际体验中，专线本身的稳定性只是基础，国内入口节点的 BGP 质量、边缘容灾切换策略以及海外落地服务器负载同样决定最终速度。预算敏感型用户也可同时对比 8 元/月起步的 IEPL + 内网专线代表品牌闪电鼠。',
+      ],
+    },
+  ]}
+  relatedServices={iplcServices}
+  relatedTitle={`已标注 IPLC 专线的机场档案（共 ${iplcServices.length} 家）`}
+/>

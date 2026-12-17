@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="scope-emblem-bg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#152C24"/>
+      <stop offset="52%" stop-color="#1E3E33"/>
+      <stop offset="100%" stop-color="#0F4C3A"/>
+    </linearGradient>
+    <linearGradient id="scope-route-grad" x1="14" y1="44" x2="50" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EB294"/>
+      <stop offset="50%" stop-color="#9BD4BE"/>
+      <stop offset="100%" stop-color="#D4A96A"/>
+    </linearGradient>
+    <linearGradient id="scope-gold-grad" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6C38E"/>
+      <stop offset="100%" stop-color="#B77A4D"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#scope-emblem-bg)" stroke="#477A68" stroke-width="1.8"/>
+  <rect x="4.5" y="4.5" width="55" height="55" rx="12.5" stroke="#C99D62" stroke-opacity="0.34" stroke-width="0.9"/>
+
+  <!-- Optical scope aperture ring -->
+  <circle cx="32" cy="32" r="20.5" stroke="#2E6F5E" stroke-opacity="0.65" stroke-width="1.2"/>
+  <path d="M14.2 22.8 A20.5 20.5 0 0 1 26.2 12.3" stroke="url(#scope-gold-grad)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M37.8 12.3 A20.5 20.5 0 0 1 49.8 22.8" stroke="#4F907A" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M49.8 41.2 A20.5 20.5 0 0 1 37.8 51.7" stroke="url(#scope-gold-grad)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M26.2 51.7 A20.5 20.5 0 0 1 14.2 41.2" stroke="#4F907A" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Compass / telemetry axis ticks -->
+  <line x1="32" y1="8.5" x2="32" y2="14.5" stroke="#78B8A0" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="32" y1="49.5" x2="32" y2="55.5" stroke="#78B8A0" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="8.5" y1="32" x2="14.5" y2="32" stroke="#78B8A0" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="49.5" y1="32" x2="55.5" y2="32" stroke="#78B8A0" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Secondary backup routing trajectory -->
+  <path d="M16 41 C22 25, 36 42, 48 21" stroke="#4F907A" stroke-opacity="0.58" stroke-width="1.6" stroke-dasharray="2.6 2.6" stroke-linecap="round"/>
+
+  <!-- Primary routing trajectory across optical relay -->
+  <path d="M16 41 C21 37, 25 32, 32 32 C39 32, 43 26, 48 21" stroke="url(#scope-route-grad)" stroke-width="3.4" stroke-linecap="round"/>
+
+  <!-- Quantitative telemetry bars (lower-right data quadrant) -->
+  <rect x="38" y="42.5" width="2.6" height="4.5" rx="1" fill="#4F907A"/>
+  <rect x="42.2" y="39.5" width="2.6" height="7.5" rx="1" fill="#78B8A0"/>
+  <rect x="46.4" y="36.5" width="2.6" height="10.5" rx="1" fill="#D4A96A"/>
+
+  <!-- Ingress, focal diamond relay, and egress nodes -->
+  <circle cx="16" cy="41" r="3.1" fill="#5EB294" stroke="#F7F4EC" stroke-width="1.1"/>
+  <polygon points="32,27.2 36.8,32 32,36.8 27.2,32" fill="#152C24" stroke="#D4A96A" stroke-width="1.7"/>
+  <circle cx="32" cy="32" r="1.7" fill="#E6C38E"/>
+  <circle cx="48" cy="21" r="3.2" fill="#D4A96A" stroke="#F7F4EC" stroke-width="1.1"/>
+</svg>

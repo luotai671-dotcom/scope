@@ -1,0 +1,23 @@
+---
+import OsTutorialHub from '@components/OsTutorialHub.astro';
+---
+
+<OsTutorialHub
+  os="ios"
+  title="iOS 教程"
+  description="iPhone iOS 代理客户端配置教程：Shadowrocket 与 Loon 下载、App Store 账号安全切换、VLESS 导入及 NetworkExtension 原理。"
+  lead="针对 iOS 沙盒与 NetworkExtension（NEPacketTunnelProvider）机制撰写，提供 Shadowrocket（小火箭）与 Loon 两篇独立完整教程。"
+  sections={[
+    {
+      id: 'ios-architecture',
+      heading: 'iOS 沙盒架构提示：无桌面 TUN 驱动，切勿退出系统 iCloud',
+      paragraphs: [
+        'iOS 端不存在桌面级 TUN 驱动程序，所有网络分流均通过系统级 VPN 扩展框架（NetworkExtension）运行，并受系统扩展内存上限约束。获取软件时请仅在 App Store 内切换非国区 Apple ID，切勿在系统“设置”顶部退出个人 iCloud 账户。',
+      ],
+      bullets: [
+        '轻量快速导入与 VLESS/Reality 全协议支持：参考 Shadowrocket iOS 教程。',
+        '深度插件生态、脚本分流与策略组自动化：参考 Loon iOS 教程。',
+      ],
+    },
+  ]}
+/>

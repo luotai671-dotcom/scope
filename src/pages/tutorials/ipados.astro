@@ -1,0 +1,23 @@
+---
+import OsTutorialHub from '@components/OsTutorialHub.astro';
+---
+
+<OsTutorialHub
+  os="ipados"
+  title="iPadOS 教程"
+  description="iPad / iPadOS 客户端教程：Shadowrocket 与 Stash iPadOS 分屏多任务、iCloud 规则同步与休眠重连配置。"
+  lead="结合 iPadOS 横屏 Split View、台前调度（Stage Manager）及外接键盘操作特点，提供 Shadowrocket 与 Stash iPadOS 独立配置指南。"
+  sections={[
+    {
+      id: 'ipados-architecture',
+      heading: 'iPadOS 大屏协作与跨苹果设备配置同步',
+      paragraphs: [
+        '在 iPad App Store 登录同一已购海外 Apple ID 即可直接重新下载已购买的 iOS 客户端，无需二次付费。同时建议开启按需连接（On Demand）与故障回落策略组，降低平板长时休眠唤醒后的首包超时概率。',
+      ],
+      bullets: [
+        '与 iPhone 保持一致的简洁节点开关体验：参考 Shadowrocket iPadOS 教程。',
+        '需要 iCloud Drive 自动同步多端规则与大屏实时监控面板：参考 Stash iPadOS 教程。',
+      ],
+    },
+  ]}
+/>

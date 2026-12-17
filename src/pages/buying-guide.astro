@@ -1,0 +1,75 @@
+---
+import ChannelTemplate from '@components/ChannelTemplate.astro';
+import { getTopServices } from '@lib/data';
+
+const topServices = getTopServices(7);
+---
+
+<ChannelTemplate
+  title="机场购买指南"
+  description="机场 Scope 购买决策指南：对比 IEPL 与 IPLC 专线、核对 VLESS 协议、复制优惠码并通过 /go/ 302 入口访问官网。"
+  currentPath="/buying-guide"
+  breadcrumbGroup="核心观测"
+  breadcrumbGroupHref="/recommend"
+  lead="从专线类型、预算梯度、独立测评验证、优惠码使用与客户端配置五个步骤，建立理性的购前核对流程。"
+  callout={{
+    title: '安全访问与商业披露提示',
+    text: '站内所有“直达官网”按钮均经过 /go/<slug> 服务端私有白名单 302 重定向，前台不暴露真实推广链接与参数。例如第 1 名闪电鼠可先查阅档案与测评后，再通过 /go/shandianshu 领码（sd88）按月付试用验证。',
+  }}
+  featuredArticles={[
+    {
+      href: '/tech/articles/iepl-vs-iplc-differences',
+      title: 'IEPL 与 IPLC 的技术区别',
+      summary: '从二层以太网与一层私有电路结构对比跨境专线差异。',
+      badge: '专线对比',
+    },
+    {
+      href: '/services/shandianshu',
+      title: '闪电鼠（#01）完整品牌档案',
+      summary: '8元/月 IEPL + 内网专线，VLESS 协议，优惠码 sd88。',
+      badge: '档案 #01',
+    },
+    {
+      href: '/reviews/shandianshu',
+      title: '闪电鼠独立测评分析',
+      summary: '核查计费结构、买前必问与待核实指标边界。',
+      badge: '独立测评',
+    },
+    {
+      href: '/tech/articles/route-stability-evaluation',
+      title: '机场线路稳定性评估方法论',
+      summary: '掌握多入口 BGP 容灾与长周期稳定性观测原则。',
+      badge: '评估方法',
+    },
+  ]}
+  featuredArticlesTitle="购前必读深度文章与核心档案"
+  sections={[
+    {
+      id: 'step-line',
+      heading: '第一步：根据需求区分 IEPL 与 IPLC 专线',
+      paragraphs: [
+        '在 23 家已录入档案中，IEPL（国际以太网专线）与 IPLC（国际私有租用线路）是最主要的跨境承载方式。IEPL 在以太网帧层具备较高的弹性扩展能力，而 IPLC 偏向端到端私有物理链路。',
+      ],
+      bullets: [
+        '追求 8–18 元起步的 IEPL 线路：重点关注固定榜前 7 名的闪电鼠、大佬云、榴莲云、神行加速、环球梯、云界线、极连云。',
+        '偏好 IPLC 专线架构：可在档案库筛选光速云、暮光加速、瞬云、灵动云、速界、浪网、梯子云、鲲鹏加速、隐形人、云图。',
+      ],
+    },
+    {
+      id: 'step-budget',
+      heading: '第二步：对照月付起步价格与优惠码（含闪电鼠 sd88 示例）',
+      paragraphs: [
+        '首次接入建议优先选择月付小流量套餐测试本地运营商晚高峰表现。下单结算前可在机场价格对比页或品牌独立档案页复制优惠码（如闪电鼠 sd88、大佬云 dly88、榴莲云 ll88）。',
+      ],
+    },
+    {
+      id: 'step-protocol',
+      heading: '第三步：确认客户端与 VLESS 协议支持',
+      paragraphs: [
+        '本站 23 家品牌统一支持 VLESS 协议。购买前请确保您的设备已安装兼容 VLESS 的客户端（参考软件教程频道的 12 篇独立客户端手册）。',
+      ],
+    },
+  ]}
+  relatedServices={topServices}
+  relatedTitle="固定榜前 7 名购前直达入口"
+/>

@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="商业推广声明"
+  description="机场 Scope 商业推广与返佣关系披露：说明 /go/ 302 服务端私有跳转机制及对内容客观性的独立约束。"
+  currentPath="/affiliate-disclosure"
+>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <span>商业推广声明</span>
+    </nav>
+    <h1>商业推广与返佣关系声明</h1>
+    <p class="page-lead">
+      机场 Scope 坚持对读者完全透明：站内所有服务商官方直达入口均由服务端私有配置托管推广归因，特此说明其运行方式与编辑独立性边界。
+    </p>
+  </header>
+
+  <section class="scope-card scope-prose">
+    <h2>一、推广链接与 302 跳转机制说明</h2>
+    <p>
+      本站提供的 <code>/go/&lt;slug&gt;</code> 跳转入口（例如第 1 名主推品牌 <a href="/services/shandianshu">闪电鼠</a> 的 <code>/go/shandianshu</code>）均由服务端私有白名单执行 HTTP 302 转发至服务商官方注册页面，前台页面、源码及公开数据中不暴露真实推广链接与参数。用户通过该入口注册并产生消费时，本站可能会获得相应推广返佣，该收入用于支持站点维护与技术内容撰写，不增加用户额外付费成本。
+    </p>
+    <h2>二、商业合作对内容的影响边界</h2>
+    <ul>
+      <li>所有 23 家机场的固定排名顺位已提前锁定，不接受隐藏付费删差评或篡改基础价格字段。</li>
+      <li>存在商业推广关系并不意味着免除风控提示：每篇 <a href="/reviews">独立测评</a> 均会如实列明该品牌未披露的参数与购买前需要核查的风险项。</li>
+      <li>站内优惠码（如 <code>sd88</code>、<code>dly88</code> 等）均按原始提供信息展示，无优惠或未提供优惠的品牌均不伪造折扣码。</li>
+    </ul>
+    <h2>三、用户自主选择权</h2>
+    <p>
+      读者可自由参考本站的 <a href="/tech/iepl">技术解析</a> 与 <a href="/buying-guide">购买指南</a> 独立决策，并建议首次尝试任何跨境网络服务时优先选择最低月付周期验证本地连通性。
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="评测标准"
+  description="机场 Scope 评测标准与资料核查规范：永久固定排序规则、未提供与待核实字段边界、禁止伪造测速跑分原则。"
+  currentPath="/review-policy"
+>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <span>评测标准</span>
+    </nav>
+    <h1>机场 Scope 评测标准与数据透明度规范</h1>
+    <p class="page-lead">
+      明确本站 23 家机场档案与独立测评的数据来源、固定排序锁定政策，以及严格禁止虚构实测指标的编辑红线。
+    </p>
+  </header>
+
+  <section class="scope-card scope-prose">
+    <h2>一、永久固定排名机制</h2>
+    <p>
+      本站 23 家收录品牌的排序采用版本锁定机制：第 1 名固定为闪电鼠，第 2 名固定为大佬云，第 3–6 名固定为榴莲云、神行加速、环球梯、云界线，第 7 名固定为极连云，第 8–23 名按既定档案顺位永久固定，不因页面刷新而随机变动。
+    </p>
+    <h2>二、已录入资料与“待核实”边界</h2>
+    <ul>
+      <li><strong>已核验原始资料</strong>：仅包含品牌名称、月付起步价格、已声明的线路类型、VLESS 协议支持状态、可用优惠码及官方直达邀请链接。</li>
+      <li><strong>未提供与待核实项</strong>：对原始资料未提供的线路类型（如星岛梦、边缘节点）保留“未提供”；对无优惠码的品牌（如光速云）明确标注“无”；对尚未进行实际下单测量的峰值速率、延迟、节点数量、在线率与售后响应时效，一律标记为“待核实”。</li>
+    </ul>
+    <h2>三、反虚构与禁止事项</h2>
+    <p>
+      本站严禁伪造测速截图、虚构晚高峰下载数值、捏造第三方用户口碑或以模板套字方式批量生成内容。欢迎结合 <a href="/reviews">机场测评栏目</a> 与 <a href="/affiliate-disclosure">商业推广声明</a> 监督本站记录准确性。
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,171 @@
+---
+import { getCollection, render } from 'astro:content';
+import geoBriefs from '@data/geo-briefs.json';
+import GeoSummaryCard, { type GeoBrief } from '@components/GeoSummaryCard.astro';
+import BaseLayout, { type FaqSchemaItem } from '@layouts/BaseLayout.astro';
+import ServiceTable from '@components/ServiceTable.astro';
+import { getServicesByIds } from '@lib/data';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('tech');
+  return articles.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: Awaited<ReturnType<typeof getCollection<'tech'>>>[number];
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const relatedServices = getServicesByIds(entry.data.relatedServiceIds);
+const brief = (geoBriefs as Record<string, GeoBrief>)[entry.data.slug];
+
+// Extract visible Q&A from rendered Markdown body only for non-commercial technical articles
+function extractVisibleFaqSchema(rawBody: string): FaqSchemaItem[] {
+  const results: FaqSchemaItem[] = [];
+  const lines = rawBody.split(/\r?\n/);
+  let currentQ: string | null = null;
+  let buf: string[] = [];
+
+  for (const line of lines) {
+    const t = line.trim();
+    const qMatch = t.match(/^###\s+(.+[？?])$/);
+    if (qMatch) {
+      if (currentQ && buf.length > 0) {
+        results.push({ question: currentQ, answer: buf.join(' ').replace(/\s+/g, ' ').trim() });
+      }
+      currentQ = qMatch[1].replace(/^\d+[\.、]\s*/, '').trim();
+      buf = [];
+    } else if (/^##\s+/.test(t)) {
+      if (currentQ && buf.length > 0) {
+        results.push({ question: currentQ, answer: buf.join(' ').replace(/\s+/g, ' ').trim() });
+      }
+      currentQ = null;
+      buf = [];
+    } else if (currentQ && t && !t.startsWith('```')) {
+      const clean = t
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .replace(/`([^`]+)`/g, '$1')
+        .replace(/\*\*([^*]+)\*\*/g, '$1');
+      buf.push(clean);
+    }
+  }
+  if (currentQ && buf.length > 0) {
+    results.push({ question: currentQ, answer: buf.join(' ').replace(/\s+/g, ' ').trim() });
+  }
+  return results.slice(0, 5);
+}
+
+const faqSchema = extractVisibleFaqSchema(entry.body || '');
+
+const allTech = (await getCollection('tech')).sort((a, b) => a.data.readingOrder - b.data.readingOrder);
+const prevTech = allTech.find((t) => t.data.readingOrder === entry.data.readingOrder - 1);
+const nextTech = allTech.find((t) => t.data.readingOrder === entry.data.readingOrder + 1);
+
+const railContext =
+  entry.data.topicChannel === '/tech/iepl'
+    ? 'iepl'
+    : entry.data.topicChannel === '/tech/iplc'
+      ? 'iplc'
+      : 'default';
+
+const toc = headings
+  .filter((h) => h.depth === 2)
+  .map((h) => ({ id: h.slug, label: h.text }));
+if (brief) {
+  toc.push({ id: 'official-references', label: '官方文档与参考资料' });
+}
+if (relatedServices.length > 0) {
+  toc.push({ id: 'related-services', label: '关联机场档案' });
+}
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.summary}
+  currentPath={`/tech/articles/${entry.data.slug}`}
+  railContext={railContext}
+  toc={toc}
+  breadcrumbs={[
+    { name: '网站首页', href: '/' },
+    { name: entry.data.category, href: entry.data.topicChannel },
+    { name: entry.data.title, href: `/tech/articles/${entry.data.slug}` },
+  ]}
+  articleSchema={{
+    type: 'TechArticle',
+    headline: entry.data.title,
+    description: entry.data.summary,
+    datePublished: entry.data.publishedAt,
+    dateModified: entry.data.publishedAt,
+    section: entry.data.category,
+    keywords: entry.data.tags,
+  }}
+  faqSchema={faqSchema.length > 0 ? faqSchema : undefined}
+>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <a href={entry.data.topicChannel}>{entry.data.category}</a>
+      <span>/</span>
+      <span>{entry.data.title}</span>
+    </nav>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+      <span class="badge badge-iepl">{entry.data.category}</span>
+      <span class="badge badge-rank mono">专题 #{String(entry.data.readingOrder).padStart(2, '0')}</span>
+      <span class="mono" style="font-size:0.78rem;color:var(--text-muted);">{entry.data.publishedAt}</span>
+    </div>
+    <h1>{entry.data.title}</h1>
+    <p class="page-lead">{entry.data.summary}</p>
+    <div class="badge-row" style="margin-top:4px;">
+      {entry.data.tags.map((tag) => (
+        <span class="badge badge-vless">{tag}</span>
+      ))}
+    </div>
+  </header>
+
+  {brief && <GeoSummaryCard brief={brief} mode="top" />}
+
+  <article class="scope-card scope-prose">
+    <Content />
+  </article>
+
+  {brief && <GeoSummaryCard brief={brief} mode="refs" />}
+
+  {relatedServices.length > 0 && (
+    <section class="scope-card" id="related-services">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">本文关联机场档案（源自统一数据源）</h2>
+          <p class="section-sub">可直接对比对应品牌的线路架构、起步价格与独立测评。</p>
+        </div>
+        <a href="/services" class="btn btn-secondary btn-sm">全部 23 家</a>
+      </div>
+      <ServiceTable services={relatedServices} tableId="tech-related-table" />
+    </section>
+  )}
+
+  <nav class="scope-card" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;" aria-label="技术文库前后篇导航">
+    <div>
+      {prevTech ? (
+        <a href={`/tech/articles/${prevTech.data.slug}`} class="btn btn-secondary btn-sm">
+          ← 上一篇：{prevTech.data.title}
+        </a>
+      ) : (
+        <a href={entry.data.topicChannel} class="btn btn-secondary btn-sm">← 返回所属专题</a>
+      )}
+    </div>
+    <div>
+      {nextTech ? (
+        <a href={`/tech/articles/${nextTech.data.slug}`} class="btn btn-secondary btn-sm">
+          下一篇：{nextTech.data.title} →
+        </a>
+      ) : (
+        <a href="/articles" class="btn btn-secondary btn-sm">浏览全部文章 →</a>
+      )}
+    </div>
+  </nav>
+</BaseLayout>

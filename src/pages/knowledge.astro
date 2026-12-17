@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import ChannelTemplate from '@components/ChannelTemplate.astro';
+import { getTopServices } from '@lib/data';
+
+const topServices = getTopServices(5);
+const techArticles = (await getCollection('tech'))
+  .filter((t) => t.data.topicChannel === '/knowledge')
+  .sort((a, b) => a.data.readingOrder - b.data.readingOrder)
+  .map((t) => ({
+    href: `/tech/articles/${t.data.slug}`,
+    title: t.data.title,
+    summary: t.data.summary,
+    badge: t.data.category,
+  }));
+---
+
+<ChannelTemplate
+  title="网络知识"
+  description="代理核心与网络基础设施知识库：Mihomo、Xray-core、sing-box 内核原理及 DNS 解析与分流策略。"
+  currentPath="/knowledge"
+  breadcrumbGroup="专线与网络技术"
+  breadcrumbGroupHref="/tech/iepl"
+  lead="深入理解代理客户端三大主流内核（Mihomo / Xray-core / sing-box）的内部转发管线，以及 DNS 解析平面如何与分流规则配合防止泄漏。"
+  featuredArticles={techArticles}
+  featuredArticlesTitle="三大代理内核与 DNS 分流深度文库（4 篇）"
+  sections={[
+    {
+      id: 'bgp-entry',
+      heading: 'BGP 多线入口与三网协同',
+      paragraphs: [
+        '国内运营商（电信、联通、移动）之间存在跨网带宽瓶颈。支持 BGP 多线接入或内网专线聚合的入口服务器可以根据用户源 IP 动态选择较优路由，避免跨网绕行。',
+      ],
+    },
+    {
+      id: 'dns-and-tun',
+      heading: '系统代理、TUN 虚拟网卡与 DNS 映射',
+      paragraphs: [
+        '系统代理仅接管遵守操作系统代理环境变量（HTTP/SOCKS5）的应用；而 TUN 模式会在内核创建虚拟网卡，接管终端 CLI 及忽略系统代理的桌面软件流量。配合 Fake-IP 或合理的 DoH 分流 DNS，可有效兼顾本地解析速度与海外域名准确性。',
+      ],
+    },
+  ]}
+  relatedServices={topServices}
+/>

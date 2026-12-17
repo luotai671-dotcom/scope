@@ -1,0 +1,99 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ServiceCard from '@components/ServiceCard.astro';
+import ServiceTable from '@components/ServiceTable.astro';
+import {
+  getAllServices,
+  getBudgetServices,
+  getRankingPolicy,
+  getServicesByLineKeyword,
+} from '@lib/data';
+
+const allServices = getAllServices();
+const rankingPolicy = getRankingPolicy();
+const flagship = allServices.filter((s) => s.rank <= 2);
+const tier2 = allServices.filter((s) => s.rank >= 3 && s.rank <= 7);
+const budget = getBudgetServices(10);
+const ieplCount = getServicesByLineKeyword('IEPL').length;
+const iplcCount = getServicesByLineKeyword('IPLC').length;
+
+const toc = [
+  { id: 'tier-1', label: '第一梯队固定席位 (#1 - #2)' },
+  { id: 'tier-2', label: '第二梯队核心推荐 (#3 - #7)' },
+  { id: 'budget-10', label: '10 元内高性价比精选' },
+  { id: 'full-23', label: '全部 23 家完整榜单' },
+];
+---
+
+<BaseLayout
+  title="机场推荐"
+  description="机场 Scope 固定排序梯度推荐：第一梯队闪电鼠与大佬云，第3-7名核心精选及10元内入门专线推荐。"
+  currentPath="/recommend"
+  toc={toc}
+>
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">网站首页</a>
+      <span>/</span>
+      <span>机场推荐</span>
+    </nav>
+    <h1>机场推荐（固定观测梯度）</h1>
+    <p class="page-lead">{rankingPolicy.description}</p>
+  </header>
+
+  <div class="callout">
+    <strong>固定排名机制说明</strong>
+    <span>
+      全站共计 23 家档案（IEPL {ieplCount} 家、IPLC {iplcCount} 家），排名顺位永久锁定，不随页面刷新重新随机。所有推荐卡片均直接读取统一数据源，点击官网直达将通过 <code>/go/</code> 由服务端私有白名单执行 HTTP 302 跳转。
+    </span>
+  </div>
+
+  <section class="scope-card" id="tier-1">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">第一梯队旗舰推荐（第 1 名 - 第 2 名）</h2>
+        <p class="section-sub">闪电鼠（IEPL + 内网专线）与大佬云（IEPL），均为 8 元/月起步且提供可用优惠码。</p>
+      </div>
+    </div>
+    <div class="cards-grid">
+      {flagship.map((svc) => (
+        <ServiceCard service={svc} />
+      ))}
+    </div>
+  </section>
+
+  <section class="scope-card" id="tier-2">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">第二梯队核心推荐（第 3 名 - 第 7 名）</h2>
+        <p class="section-sub">第 3-6 名锁定为榴莲云、神行加速、环球梯、云界线，第 7 名固定为极连云。</p>
+      </div>
+    </div>
+    <div class="cards-grid">
+      {tier2.map((svc) => (
+        <ServiceCard service={svc} />
+      ))}
+    </div>
+  </section>
+
+  <section class="scope-card" id="budget-10">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">10 元/月以内入门方案</h2>
+        <p class="section-sub">按统一数据源实时筛选起步价 &le; 10 元/月的品牌。</p>
+      </div>
+      <a href="/pricing" class="btn btn-secondary btn-sm">完整价格矩阵</a>
+    </div>
+    <ServiceTable services={budget} tableId="recommend-budget-table" />
+  </section>
+
+  <section class="scope-card" id="full-23">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">第 8 名 - 第 23 名完整档案延伸</h2>
+        <p class="section-sub">锁定排序的其余 16 家机场档案。</p>
+      </div>
+    </div>
+    <ServiceTable services={allServices.filter((s) => s.rank >= 8)} tableId="recommend-rest-table" />
+  </section>
+</BaseLayout>

@@ -1,0 +1,366 @@
+{
+  "iepl-dedicated-line": {
+    "coreQuestion": "什么是 IEPL 国际以太网专线，它为何能避开公网国际出口拥塞？",
+    "directAnswer": "IEPL（International Ethernet Private Line）是基于 OSI 二层以太网帧透传的跨境企业专线。客户端流量先接入国内多线 BGP 入口，再通过运营商私有骨干跨越边界直达海外落地机房，从而绕开公网国际出口在晚高峰的队列拥塞与绕路丢包。",
+    "keyTerms": [
+      { "term": "IEPL", "definition": "国际以太网专线，工作在数据链路层（L2），支持按需弹性复用带宽。" },
+      { "term": "BGP 多线入口", "definition": "同时接入电信、联通、移动的边界网关入口，减少跨网首跳绕行。" },
+      { "term": "内网聚合", "definition": "先在国内节点间完成高速内网汇聚，再进入跨境 IEPL 通道的两段式结构。" }
+    ],
+    "officialReferences": [
+      { "label": "MEF Carrier Ethernet (E-Line / EPL) 架构标准", "url": "https://www.mef.net/resources/carrier-ethernet/" },
+      { "label": "Xray-core 官方传输与路由文档", "url": "https://xtls.github.io/" }
+    ]
+  },
+  "iplc-private-circuit": {
+    "coreQuestion": "IPLC 国际私有租用线路的工作原理与适用特征是什么？",
+    "directAnswer": "IPLC（International Private Leased Circuit）是工作在物理层或时分复用层的端到端国际私有电路。由于采用独占或硬隔离的点对点跨境通道，路径确定性高且较少受到公共互联网路由波动干扰。",
+    "keyTerms": [
+      { "term": "IPLC", "definition": "国际私有租用线路，提供点对点固定传输通道与可预测的物理跳数。" },
+      { "term": "POP 点", "definition": "运营商网络接入点，决定国内入口与海外落地之间的交接位置。" },
+      { "term": "TDM / OTN", "definition": "传统时分复用与光传送网复用技术，用于实现硬隔离专线带宽。" }
+    ],
+    "officialReferences": [
+      { "label": "ITU-T OTN 光传送网标准概览", "url": "https://www.itu.int/rec/T-REC-G.709/en" },
+      { "label": "Xray-core 官方配置架构文档", "url": "https://xtls.github.io/config/" }
+    ]
+  },
+  "iepl-vs-iplc-differences": {
+    "coreQuestion": "IEPL 与 IPLC 专线在架构层面与选型时有哪些核心差异？",
+    "directAnswer": "IEPL 属于二层以太网透传且更便于与国内多线内网聚合结合，调度弹性较高；IPLC 更偏底层点对点私有电路，路径刚性强。对于终端用户而言，除了底层专线属性外，还需同时核查入口 BGP 质量与月付起步门槛。",
+    "keyTerms": [
+      { "term": "L2 统计复用", "definition": "IEPL 在以太网帧层动态调度带宽资源，适合应对突发并发流量。" },
+      { "term": "L1 硬隔离电路", "definition": "IPLC 侧重独占或固定切片电路，路径变更频率极低。" },
+      { "term": "首跳接入质量", "definition": "本地宽带到达机场国内入口服务器之前的延迟与跨网丢包表现。" }
+    ],
+    "officialReferences": [
+      { "label": "MEF 以太网专线技术规范", "url": "https://www.mef.net/resources/carrier-ethernet/" },
+      { "label": "RFC 1122 Internet Host Requirements", "url": "https://www.rfc-editor.org/rfc/rfc1122" }
+    ]
+  },
+  "vless-protocol-architecture": {
+    "coreQuestion": "VLESS 协议为什么去掉了内置对称加密，它如何保障传输安全？",
+    "directAnswer": "VLESS 是 Xray-core 设计的无状态轻量级代理传输协议，不再强制对载荷执行二次对称加密，而是将机密性与完整性交由外层 TLS 1.3 或专线承载，从而减少移动端与高并发节点的 CPU 开销并避免时钟强依赖。",
+    "keyTerms": [
+      { "term": "VLESS", "definition": "基于 UUID 鉴权的无状态轻量代理协议，支持多路复用与流控扩展。" },
+      { "term": "加密解耦", "definition": "由外层 TLS/REALITY 负责通道加密，消除传统协议的双重加解密损耗。" },
+      { "term": "UUID 鉴权", "definition": "通过 128 位唯一标识符识别合法客户端请求，不再依赖本地时间戳校验。" }
+    ],
+    "officialReferences": [
+      { "label": "Xray-core VLESS 官方协议规范", "url": "https://xtls.github.io/config/outbounds/vless.html" },
+      { "label": "IETF RFC 8446 (TLS 1.3 协议标准)", "url": "https://www.rfc-editor.org/rfc/rfc8446" }
+    ]
+  },
+  "reality-tls-handshake": {
+    "coreQuestion": "REALITY 握手机制如何在不自备域名证书的情况下伪装 TLS 特征？",
+    "directAnswer": "REALITY 通过配置高信誉目标站点的 ServerNames 与公钥（pbk），利用客户端 uTLS 模拟真实浏览器指纹并在合法握手时嵌入鉴权信息；对于未经授权的主动探测流量，服务端则透明回落至真实目标站点证书链。",
+    "keyTerms": [
+      { "term": "uTLS", "definition": "在客户端侧复现 Chrome/Safari/Firefox 真实 TLS ClientHello 指纹的库。" },
+      { "term": "dest / serverNames", "definition": "REALITY 借用并回落转发的高信誉真实 TLS 目标服务器与域名。" },
+      { "term": "ShortId / PublicKey", "definition": "服务端与客户端用于区分合法用户与第三方主动探测的密钥对。" }
+    ],
+    "officialReferences": [
+      { "label": "XTLS REALITY 官方仓库与设计说明", "url": "https://github.com/XTLS/REALITY" },
+      { "label": "Xray-core TLS & REALITY 配置指南", "url": "https://xtls.github.io/config/transport.html" }
+    ]
+  },
+  "xtls-vision-flow-control": {
+    "coreQuestion": "XTLS-Vision 流控解决的是哪类 TLS-in-TLS 特征问题？",
+    "directAnswer": "当代理隧道内部承载外层 HTTPS/TLS 流量时，内层 TLS 握手包长度与时序可能形成可识别特征。XTLS-Vision（flow: xtls-rprx-vision）在握手阶段对数据包长度进行随机填充与流控调度，在数据阶段转为直接拷贝以保持高吞吐。",
+    "keyTerms": [
+      { "term": "TLS-in-TLS", "definition": "在已加密的 TLS 代理隧道内部再次传输目标网站的 TLS 加密握手流量。" },
+      { "term": "xtls-rprx-vision", "definition": "Xray-core 提供的流控模式，用于混淆握手数据包长度并优化直通转发。" },
+      { "term": "Splice 直通", "definition": "在完成握手识别后减少用户态内存拷贝次数，提升大流量转发效率。" }
+    ],
+    "officialReferences": [
+      { "label": "Xray-core XTLS-Vision 官方说明", "url": "https://xtls.github.io/config/outbounds/vless.html" },
+      { "label": "Xray-core GitHub 官方项目", "url": "https://github.com/XTLS/Xray-core" }
+    ]
+  },
+  "mihomo-core-architecture": {
+    "coreQuestion": "Mihomo（Clash.Meta）内核如何处理规则匹配、DNS 解析与多协议出站？",
+    "directAnswer": "Mihomo 是兼容 Clash 配置体系的开源多协议代理内核，新增了对 VLESS、REALITY、XTLS-Vision、Sniffing 域名嗅探、GEOSITE/RULE-SET 以及 TUN/Fake-IP 模式的完整支持，驱动了 Clash Verge Rev、CMFA 等主流客户端。",
+    "keyTerms": [
+      { "term": "Mihomo", "definition": "原 Clash.Meta 开源网络代理内核，兼容标准 Clash YAML 与扩展 VLESS 字段。" },
+      { "term": "RULE-SET", "definition": "按 domain/ipcidr/classical 拆分的外部规则集，支持定时热更新。" },
+      { "term": "Sniffing", "definition": "从 TLS SNI 或 HTTP Host 还原真实域名，解决纯 IP 连接规则漏判。" }
+    ],
+    "officialReferences": [
+      { "label": "Mihomo 官方 Wiki 文档", "url": "https://wiki.metacubex.one/" },
+      { "label": "MetaCubeX / mihomo 官方仓库", "url": "https://github.com/MetaCubeX/mihomo" }
+    ]
+  },
+  "xray-core-engine": {
+    "coreQuestion": "Xray-core 引擎的 Inbound / Routing / Outbound 有向图模型是如何工作的？",
+    "directAnswer": "Xray-core 采用入站监听器（Inbound）、路由分发器（Routing）与出站代理（Outbound）三段解耦模型。入站流量经 Sniffing 嗅探后，由 JSON 路由规则按域名、IP、端口或协议标签精确分配至不同的 VLESS 或直连出站。",
+    "keyTerms": [
+      { "term": "Inbound / Outbound", "definition": "分别负责本地监听接管流量与向远端节点或目标直连发起连接。" },
+      { "term": "GeoIP / GeoSite", "definition": "基于本地二进制数据库的国家 IP 与域名分类路由数据源。" },
+      { "term": "Balancer", "definition": "根据观测策略在多个出站节点间分配流量的负载均衡器。" }
+    ],
+    "officialReferences": [
+      { "label": "Project X (Xray-core) 官方中文文档", "url": "https://xtls.github.io/" },
+      { "label": "Xray-core Routing 路由配置规范", "url": "https://xtls.github.io/config/routing.html" }
+    ]
+  },
+  "sing-box-universal-platform": {
+    "coreQuestion": "sing-box 通用代理平台相比传统内核有哪些架构改进？",
+    "directAnswer": "sing-box 使用强类型 JSON 配置与统一核心代码库同时覆盖桌面端、移动端与路由器平台，原生支持 VLESS/REALITY、二进制 .srs 规则集（Rule Set）、独立 DNS 路由服务器映射及高性能 TUN/auto_redirect 接管。",
+    "keyTerms": [
+      { "term": ".srs 二进制规则集", "definition": "sing-box 预编译规则格式，相比文本规则大幅降低内存占用与加载耗时。" },
+      { "term": "DNS Router", "definition": "将 DNS 查询策略与流量路由规则解耦并联动，防止国内域名误走远端解析。" },
+      { "term": "auto_redirect", "definition": "Linux 环境下利用 nftables 自动配置透明转发的高效接管机制。" }
+    ],
+    "officialReferences": [
+      { "label": "sing-box 官方文档", "url": "https://sing-box.sagernet.org/" },
+      { "label": "SagerNet / sing-box GitHub 仓库", "url": "https://github.com/SagerNet/sing-box" }
+    ]
+  },
+  "tcp-congestion-control-bbr": {
+    "coreQuestion": "为什么跨境高延迟链路下 BBR 拥塞控制通常优于传统基于丢包的 CUBIC？",
+    "directAnswer": "传统 CUBIC 在检测到单个数据包丢失时即大幅收缩拥塞窗口，在高 BDP（带宽延迟积）的跨境链路中极易造成吞吐剧烈波动；而 BBR 通过持续估测瓶颈带宽（BtlBw）与最小往返时延（RTprop）并以 Pace 速率平稳发包，避免把缓冲区填满后再被动丢包。",
+    "keyTerms": [
+      { "term": "BDP", "definition": "带宽延迟积（Bandwidth × RTT），决定链路管道内需要维持的在途数据量。" },
+      { "term": "CUBIC", "definition": "以丢包事件作为拥塞信号并采用三次函数恢复窗口的传统算法。" },
+      { "term": "BBR", "definition": "基于瓶颈带宽与往返时间建模、主动控制发包节奏的拥塞控制算法。" }
+    ],
+    "officialReferences": [
+      { "label": "IETF BBR Congestion Control 规范草案", "url": "https://datatracker.ietf.org/wg/ccwg/documents/" },
+      { "label": "RFC 9438 (CUBIC 拥塞控制标准)", "url": "https://www.rfc-editor.org/rfc/rfc9438" }
+    ]
+  },
+  "rtt-network-latency-analysis": {
+    "coreQuestion": "一次完整网页请求的 RTT 延迟由哪些物理与协议环节构成？",
+    "directAnswer": "终端感知的延迟远不止单程光速传播时间，而是包含光纤物理距离传播时延、中间路由器排队时延（受晚高峰拥塞影响最大）、TCP 三次握手、TLS 握手往返以及 DNS 解析耗时，因此“首跳路由稳定性”与“协议握手次数”同样关键。",
+    "keyTerms": [
+      { "term": "RTT", "definition": "Round-Trip Time，数据包从发送端到接收端再返回发送端的完整往返耗时。" },
+      { "term": "排队时延", "definition": "路由器队列拥塞导致的等待时间，是造成晚高峰延迟抖动的主因。" },
+      { "term": "TCP + TLS 开销", "definition": "连接建立阶段所需的多次往返握手；使用 TLS 1.3 或连接复用可缩短耗时。" }
+    ],
+    "officialReferences": [
+      { "label": "RFC 8446 TLS 1.3 握手优化说明", "url": "https://www.rfc-editor.org/rfc/rfc8446" },
+      { "label": "RFC 9293 Transmission Control Protocol (TCP)", "url": "https://www.rfc-editor.org/rfc/rfc9293" }
+    ]
+  },
+  "dns-resolution-split-routing": {
+    "coreQuestion": "代理客户端中的 Fake-IP 与 Redir-Host 两种 DNS 模式有何区别？",
+    "directAnswer": "Redir-Host 会向 DNS 服务器请求真实 IP 并返回给系统，部分应用易受本地缓存或 IPv6 泄漏干扰；Fake-IP 则立即向应用返回保留网段（如 198.18.0.0/15）虚拟地址并由代理内核记住原始域名，将真实 DNS 解析推迟到远端出站完成，兼具零阻塞与高分流准确率。",
+    "keyTerms": [
+      { "term": "Fake-IP", "definition": "向本地应用下发 198.18.0.0/15 虚拟 IP 映射域名，由内核直接按域名分流。" },
+      { "term": "DoH / DoT", "definition": "基于 HTTPS 或 TLS 加密传输的 DNS 协议，防止明文 UDP 53 查询被污染。" },
+      { "term": "DNS 泄漏", "definition": "本应走代理的海外域名却通过本地运营商 DNS 解析，导致规则失效或隐私暴露。" }
+    ],
+    "officialReferences": [
+      { "label": "RFC 8484 (DNS Queries over HTTPS - DoH)", "url": "https://www.rfc-editor.org/rfc/rfc8484" },
+      { "label": "Mihomo DNS 配置官方文档", "url": "https://wiki.metacubex.one/config/dns/" }
+    ]
+  },
+  "network-packet-loss-diagnosis": {
+    "coreQuestion": "如何区分链路真实丢包与 MTR 中间路由节点的 ICMP 限速假象？",
+    "directAnswer": "当 MTR 工具中某一中间跳显示丢包但后续所有跳数（尤其是最终落地跳）丢包率为 0% 时，通常是该中间路由器对 ICMP 探测包设置了控制面限速，并非真实业务丢包；只有当某跳及之后所有跳数持续出现同步丢包且伴随 TCP 重传（DupACK）时，才属于真实链路拥塞或 QoS 丢包。",
+    "keyTerms": [
+      { "term": "Tail Drop", "definition": "路由器队列写满后直接丢弃新到达的数据包，易诱发 TCP 全局同步降速。" },
+      { "term": "Bufferbloat", "definition": "设备缓冲区过大导致数据包长时间排队滞留，表现为高延迟而非立刻丢包。" },
+      { "term": "ICMP 限速假象", "definition": "骨干路由器优先转发业务包并限制 ICMP 回应，导致中间跳观测丢包失真。" }
+    ],
+    "officialReferences": [
+      { "label": "RFC 8290 (FQ-CoDel 队列管理规范)", "url": "https://www.rfc-editor.org/rfc/rfc8290" },
+      { "label": "RFC 5681 (TCP 拥塞控制与快速重传)", "url": "https://www.rfc-editor.org/rfc/rfc5681" }
+    ]
+  },
+  "route-stability-evaluation": {
+    "coreQuestion": "评估一家机场线路的长期稳定性应当观测哪些工程维度？",
+    "directAnswer": "仅凭单次测速峰值无法评估稳定性，真正有效的观测需要跨越不同运营商（电信/联通/移动）与不同时段（含晚高峰），重点核查多入口 BGP 冗余切换机制、P95/P99 延迟分布而非平均值，以及已披露线路和未核实扩展字段之间的信息透明度。",
+    "keyTerms": [
+      { "term": "P95 / P99 分位", "definition": "反映 95% 或 99% 请求的延迟上限，比算术平均值更能暴露晚高峰尾部抖动。" },
+      { "term": "多入口容灾", "definition": "单个国内接入 IP 波动时，域名解析或客户端策略组能否快速切换至备用入口。" },
+      { "term": "待核实边界", "definition": "尚未经过长周期连续实测验证的指标（如在线率与峰值带宽）应保持待核实状态。" }
+    ],
+    "officialReferences": [
+      { "label": "IETF IP Performance Metrics (IPPM) 工作组文档", "url": "https://datatracker.ietf.org/wg/ippm/documents/" },
+      { "label": "Xray-core 观测与路由策略文档", "url": "https://xtls.github.io/config/routing.html" }
+    ]
+  },
+  "multi-platform-client-architecture": {
+    "coreQuestion": "桌面端 TUN 模式与 iOS / Android 移动端系统 VPN 框架在原理上有何不同？",
+    "directAnswer": "Windows（WinTUN）、macOS（utun）和 Linux（/dev/net/tun）客户端通过创建内核级虚拟网卡并配合特权服务或 CAP_NET_ADMIN 接管全系统流量；而 iOS/iPadOS 强制运行在 NetworkExtension 沙盒中（受 Jetsam 内存限制），Android 则依赖 VpnService 与 protect() 旁路防回环，两者均不使用桌面 TUN 驱动。",
+    "keyTerms": [
+      { "term": "WinTUN", "definition": "WireGuard 开源的 Windows 高性能三层虚拟网卡驱动，广泛用于桌面 TUN 模式。" },
+      { "term": "NetworkExtension", "definition": "Apple 为 iOS/iPadOS/macOS 提供的官方网络扩展框架（NEPacketTunnelProvider）。" },
+      { "term": "VpnService", "definition": "Android 系统的无 Root 虚拟网络接口框架，支持按包名实施分应用绕过。" }
+    ],
+    "officialReferences": [
+      { "label": "Apple Developer: NEPacketTunnelProvider", "url": "https://developer.apple.com/documentation/networkextension/nepackettunnelprovider" },
+      { "label": "Android Developers: VpnService API", "url": "https://developer.android.com/reference/android/net/VpnService" }
+    ]
+  },
+  "network-troubleshooting-playbook": {
+    "coreQuestion": "节点全部连接超时或仅部分网站打不开时，最有效的排查顺序是什么？",
+    "directAnswer": "建议按“系统时间校准 -> 代理端口冲突排查 -> DNS 与 IPv6 分流核查 -> 传输层 MTU 排查”四步逐层定位。本地 UTC 时间误差过大可直接导致 TLS/VLESS 握手被拒，而浏览器自带 DoH 或旧代理插件则是常见分流失效诱因。",
+    "keyTerms": [
+      { "term": "NTP 时钟校准", "definition": "保持系统时间与标准 UTC 偏差在合理范围内，避免 TLS 证书有效期校验失败。" },
+      { "term": "PMTU 黑洞", "definition": "路径最大传输单元不匹配且 ICMP 分片提示被丢弃，导致大包加载卡死。" },
+      { "term": "浏览器内置 DoH", "definition": "Chrome/Edge 等浏览器的安全 DNS 功能可能绕过客户端本地 DNS 分流平面。" }
+    ],
+    "officialReferences": [
+      { "label": "RFC 8899 (Packetization Layer Path MTU Discovery)", "url": "https://www.rfc-editor.org/rfc/rfc8899" },
+      { "label": "Mihomo 常见问题与排障文档", "url": "https://wiki.metacubex.one/faq/" }
+    ]
+  },
+  "clash-verge-rev-windows": {
+    "coreQuestion": "Windows 端如何正确安装 Clash Verge Rev 并开启服务模式 WinTUN 接管终端流量？",
+    "directAnswer": "从 GitHub 官方 Releases 下载对应 Windows x64 或 ARM64 安装包，导入机场提供的订阅链接后，若需让 Git、npm、WSL 等终端工具同步走代理，须在“设置 -> 服务模式”安装系统服务并开启 TUN 模式，同时确认系统代理端口未与浏览器旧插件冲突。",
+    "keyTerms": [
+      { "term": "服务模式 (Service Mode)", "definition": "通过 Windows 系统服务赋予 Mihomo 内核创建 WinTUN 虚拟网卡所需的管理员权限。" },
+      { "term": "规则 (Rule) 模式", "definition": "仅对命中代理规则的海外域名/IP 走节点转发，国内服务直接直连。" },
+      { "term": "系统代理", "definition": "修改 Windows Internet 代理设置，仅影响尊重系统代理变量的常规桌面程序。" }
+    ],
+    "officialReferences": [
+      { "label": "Clash Verge Rev 官方 GitHub 仓库", "url": "https://github.com/clash-verge-rev/clash-verge-rev" },
+      { "label": "Mihomo 内核配置文档", "url": "https://wiki.metacubex.one/" }
+    ]
+  },
+  "v2rayn-windows": {
+    "coreQuestion": "Windows 下使用 v2rayN 如何配置 VLESS + REALITY 节点与多核心路由规则？",
+    "directAnswer": "下载带 core 压缩包（或完整版）的 v2rayN 后，建议在“参数设置”中将 VLESS 默认核心设为 Xray-core（或根据订阅结构选择 sing-box），开启域名嗅探（Sniffing）并将路由模式设为绕过大陆（Bypass Mainland），如需全局接管可勾选启用 Tun 模式。",
+    "keyTerms": [
+      { "term": "v2rayN 多核架构", "definition": "前端 GUI 调度后端 Xray-core 或 sing-box 可执行进程完成实际流量转发。" },
+      { "term": "绕过大陆路由", "definition": "结合 GeoIP 与 GeoSite 数据库让中国大陆 IP 与常见国内域名直接连接。" },
+      { "term": "真连接测试", "definition": "通过代理隧道实际发起一次轻量 HTTP HEAD 请求，比单纯 TCPing 更准确。" }
+    ],
+    "officialReferences": [
+      { "label": "2dust / v2rayN 官方 GitHub 仓库", "url": "https://github.com/2dust/v2rayN" },
+      { "label": "Xray-core 官方文档", "url": "https://xtls.github.io/" }
+    ]
+  },
+  "clash-verge-rev-macos": {
+    "coreQuestion": "macOS 平台部署 Clash Verge Rev 时如何区分 Apple Silicon 与 Intel 版本及启用 utun？",
+    "directAnswer": "M1/M2/M3/M4 系列 Mac 应下载 `aarch64`（arm64）DMG 包，Intel Mac 下载 `x64` 安装包；导入订阅后若遇到“已损坏”提示，需核对签名并在“隐私与安全性”放行；开启 TUN 模式需授予管理员密码安装授权组件以创建 `utun` 接口。",
+    "keyTerms": [
+      { "term": "aarch64 / arm64", "definition": "面向 Apple Silicon (M 系列) 芯片的原生指令集安装包，无需 Rosetta 2 转译。" },
+      { "term": "utun 接口", "definition": "macOS 内核提供的虚拟点对点网络接口，用于接管终端 Homebrew 与 Docker 等流量。" },
+      { "term": "特权授权助手", "definition": "用于安全管理 macOS TUN 接口权限与 DNS 接管的辅助组件。" }
+    ],
+    "officialReferences": [
+      { "label": "Clash Verge Rev 官方仓库", "url": "https://github.com/clash-verge-rev/clash-verge-rev" },
+      { "label": "Apple Developer: NetworkExtension", "url": "https://developer.apple.com/documentation/networkextension" }
+    ]
+  },
+  "stash-macos": {
+    "coreQuestion": "Stash for macOS 如何通过原生规则覆写（Override）扩展机场订阅的分流能力？",
+    "directAnswer": "Stash for macOS 采用原生 Swift 编写并与 iOS/iPadOS 版本共享配置规范。导入机场标准 Clash 订阅后，无需手动修改原始订阅文件，只需通过非侵入式的“覆写（Override）”功能即可补充 AI 工具固定策略组、自定义 DNS 与 TUN 接管参数。",
+    "keyTerms": [
+      { "term": "覆写 (Override)", "definition": "在订阅每次自动更新后动态追加或修改 YAML 规则、DNS 与策略组的非破坏性机制。" },
+      { "term": "Apple NetworkExtension", "definition": "Stash 依托苹果原生网络扩展实现高性能系统级流量接管。" },
+      { "term": "iCloud 同步", "definition": "可在 macOS、iPadOS 与 iOS 的 Stash 客户端之间同步规则与覆写配置。" }
+    ],
+    "officialReferences": [
+      { "label": "Stash 官方文档中心", "url": "https://stash.wiki/" },
+      { "label": "Apple Developer: NEPacketTunnelProvider", "url": "https://developer.apple.com/documentation/networkextension/nepackettunnelprovider" }
+    ]
+  },
+  "mihomo-linux": {
+    "coreQuestion": "Linux 服务器或桌面端如何以非 root 方式托管 Mihomo 内核并开启 TUN？",
+    "directAnswer": "从 MetaCubeX 官方仓库获取对应架构（amd64/arm64）的 `mihomo` 二进制文件后，使用 `setcap cap_net_admin,cap_net_bind_service=+eip` 授予内核网络能力即可避免以 root 身份直接运行进程；通过 systemd 托管服务并配置 `external-controller` 连接 Metacubexd Web 面板即可实现无界面远程管理。",
+    "keyTerms": [
+      { "term": "CAP_NET_ADMIN", "definition": "Linux 内核能力位，允许非特权用户进程创建并配置 `/dev/net/tun` 虚拟网卡。" },
+      { "term": "systemd Service", "definition": "Linux 服务管理器，负责进程开机自启、崩溃重启与 journald 日志收集。" },
+      { "term": "Metacubexd", "definition": "配合 Mihomo RESTful API 使用的现代化静态 Web 控制面板。" }
+    ],
+    "officialReferences": [
+      { "label": "MetaCubeX / mihomo 官方仓库", "url": "https://github.com/MetaCubeX/mihomo" },
+      { "label": "Mihomo 官方 TUN 与 Linux 文档", "url": "https://wiki.metacubex.one/config/inbound/tun/" }
+    ]
+  },
+  "sing-box-linux": {
+    "coreQuestion": "Linux 下配置 sing-box 时，`tun` 配合 `auto_redirect` 与传统规则配置有何优势？",
+    "directAnswer": "sing-box 的 `tun` 入站结合 `auto_redirect: true` 可在支持 nftables 的现代 Linux 发行版上自动建立高效内核级转发链路，无需人工编写复杂 iptables 脚本，并配合 `.srs` 二进制规则集与内置 DNS 路由实现极低内存占用运行。",
+    "keyTerms": [
+      { "term": "auto_redirect", "definition": "sing-box 在 Linux 上自动调用 nftables 优化 TUN 转发路径的特性。" },
+      { "term": "Strict Route", "definition": "强制防止本地路由表绕过 TUN 虚拟接口的严格路由策略开关。" },
+      { "term": "Rule Set (.srs)", "definition": "sing-box 专用二进制规则集格式，适合资源受限设备或网关主机。" }
+    ],
+    "officialReferences": [
+      { "label": "sing-box Linux TUN 官方配置文档", "url": "https://sing-box.sagernet.org/configuration/inbound/tun/" },
+      { "label": "SagerNet / sing-box 官方仓库", "url": "https://github.com/SagerNet/sing-box" }
+    ]
+  },
+  "shadowrocket-ios": {
+    "coreQuestion": "iOS 设备安装与配置 Shadowrocket 需要注意哪些账号安全与平台权限限制？",
+    "directAnswer": "在 iPhone 获取 Shadowrocket 时，应仅在 App Store 内切换至已购海外 Apple ID，严禁在系统“设置”顶部退出本人 iCloud 主账号。iOS 不存在桌面级 TUN 驱动，所有流量通过苹果 NetworkExtension（NEPacketTunnelProvider）接管，受限于系统扩展内存配额，建议订阅中避免加载过于庞大的规则集。",
+    "keyTerms": [
+      { "term": "App Store 局部切换", "definition": "仅在 App Store 商店页切换账户下载应用，确保 iCloud 照片与通讯录数据安全。" },
+      { "term": "NEPacketTunnelProvider", "definition": "iOS 唯一的合法系统级 VPN 数据隧道接口，替代桌面端 TUN 驱动。" },
+      { "term": "On Demand (按需连接)", "definition": "在 Wi-Fi 与蜂窝网络切换后自动重连 VPN 配置的 iOS 原生策略。" }
+    ],
+    "officialReferences": [
+      { "label": "Apple Developer: NetworkExtension", "url": "https://developer.apple.com/documentation/networkextension" },
+      { "label": "Shadowrocket App Store 官方页面", "url": "https://apps.apple.com/app/shadowrocket/id932747118" }
+    ]
+  },
+  "loon-ios": {
+    "coreQuestion": "Loon 在 iOS 端相比基础代理工具有哪些特有的规则与插件能力？",
+    "directAnswer": "Loon 同样基于 iOS 系统 NetworkExtension 框架运行（不使用桌面 TUN 驱动），其核心特点在于可视化策略组延迟调度、本地 `.plugin` 插件模块化扩展以及灵活的脚本/复写能力，适合需要对特定域名做精细化分流与自动故障回落的 iPhone 用户。",
+    "keyTerms": [
+      { "term": "Loon Plugin (.plugin)", "definition": "以模块化文本定义的脚本与规则扩展单元，支持一键启用或关闭。" },
+      { "term": "NetworkExtension", "definition": "iOS 系统网络扩展沙盒机制，决定了扩展进程的权限边界与内存上限。" },
+      { "term": "Url-Test / Fallback", "definition": "按预设 URL 探测间隔自动挑选可用低延迟节点或故障备用节点的策略组。" }
+    ],
+    "officialReferences": [
+      { "label": "Loon 官方文档与配置规范", "url": "https://nsloon.com/docs/" },
+      { "label": "Apple Developer: NEPacketTunnelProvider", "url": "https://developer.apple.com/documentation/networkextension/nepackettunnelprovider" }
+    ]
+  },
+  "clash-meta-android": {
+    "coreQuestion": "Android 上使用 Clash Meta for Android 如何防止后台断连并排除国内网银应用？",
+    "directAnswer": "Android 客户端基于系统 `VpnService` 接管流量（而非桌面 TUN 驱动）。安装与手机 CPU 架构匹配的 `arm64-v8a` APK 后，应在客户端“访问控制”中把网银、支付和本地政务应用加入绕过列表（黑白名单分应用代理），并在系统电池设置中允许无限制后台运行。",
+    "keyTerms": [
+      { "term": "VpnService", "definition": "Android 提供的无需 Root 的 VPN 流量拦截服务接口。" },
+      { "term": "访问控制 (分应用代理)", "definition": "按 Android 包名决定特定 App 是否经过代理隧道或完全直连。" },
+      { "term": "arm64-v8a", "definition": "现代 64 位 Android 手机主流 ABI 指令集，打包体积更小且性能更佳。" }
+    ],
+    "officialReferences": [
+      { "label": "MetaCubeX / ClashMetaForAndroid 仓库", "url": "https://github.com/MetaCubeX/ClashMetaForAndroid" },
+      { "label": "Android Developers: VpnService", "url": "https://developer.android.com/reference/android/net/VpnService" }
+    ]
+  },
+  "v2rayng-android": {
+    "coreQuestion": "v2rayNG 在 Android 端如何正确导入 VLESS 订阅并开启绕过局域网与大陆地址？",
+    "directAnswer": "从 `2dust/v2rayNG` 官方 GitHub Releases 或 Google Play 安装后，通过“订阅分组设置”添加订阅链接并更新；在“路由设置”中选择“绕过局域网及中国大陆地址”，开启域名嗅探（Sniffing）以保证规则精准命中，再通过系统 VpnService 启动主连接。",
+    "keyTerms": [
+      { "term": "v2rayNG", "definition": "基于 Xray-core 与 Android VpnService 的开源轻量级多协议客户端。" },
+      { "term": "Sniffing 域名嗅探", "definition": "识别出站请求中的 TLS SNI 信息以供 Xray 路由模块执行域名级分流。" },
+      { "term": "Doze 省电白名单", "definition": "将客户端排除在系统休眠冻结之外，避免屏幕关闭后 VPN 隧道中断。" }
+    ],
+    "officialReferences": [
+      { "label": "2dust / v2rayNG 官方 GitHub 仓库", "url": "https://github.com/2dust/v2rayNG" },
+      { "label": "Xray-core Routing 文档", "url": "https://xtls.github.io/config/routing.html" }
+    ]
+  },
+  "shadowrocket-ipados": {
+    "coreQuestion": "在 iPadOS 上使用 Shadowrocket 如何兼顾分屏多任务与平板休眠重连稳定性？",
+    "directAnswer": "使用同一已购海外 Apple ID 登录 iPad App Store 即可免费重新下载 Shadowrocket。iPadOS 与 iOS 共享 NetworkExtension 机制（无桌面 TUN 驱动），但在 Split View 分屏及外接键鼠场景下建议开启“按需连接”，并关闭冲突的系统代理或私有中继以防唤醒后短时断流。",
+    "keyTerms": [
+      { "term": "Split View 分屏", "definition": "iPadOS 多任务同屏模式，可在侧边窗口直观观察节点连接与流量状态。" },
+      { "term": "iCloud Private Relay 冲突", "definition": "苹果系统自带中继若同时开启，可能干扰代理客户端的正常规则分流。" },
+      { "term": "按需连接", "definition": "平板熄屏休眠唤醒或重新连上 Wi-Fi 后自动恢复 NetworkExtension 隧道。" }
+    ],
+    "officialReferences": [
+      { "label": "Apple Developer: NetworkExtension", "url": "https://developer.apple.com/documentation/networkextension" },
+      { "label": "Apple Support: iPad Split View 多任务", "url": "https://support.apple.com/zh-cn/102576" }
+    ]
+  },
+  "stash-ipados": {
+    "coreQuestion": "Stash iPadOS 如何利用 iCloud Drive 同步策略配置并在大屏监控网络请求？",
+    "directAnswer": "Stash iPadOS 版本针对平板大屏优化了实时流量仪表盘与请求追踪视图，基于 NetworkExtension 运行而非桌面 TUN。只要在 iPhone、iPad 与 Mac 上开启相同的 iCloud 同步选项，即可自动共享规则集、覆写脚本与策略组偏好，降低多设备重复配置成本。",
+    "keyTerms": [
+      { "term": "iCloud 配置同步", "definition": "在同 Apple ID 下的 macOS / iOS / iPadOS Stash 之间同步规则与覆写。" },
+      { "term": "实时请求仪表盘", "definition": "利用 iPad 横屏空间展示实时命中规则、DNS 解析路径与出站节点。" },
+      { "term": "NetworkExtension", "definition": "iPadOS 系统级 VPN 数据通道框架，受苹果沙盒内存与生命周期管理。" }
+    ],
+    "officialReferences": [
+      { "label": "Stash 官方 Wiki 文档", "url": "https://stash.wiki/" },
+      { "label": "Apple Developer: NEPacketTunnelProvider", "url": "https://developer.apple.com/documentation/networkextension/nepackettunnelprovider" }
+    ]
+  }
+}

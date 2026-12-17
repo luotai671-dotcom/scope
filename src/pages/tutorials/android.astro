@@ -1,0 +1,23 @@
+---
+import OsTutorialHub from '@components/OsTutorialHub.astro';
+---
+
+<OsTutorialHub
+  os="android"
+  title="Android 教程"
+  description="Android 手机端代理客户端指南：Clash Meta for Android 与 v2rayNG 安装、VpnService 分应用代理及后台保活。"
+  lead="面向 Android 10–15 设备，涵盖开源安装包 ABI 架构核对、Android VpnService 分应用绕过以及国产定制 ROM 防杀后台设置。"
+  sections={[
+    {
+      id: 'android-architecture',
+      heading: 'Android VpnService 与国产 ROM 后台保活',
+      paragraphs: [
+        'Android 客户端依靠系统 VpnService 建立虚拟隧道，而不使用桌面 TUN 驱动。日常建议利用“分应用代理（Access Control）”将国内网银、政务或本地支付应用排除在代理之外，并将客户端设为“无限制电池优化”防止息屏断连。',
+      ],
+      bullets: [
+        '使用 Clash YAML 订阅与规则集自动更新：参考 Clash Meta for Android 教程。',
+        '偏好极简省电与原生 Xray 路由：参考 v2rayNG Android 教程。',
+      ],
+    },
+  ]}
+/>

@@ -1,0 +1,101 @@
+:root {
+  /* Typography */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* Left Navigation Rail (Forest Ink Green #202B27) */
+  --rail-bg: #202b27;
+  --rail-surface: #283731;
+  --rail-surface-hover: #31443d;
+  --rail-border: #344740;
+  --rail-text: #eae7de;
+  --rail-text-muted: #9ba6a0;
+  --rail-accent: #d6a073;
+  --rail-accent-bg: rgba(183, 122, 77, 0.16);
+
+  /* Main Canvas & Cards (Warm Rice-Gray #F1EFE7 + Ivory #FFFEFA) */
+  --canvas-bg: #f1efe7;
+  --canvas-dot: #ddd9cc;
+  --surface-card: #fffefa;
+  --surface-subtle: #f6f4ec;
+  --surface-sage: #edf2ed;
+  --surface-dark: #263a32;
+  --surface-elevated: #fffefa;
+  --border-hairline: #dedcd1;
+  --border-strong: #cbc7b8;
+
+  /* Text Hierarchy (#29352F / #788078) */
+  --text-primary: #29352f;
+  --text-secondary: #43514a;
+  --text-muted: #788078;
+  --text-inverse: #fffefa;
+
+  /* Brand Palette: Moss Green (#477A68) + Champagne Copper (#B77A4D) + Dark Forest (#263A32) */
+  --brand-primary: #477a68;
+  --brand-primary-hover: #386354;
+  --brand-primary-soft: #eaf1ed;
+  --brand-copper: #b77a4d;
+  --brand-copper-hover: #9a633b;
+  --brand-copper-soft: #fbf3ec;
+
+  /* Aliases mapped strictly to Forest Editorial so no old blue tokens remain */
+  --brand-cobalt: #477a68;
+  --brand-cobalt-hover: #386354;
+  --brand-cobalt-soft: #eaf1ed;
+  --brand-cyan: #b77a4d;
+  --brand-cyan-bright: #b77a4d;
+  --brand-cyan-soft: #fbf3ec;
+  --brand-teal: #263a32;
+  --brand-teal-soft: #edf2ed;
+
+  /* Semantic Line / Protocol / Coupon Tokens */
+  --badge-iepl-text: #355f50;
+  --badge-iepl-bg: #ebf2ee;
+  --badge-iepl-border: #c3d5ca;
+
+  --badge-iplc-text: #263a32;
+  --badge-iplc-bg: #e3ebe6;
+  --badge-iplc-border: #b3c6bc;
+
+  --badge-intranet-text: #4e5e49;
+  --badge-intranet-bg: #edf1e9;
+  --badge-intranet-border: #ccd6c5;
+
+  --badge-vless-text: #325247;
+  --badge-vless-bg: #eaf0ec;
+  --badge-vless-border: #bed0c6;
+
+  --badge-coupon-text: #8c562e;
+  --badge-coupon-bg: #faf1e8;
+  --badge-coupon-border: #d7a77e;
+
+  --badge-muted-text: #788078;
+  --badge-muted-bg: #efece3;
+  --badge-muted-border: #cfcbc0;
+
+  --status-success: #2e5d4b;
+  --status-warning: #b77a4d;
+
+  /* Layout Dimensions */
+  --left-rail-width: 220px;
+  --left-rail-collapsed: 68px;
+  --right-rail-width: 280px;
+  --mobile-header-height: 58px;
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 2px 10px rgba(32, 43, 39, 0.045);
+  --shadow-hover: 0 8px 24px rgba(38, 58, 50, 0.09);
+  --shadow-drawer: 0 18px 40px rgba(32, 43, 39, 0.36);
+
+  /* Z-index layers */
+  --z-rail: 30;
+  --z-mobile-bar: 40;
+  --z-backdrop: 45;
+  --z-drawer: 50;
+  --z-toast: 60;
+}

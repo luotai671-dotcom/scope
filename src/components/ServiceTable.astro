@@ -1,0 +1,102 @@
+---
+import NavIcon from '@components/NavIcon.astro';
+import { getLineBadgeClass, type ServiceItem } from '@lib/data';
+
+interface Props {
+  services: ServiceItem[];
+  tableId?: string;
+  showTier?: boolean;
+}
+
+const { services, tableId = 'services-table', showTier = false } = Astro.props;
+---
+
+<div class="scope-table-wrap">
+  <table class="scope-table" id={tableId}>
+    <thead>
+      <tr>
+        <th>固定排名</th>
+        <th>品牌名称</th>
+        {showTier && <th>梯队</th>}
+        <th>起步价格</th>
+        <th>线路架构</th>
+        <th>协议</th>
+        <th>优惠码</th>
+        <th>操作入口</th>
+      </tr>
+    </thead>
+    <tbody>
+      {services.map((svc) => (
+        <tr
+          data-service-row
+          data-rank={svc.rank}
+          data-price={svc.startingPrice}
+          data-name={svc.name.toLowerCase()}
+          data-line={svc.lineType.toLowerCase()}
+          data-coupon={svc.couponStatus}
+        >
+          <td>
+            <span class={`badge ${svc.rank <= 2 ? 'badge-rank-top' : 'badge-rank'}`}>
+              #{String(svc.rank).padStart(2, '0')}
+            </span>
+          </td>
+          <td>
+            <a href={svc.detailPath} class="brand-link">{svc.name}</a>
+          </td>
+          {showTier && (
+            <td>
+              <span class="badge badge-muted">
+                {svc.tier === 'flagship' ? '第一梯队' : svc.tier === 'featured' ? '核心推荐' : '档案收录'}
+              </span>
+            </td>
+          )}
+          <td class="price-cell">{svc.startingPriceText}</td>
+          <td>
+            <div class="badge-row">
+              {svc.lineTags.map((tag) => (
+                <span class={`badge ${getLineBadgeClass(tag)}`}>{tag}</span>
+              ))}
+            </div>
+          </td>
+          <td>
+            <span class="badge badge-vless">{svc.protocol}</span>
+          </td>
+          <td>
+            {svc.couponStatus === 'available' && svc.couponCode ? (
+              <button
+                type="button"
+                class="btn-copy"
+                data-copy-code={svc.couponCode}
+                title="点击复制优惠码"
+              >
+                <span>{svc.couponCode}</span>
+                <NavIcon name="copy" size={12} />
+              </button>
+            ) : (
+              <span class="badge badge-muted">{svc.couponLabel}</span>
+            )}
+          </td>
+          <td>
+            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+              <a
+                href={svc.goPath}
+                target="_blank"
+                rel="sponsored nofollow noopener noreferrer"
+                class="btn btn-primary btn-sm"
+                aria-label={`查看 ${svc.name} 官网`}
+              >
+                查看官网
+                <NavIcon name="external" size={12} />
+              </a>
+              <a href={svc.detailPath} class="btn btn-secondary btn-sm">档案</a>
+              <a href={`/reviews/${svc.slug}`} class="btn btn-secondary btn-sm">测评</a>
+            </div>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p style="font-size:0.78rem;color:var(--text-muted);margin:8px 0 0;">
+  商业推广说明：表格内「查看官网」均使用本站内部 <code class="mono">/go/</code> 路由并由服务端执行私有白名单 HTTP 302 跳转（含商业推广合作关系），详见 <a href="/affiliate-disclosure">商业推广声明</a>。
+</p>

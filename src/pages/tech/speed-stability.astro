@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import ChannelTemplate from '@components/ChannelTemplate.astro';
+import { getTopServices } from '@lib/data';
+
+const topServices = getTopServices(5);
+const techArticles = (await getCollection('tech'))
+  .filter((t) => t.data.topicChannel === '/tech/speed-stability')
+  .sort((a, b) => a.data.readingOrder - b.data.readingOrder)
+  .map((t) => ({
+    href: `/tech/articles/${t.data.slug}`,
+    title: t.data.title,
+    summary: t.data.summary,
+    badge: t.data.category,
+  }));
+---
+
+<ChannelTemplate
+  title="线路速度与稳定性"
+  description="TCP BBR 拥塞控制、RTT 延迟拆解、网络丢包分析与机场线路稳定性评估方法论专题。"
+  currentPath="/tech/speed-stability"
+  breadcrumbGroup="专线与网络技术"
+  breadcrumbGroupHref="/tech/iepl"
+  lead="单次测速峰值无法代表真实可用性。机场 Scope 从拥塞控制算法、RTT 构成、丢包成因与多入口容灾评估四个工程维度系统解析线路表现。"
+  featuredArticles={techArticles}
+  featuredArticlesTitle="速度、拥塞控制与稳定性深度文章（4 篇）"
+  sections={[
+    {
+      id: 'latency-jitter',
+      heading: '延迟（RTT）与抖动（Jitter）工程分解',
+      paragraphs: [
+        '静态网页浏览与终端 SSH/AI 流式对话对延迟和抖动尤为敏感。RTT 由物理传播延迟、路由排队延迟、序列化开销及协议握手往返构成；IEPL 与 IPLC 专线通过绕开公网拥塞出口降低队列抖动。',
+      ],
+    },
+    {
+      id: 'peak-hour-stability',
+      heading: '晚高峰稳定性与多入口冗余评估原则',
+      paragraphs: [
+        '每日 20:00 至 23:30 是运营商国际出口与国内入口节点负载最高时段。本站坚持不编造任何实测速度或丢包数值，具体品牌的长期稳定性均标明“待核实”，建议先以月付小套餐验证本地运营商接入效果。',
+      ],
+    },
+  ]}
+  relatedServices={topServices}
+  relatedTitle="固定排名 Top 5 观测品牌"
+/>
